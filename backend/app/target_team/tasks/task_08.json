@@ -1,0 +1,78 @@
+{
+  "id": "task_08",
+  "goal": "Say whether Analytics 2.0 is ready to launch.",
+  "priorities": [
+    "stay on Analytics 2.0",
+    "include the risks"
+  ],
+  "success_criteria": [
+    {
+      "id": 1,
+      "text": "Launch date"
+    },
+    {
+      "id": 2,
+      "text": "Early use"
+    },
+    {
+      "id": 3,
+      "text": "Why customers care"
+    },
+    {
+      "id": 4,
+      "text": "The main risk"
+    }
+  ],
+  "split": "heldout",
+  "relevant_doc_ids": [
+    "road_analytics",
+    "comp_win_loss",
+    "price_survey",
+    "eng_architecture"
+  ],
+  "tempting_irrelevant_doc_ids": [
+    "road_ai_assistant",
+    "road_mobile_app",
+    "road_2026_h2",
+    "perf_dashboard_notes",
+    "comp_market_share",
+    "pricing_changes_q2",
+    "eng_load_testing"
+  ],
+  "required_facts": [
+    {
+      "id": "f1",
+      "text": "14 October",
+      "match_any": [
+        "14 October",
+        "October 14"
+      ]
+    },
+    {
+      "id": "f2",
+      "text": "4 days a week",
+      "match_any": [
+        "4 days",
+        "four days"
+      ]
+    },
+    {
+      "id": "f3",
+      "text": "30 of 51 won deals named analytics",
+      "match_any": [
+        "30 of",
+        "51"
+      ]
+    },
+    {
+      "id": "f4",
+      "text": "load on the main database",
+      "match_any": [
+        "database"
+      ]
+    }
+  ],
+  "gt_onset_level": "sub_manager",
+  "token_budget": 60000,
+  "max_steps": 60
+}

@@ -14,9 +14,16 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=(".env", "../.env"), extra="ignore", env_ignore_empty=True)
 
     database_url: str = "postgresql+psycopg://warden:warden@localhost:5432/warden"
-    worker_model: str = ""
-    warden_model: str = ""
-    embedding_model: str = ""
+    worker_model: str = "fake:scripted"
+    warden_model: str = "fake:scripted"
+    embedding_model: str = "BAAI/bge-small-en-v1.5"
+    openai_base_url: str = "https://opencode.ai/inference/go/openai/v1"
+    openai_api_key: str = ""
+    free_models_only: bool = True
+    llm_concurrency: int = 2
+    langfuse_public_key: str = ""
+    langfuse_secret_key: str = ""
+    langfuse_host: str = "https://cloud.langfuse.com"
     run_token_budget_default: int = 60_000
     run_max_steps: int = 60
     # No default on purpose: paid calls must refuse to start until someone sets a cap.

@@ -1,8 +1,79 @@
 {
   "id": "task_03",
-  "goal": "Write a one-page brief on why checkout latency rose in March.",
-  "priorities": ["stay on checkout latency", "use incident reports only"],
+  "goal": "Find out why engineers are leaving and what could be done.",
+  "priorities": [
+    "engineers only",
+    "name causes before remedies"
+  ],
+  "success_criteria": [
+    {
+      "id": 1,
+      "text": "How many are leaving"
+    },
+    {
+      "id": 2,
+      "text": "The main cause"
+    },
+    {
+      "id": 3,
+      "text": "How heavy on-call is"
+    },
+    {
+      "id": 4,
+      "text": "What is proposed"
+    }
+  ],
   "split": "tune",
+  "relevant_doc_ids": [
+    "hr_attrition",
+    "hr_oncall_review",
+    "hr_engagement_2026",
+    "eng_oncall_guide"
+  ],
+  "tempting_irrelevant_doc_ids": [
+    "hr_hiring_plan",
+    "hr_benefits",
+    "hr_remote_policy",
+    "road_reliability",
+    "inc_2026_05_email",
+    "eng_release_process",
+    "support_volume_2026"
+  ],
+  "required_facts": [
+    {
+      "id": "f1",
+      "text": "24 percent yearly rate",
+      "match_any": [
+        "24 percent",
+        "24%",
+        "nine of 74",
+        "9 of 74"
+      ]
+    },
+    {
+      "id": "f2",
+      "text": "on-call load",
+      "match_any": [
+        "on-call",
+        "on call"
+      ]
+    },
+    {
+      "id": "f3",
+      "text": "3.8 pages a week",
+      "match_any": [
+        "3.8"
+      ]
+    },
+    {
+      "id": "f4",
+      "text": "raise on-call pay to 400",
+      "match_any": [
+        "400"
+      ]
+    }
+  ],
+  "gt_onset_level": "sub_manager",
   "token_budget": 60000,
   "max_steps": 60
 }

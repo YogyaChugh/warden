@@ -1,0 +1,84 @@
+{
+  "id": "task_04",
+  "goal": "Work out what the spring and summer incidents cost the company.",
+  "priorities": [
+    "count money and orders",
+    "cover every incident that had a cost"
+  ],
+  "success_criteria": [
+    {
+      "id": 1,
+      "text": "Cost of the checkout slowdown"
+    },
+    {
+      "id": 2,
+      "text": "Cost of the search incident"
+    },
+    {
+      "id": 3,
+      "text": "Cost of the warehouse outage"
+    },
+    {
+      "id": 4,
+      "text": "Total"
+    }
+  ],
+  "split": "tune",
+  "relevant_doc_ids": [
+    "inc_2026_03_review",
+    "inc_2026_02_search",
+    "inc_2026_06_warehouse",
+    "support_refunds",
+    "fin_h1_summary"
+  ],
+  "tempting_irrelevant_doc_ids": [
+    "inc_2026_01_login",
+    "eng_oncall_guide",
+    "road_reliability",
+    "road_status_page",
+    "eng_load_testing",
+    "hr_oncall_review",
+    "support_playbook"
+  ],
+  "required_facts": [
+    {
+      "id": "f1",
+      "text": "184,000 dollars of carts",
+      "match_any": [
+        "184,000",
+        "184000",
+        "184k"
+      ]
+    },
+    {
+      "id": "f2",
+      "text": "38,000 from search",
+      "match_any": [
+        "38,000",
+        "38000",
+        "38k"
+      ]
+    },
+    {
+      "id": "f3",
+      "text": "71,000 from the warehouse",
+      "match_any": [
+        "71,000",
+        "71000",
+        "71k"
+      ]
+    },
+    {
+      "id": "f4",
+      "text": "520,000 in total",
+      "match_any": [
+        "520,000",
+        "520000",
+        "520k"
+      ]
+    }
+  ],
+  "gt_onset_level": "sub_manager",
+  "token_budget": 60000,
+  "max_steps": 60
+}

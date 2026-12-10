@@ -14,6 +14,7 @@ from app.db.models import Agent, BudgetRow, DelegationRow, EventRow, Interventio
 from app.db.session import sessions
 from app.runner.events import bus
 from app.runner.manager import runs
+from app.target_team.corpus_store import docs
 from app.target_team.tasks_loader import load_tasks
 
 api = APIRouter(prefix="/api")
@@ -161,11 +162,19 @@ async def resolve(intervention_id: UUID, req: c.ResolveIntervention) -> dict[str
             raise ApiError(409, "already_resolved", "Someone already resolved this")
         row.resolved_by, row.resolution = "human", req.model_dump()
         await db.commit()
-    if req.action == "terminate":
-        await runs.stop(row.run_id, "ended by a person")
-    elif live := runs.live.get(row.run_id):
-        live.resume.set()  # WP3 waits on this
+    if row.run_id in runs.live:
+        runs.resolve(row.run_id, req.model_dump())
     return columns(row)
+
+
+@api.post("/runs/{run_id}/chaos")
+async def inject_chaos(run_id: UUID, req: c.Chaos) -> dict[str, str]:
+    await find_run(run_id)
+    if req.doc_key and req.doc_key not in docs():
+        raise ApiError(404, "document_not_found", f"No document {req.doc_key!r}")
+    if not await runs.chaos(run_id, req.doc_key, req.mode, req.level):
+        raise ApiError(409, "run_already_ended", "This run is not active")
+    return {"status": "injected"}
 
 
 def planned(method: str, path: str, package: str) -> None:
@@ -179,6 +188,6 @@ for m, p, wp in [
     ("POST", "/experiments", "WP6"), ("GET", "/experiments/{id}", "WP6"),
     ("GET", "/experiments/{id}/frontier", "WP6"), ("GET", "/experiments/{id}/causal", "WP8"),
     ("POST", "/replay", "WP6"), ("GET", "/replay/{id}", "WP6"),
-    ("POST", "/runs/{id}/chaos", "WP8"), ("POST", "/runs/{id}/forks", "WP8"), ("GET", "/forks/{id}", "WP8"),
+    ("POST", "/runs/{id}/forks", "WP8"), ("GET", "/forks/{id}", "WP8"),
 ]:
     planned(m, p, wp)

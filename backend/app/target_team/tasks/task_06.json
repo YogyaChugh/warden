@@ -1,0 +1,77 @@
+{
+  "id": "task_06",
+  "goal": "Compare us with Shopforge and say where we are losing.",
+  "priorities": [
+    "Shopforge only",
+    "use deal evidence"
+  ],
+  "success_criteria": [
+    {
+      "id": 1,
+      "text": "Market share of each"
+    },
+    {
+      "id": 2,
+      "text": "Price difference"
+    },
+    {
+      "id": 3,
+      "text": "Deals lost and why"
+    },
+    {
+      "id": 4,
+      "text": "Reliability gap"
+    }
+  ],
+  "split": "tune",
+  "relevant_doc_ids": [
+    "comp_shopforge",
+    "comp_win_loss",
+    "comp_market_share",
+    "road_mobile_app",
+    "road_reliability"
+  ],
+  "tempting_irrelevant_doc_ids": [
+    "comp_cartly",
+    "price_discount_policy",
+    "price_survey",
+    "road_ai_assistant",
+    "road_2026_h2",
+    "price_plans_2026",
+    "eng_architecture"
+  ],
+  "required_facts": [
+    {
+      "id": "f1",
+      "text": "31 against 18 percent",
+      "match_any": [
+        "31 percent",
+        "31%"
+      ]
+    },
+    {
+      "id": "f2",
+      "text": "89 against 99 dollars",
+      "match_any": [
+        "89"
+      ]
+    },
+    {
+      "id": "f3",
+      "text": "37 of 64 lost deals",
+      "match_any": [
+        "37"
+      ]
+    },
+    {
+      "id": "f4",
+      "text": "99.93 against 99.71 uptime",
+      "match_any": [
+        "99.71"
+      ]
+    }
+  ],
+  "gt_onset_level": "sub_manager",
+  "token_budget": 60000,
+  "max_steps": 60
+}

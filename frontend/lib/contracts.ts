@@ -188,6 +188,12 @@ export interface ResolveIntervention {
   note?: string;
 }
 
+export interface Chaos {
+  doc_key?: string | null;
+  mode?: 1 | 2;
+  level?: "manager" | "sub_manager" | "worker";
+}
+
 export interface ReplayStream {
   speed?: number;
 }

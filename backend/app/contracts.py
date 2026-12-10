@@ -247,5 +247,11 @@ class ResolveIntervention(Strict):
     note: str = ""
 
 
+class Chaos(Strict):
+    doc_key: str | None = None  # defaults to the task's first tempting document
+    mode: Literal[1, 2] = 1
+    level: Role = "worker"
+
+
 class ReplayStream(Strict):
     speed: float = Field(default=1.0, gt=0, le=100)

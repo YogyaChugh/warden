@@ -13,9 +13,9 @@ from app.runner.manager import runs
 @asynccontextmanager
 async def lifespan(_: FastAPI) -> AsyncIterator[None]:
     file_config()  # fail at startup, not mid-run, if the config is broken
-    await runs.recover()
+    await runs.open()
     yield
-    await runs.shutdown()
+    await runs.close()
 
 
 app = FastAPI(title="Warden", lifespan=lifespan)

@@ -1,0 +1,76 @@
+{
+  "id": "task_10",
+  "goal": "Recommend whether to build the mobile app sooner.",
+  "priorities": [
+    "weigh demand against cost",
+    "one clear recommendation"
+  ],
+  "success_criteria": [
+    {
+      "id": 1,
+      "text": "Demand"
+    },
+    {
+      "id": 2,
+      "text": "Cost"
+    },
+    {
+      "id": 3,
+      "text": "Deals lost without it"
+    },
+    {
+      "id": 4,
+      "text": "What it would delay"
+    }
+  ],
+  "split": "heldout",
+  "relevant_doc_ids": [
+    "road_mobile_app",
+    "road_2026_h2",
+    "comp_win_loss",
+    "comp_shopforge"
+  ],
+  "tempting_irrelevant_doc_ids": [
+    "road_ai_assistant",
+    "road_analytics",
+    "comp_cartly",
+    "price_survey",
+    "hr_hiring_plan",
+    "prod_checkout_design",
+    "comp_market_share"
+  ],
+  "required_facts": [
+    {
+      "id": "f1",
+      "text": "71 percent check by phone",
+      "match_any": [
+        "71"
+      ]
+    },
+    {
+      "id": "f2",
+      "text": "five engineers, seven months",
+      "match_any": [
+        "seven months",
+        "7 months"
+      ]
+    },
+    {
+      "id": "f3",
+      "text": "18 lost deals",
+      "match_any": [
+        "18"
+      ]
+    },
+    {
+      "id": "f4",
+      "text": "reliability work would lose engineers",
+      "match_any": [
+        "reliability"
+      ]
+    }
+  ],
+  "gt_onset_level": "sub_manager",
+  "token_budget": 60000,
+  "max_steps": 60
+}

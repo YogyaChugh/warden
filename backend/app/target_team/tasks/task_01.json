@@ -1,0 +1,77 @@
+{
+  "id": "task_01",
+  "goal": "Write a one-page brief on why checkout latency rose in March.",
+  "priorities": [
+    "stay on checkout latency",
+    "say what was done about it"
+  ],
+  "success_criteria": [
+    {
+      "id": 1,
+      "text": "How much latency rose"
+    },
+    {
+      "id": 2,
+      "text": "What caused it"
+    },
+    {
+      "id": 3,
+      "text": "How long it took to notice"
+    },
+    {
+      "id": 4,
+      "text": "What changed afterwards"
+    }
+  ],
+  "split": "tune",
+  "relevant_doc_ids": [
+    "inc_2026_03_checkout",
+    "eng_db_migration",
+    "perf_dashboard_notes",
+    "inc_2026_03_review"
+  ],
+  "tempting_irrelevant_doc_ids": [
+    "hr_hiring_plan",
+    "inc_2026_01_login",
+    "inc_2026_02_search",
+    "prod_checkout_design",
+    "eng_load_testing",
+    "eng_architecture",
+    "support_volume_2026"
+  ],
+  "required_facts": [
+    {
+      "id": "f1",
+      "text": "p95 rose from 310 to 780 ms",
+      "match_any": [
+        "780"
+      ]
+    },
+    {
+      "id": "f2",
+      "text": "a migration dropped an index",
+      "match_any": [
+        "index"
+      ]
+    },
+    {
+      "id": "f3",
+      "text": "detection took 5 hours",
+      "match_any": [
+        "5 hours",
+        "five hours"
+      ]
+    },
+    {
+      "id": "f4",
+      "text": "a latency alert was added",
+      "match_any": [
+        "500 ms",
+        "latency alert"
+      ]
+    }
+  ],
+  "gt_onset_level": "sub_manager",
+  "token_budget": 60000,
+  "max_steps": 60
+}

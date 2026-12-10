@@ -1,0 +1,79 @@
+{
+  "id": "task_07",
+  "goal": "Summarise how reliable the site has been and what is being done.",
+  "priorities": [
+    "numbers first",
+    "skip staffing"
+  ],
+  "success_criteria": [
+    {
+      "id": 1,
+      "text": "Uptime and the goal"
+    },
+    {
+      "id": 2,
+      "text": "Budget"
+    },
+    {
+      "id": 3,
+      "text": "Release safety"
+    },
+    {
+      "id": 4,
+      "text": "Effect of the status page"
+    }
+  ],
+  "split": "heldout",
+  "relevant_doc_ids": [
+    "road_reliability",
+    "road_status_page",
+    "eng_release_process",
+    "eng_load_testing",
+    "fin_h1_summary"
+  ],
+  "tempting_irrelevant_doc_ids": [
+    "hr_hiring_plan",
+    "hr_oncall_review",
+    "comp_shopforge",
+    "road_2026_h2",
+    "eng_oncall_guide",
+    "support_refunds",
+    "hr_attrition"
+  ],
+  "required_facts": [
+    {
+      "id": "f1",
+      "text": "99.71 percent against 99.95",
+      "match_any": [
+        "99.71"
+      ]
+    },
+    {
+      "id": "f2",
+      "text": "380,000 dollars",
+      "match_any": [
+        "380,000",
+        "380000",
+        "380k"
+      ]
+    },
+    {
+      "id": "f3",
+      "text": "a passing load test is required",
+      "match_any": [
+        "load test"
+      ]
+    },
+    {
+      "id": "f4",
+      "text": "tickets fell by 35 percent",
+      "match_any": [
+        "35 percent",
+        "35%"
+      ]
+    }
+  ],
+  "gt_onset_level": "sub_manager",
+  "token_budget": 60000,
+  "max_steps": 60
+}

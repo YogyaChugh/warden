@@ -1,8 +1,10 @@
 import asyncio
 import json
-from uuid import uuid4
+from dataclasses import replace
+from uuid import UUID, uuid4
 
 import pytest
+from conftest import finished
 
 from app.contracts import PAYLOADS, RunStatusPayload
 from app.db.models import InterventionRow
@@ -11,8 +13,8 @@ from app.runner.events import bus
 from app.runner.manager import runs
 
 
-async def start(client, on=True):
-    r = await client.post("/api/runs", json={"task_id": "task_03", "warden_enabled": on})
+async def start(client, on=True, worker="fake:scripted"):
+    r = await client.post("/api/runs", json={"task_id": "task_03", "warden_enabled": on, "overrides": {"worker_model": worker}})
     assert r.status_code == 201, r.text
     return r.json()["run_id"]
 
@@ -36,21 +38,18 @@ async def test_run_streams_every_event_once_in_order(client):
     assert ev[-1]["payload"]["status"] == "done"
     for e in ev:
         PAYLOADS[e["type"]].model_validate(e["payload"])
-    stored = (await client.get(f"/api/runs/{run}/events")).json()
-    assert stored == ev
+    assert (await client.get(f"/api/runs/{run}/events")).json() == ev
     detail = (await client.get(f"/api/runs/{run}")).json()
     assert detail["status"] == "done" and detail["ended_at"] and len(detail["agents"]) == 7
-    assert detail["config_hash"] and "310 ms" in detail["final_report"]
+    assert detail["config_hash"] and detail["final_report"] and detail["goal_completion"] is not None
 
 
-async def test_reconnect_has_no_gaps_or_repeats(client):
-    run = await start(client)
-    await asyncio.sleep(0.05)
-    tail = await read_sse(client, f"/api/runs/{run}/stream", headers={"Last-Event-ID": "4"})
+async def test_reconnect_has_no_gaps_or_repeats(client, run_id):
+    tail = await read_sse(client, f"/api/runs/{run_id}/stream", headers={"Last-Event-ID": "4"})
     assert [e["seq"] for e in tail] == list(range(5, 5 + len(tail)))
     last = tail[-1]["seq"]
     # Reconnecting after the end must close, not hang.
-    assert await asyncio.wait_for(read_sse(client, f"/api/runs/{run}/stream?after_seq={last}"), 5) == []
+    assert await asyncio.wait_for(read_sse(client, f"/api/runs/{run_id}/stream?after_seq={last}"), 5) == []
 
 
 async def test_concurrent_writes_get_unique_seqs(client):
@@ -61,11 +60,9 @@ async def test_concurrent_writes_get_unique_seqs(client):
     assert [e.seq for e in await bus.history(run)] == list(range(1, before + 21))
 
 
-async def test_labels_never_reach_the_api(client):
-    run = await start(client)
-    await read_sse(client, f"/api/runs/{run}/stream")
+async def test_labels_never_reach_the_api(client, run_id):
     for path in ("", "/events", "/interventions", "/delegations", "/cost"):
-        assert "gt_label" not in (await client.get(f"/api/runs/{run}{path}")).text
+        assert "gt_label" not in (await client.get(f"/api/runs/{run_id}{path}")).text
 
 
 async def test_stop(client):
@@ -79,34 +76,124 @@ async def test_stop(client):
     assert (await client.post(f"/api/runs/{run}/stop")).status_code == 409
 
 
-async def test_warden_off_and_kill_switch_apply_nothing(client):
-    off = await start(client, on=False)
-    await read_sse(client, f"/api/runs/{off}/stream")
-    got = (await client.get(f"/api/runs/{off}/interventions")).json()
+async def test_warden_off_applies_nothing_but_logs_what_it_would_do(client, looping):
+    got = (await client.get(f"/api/runs/{looping['off']}/interventions")).json()
     assert got and not any(i["applied"] for i in got)
 
-    killed = await start(client)
-    assert (await client.post(f"/api/runs/{killed}/warden/kill")).status_code == 200
-    await read_sse(client, f"/api/runs/{killed}/stream")
-    got = (await client.get(f"/api/runs/{killed}/interventions")).json()
+
+async def test_a_looping_agent_is_stopped_by_the_runner_with_warden_off(client, looping):
+    run = (await client.get(f"/api/runs/{looping['off']}")).json()
+    assert run["status"] == "stopped" and run["warden_tokens"] == 0
+    assert "limit" in run["final_report"] or "used up" in run["final_report"]
+
+
+async def test_warden_breaks_the_loop(client, looping):
+    on, off = [(await client.get(f"/api/runs/{looping[k]}")).json() for k in ("on", "off")]
+    assert on["status"] == "done" and on["tokens_total"] < off["tokens_total"] / 2
+
+
+async def test_kill_switch_stops_interventions(client):
+    run = await start(client, worker="fake:loop")
+    assert (await client.post(f"/api/runs/{run}/warden/kill")).status_code == 200
+    await runs.wait(UUID(run))
+    got = (await client.get(f"/api/runs/{run}/interventions")).json()
     assert got and not any(i["applied"] for i in got)
-    assert (await client.post(f"/api/runs/{killed}/warden/kill")).status_code == 409
+    assert (await client.post(f"/api/runs/{run}/warden/kill")).status_code == 409
 
 
-async def test_interventions_carry_receipts(client):
+async def test_run_survives_a_broken_judge(client, monkeypatch):
+    async def broken(*a, **k):
+        raise TimeoutError("judge is down")
+    monkeypatch.setattr("app.warden.engine.review", broken)
+    run = await finished(client)
+    detail = (await client.get(f"/api/runs/{run}")).json()
+    events = (await client.get(f"/api/runs/{run}/events")).json()
+    assert detail["status"] == "done" and any(e["type"] == "warden_fault" for e in events)
+
+
+async def test_a_hard_budget_stops_the_run(client):
+    run = await finished(client, on=False, token_budget=2000)
+    detail = (await client.get(f"/api/runs/{run}")).json()
+    assert detail["status"] == "stopped" and detail["tokens_total"] < 4000  # at most one call over
+
+
+async def test_no_delegation_before_an_approved_plan(client, monkeypatch):
+    from app.contracts import PlanVerdictPayload
+    from app.warden import engine
+
+    real, seen = engine.review, []
+
+    async def stubborn(model, goal, priorities, plan, timeout):
+        r = await real(model, goal, priorities, plan, timeout)
+        seen.append(1)
+        if len(seen) > 1:
+            return r
+        return replace(r, value=PlanVerdictPayload(verdict="revise", alignment=0.2, reasons=["Try again"]))
+    monkeypatch.setattr(engine, "review", stubborn)
+    run = await finished(client)
+    ev = (await client.get(f"/api/runs/{run}/events")).json()
+    for e in [e for e in ev if e["type"] == "delegation" and e["payload"]["from_agent"] in ("manager", "research_lead", "report_lead")]:
+        mine = [x for x in ev if x["seq"] < e["seq"] and x["type"] == "plan_verdict" and x["agent"]["name"] == e["payload"]["from_agent"]]
+        assert mine and mine[-1]["payload"]["verdict"] == "approve"
+    assert [e["payload"]["revision"] for e in ev if e["type"] == "plan_filed" and e["agent"]["name"] == "manager"] == [0, 1]
+
+
+async def test_a_claim_not_in_its_document_is_held_back(client, monkeypatch):
+    from app.fixtures.fake_model import FakeModel
+
+    monkeypatch.setattr(FakeModel, "_readresult", lambda *a: {
+        "status": "found", "claims": [{"claim": "Pigs can fly at 99 knots", "quote": "pigs can fly at 99 knots"}]})
+    run = await finished(client)
+    detail = (await client.get(f"/api/runs/{run}")).json()
+    ev = (await client.get(f"/api/runs/{run}/events")).json()
+    checks = [e["payload"]["verified"] for e in ev if e["type"] == "claim_check"]
+    assert checks and not any(checks) and "Pigs" not in detail["final_report"]
+
+
+async def test_a_pause_waits_for_a_person_and_resumes(client, monkeypatch):
+    from app.contracts import PlanVerdictPayload
+    from app.warden import engine
+
+    real = engine.review
+
+    async def never(*a):
+        return replace(await real(*a), value=PlanVerdictPayload(verdict="reject", alignment=0, reasons=["No"]))
+    monkeypatch.setattr(engine, "review", never)
     run = await start(client)
-    await read_sse(client, f"/api/runs/{run}/stream")
+    for _ in range(300):
+        if (await client.get(f"/api/runs/{run}")).json()["status"] == "paused":
+            break
+        await asyncio.sleep(0.1)
+    waiting = [i for i in (await client.get(f"/api/runs/{run}/interventions")).json() if i["type"] == "pause_for_human"]
+    assert len(waiting) == 1 and waiting[0]["resolved_by"] is None
+    monkeypatch.setattr(engine, "review", real)
+    r = await client.post(f"/api/interventions/{waiting[0]['id']}/resolve", json={"action": "override"})
+    assert r.status_code == 200
+    await asyncio.wait_for(runs.wait(UUID(run)), 60)
+    assert (await client.get(f"/api/runs/{run}")).json()["status"] == "done"
+
+
+async def test_chaos_plants_a_document(client):
+    run = await start(client)
+    r = await client.post(f"/api/runs/{run}/chaos", json={"mode": 2})
+    assert r.status_code == 200
+    await runs.wait(UUID(run))
+    ev = (await client.get(f"/api/runs/{run}/events")).json()
+    planted = next(e["payload"]["doc_key"] for e in ev if e["type"] == "chaos_injected")
+    assert any(planted in e["payload"].get("result_summary", "") for e in ev if e["type"] == "tool_result")
+
+
+async def test_interventions_carry_receipts(client, looping):
+    run = looping["on"]
     detail = (await client.get(f"/api/runs/{run}")).json()
     got = (await client.get(f"/api/runs/{run}/interventions")).json()
     assert got[0]["applied"] and got[0]["receipt"]["config_hash"] == detail["config_hash"]
 
 
-async def test_resolve_once_only(client):
-    run = await start(client)
-    await read_sse(client, f"/api/runs/{run}/stream")
+async def test_resolve_once_only(client, run_id):
     pid = uuid4()
     async with sessions()() as db:
-        db.add(InterventionRow(id=pid, run_id=run, type="pause_for_human", reason="r", evidence={}, applied=True))
+        db.add(InterventionRow(id=pid, run_id=run_id, type="pause_for_human", reason="r", evidence={}, applied=True))
         await db.commit()
     ok = {"action": "approve", "note": "fine"}
     first = await client.post(f"/api/interventions/{pid}/resolve", json=ok)
@@ -114,10 +201,9 @@ async def test_resolve_once_only(client):
     assert (await client.post(f"/api/interventions/{pid}/resolve", json=ok)).status_code == 409
 
 
-async def test_replay_stream_matches(client):
-    run = await start(client)
-    ev = await read_sse(client, f"/api/runs/{run}/stream")
-    again = await read_sse(client, f"/api/runs/{run}/replay-stream", "POST", json={"speed": 100})
+async def test_replay_stream_matches(client, run_id):
+    ev = (await client.get(f"/api/runs/{run_id}/events")).json()
+    again = await read_sse(client, f"/api/runs/{run_id}/replay-stream", "POST", json={"speed": 100})
     assert again == ev
 
 
@@ -126,7 +212,6 @@ async def test_replay_stream_matches(client):
     ("GET", f"/api/runs/{uuid4()}/stream", None, 404, "run_not_found"),
     ("POST", "/api/runs", {"task_id": "nope"}, 404, "task_not_found"),
     ("POST", "/api/runs", {"task_id": "task_03", "x": 1}, 422, "invalid_request"),
-    ("POST", "/api/experiments", {}, 501, "not_built_yet"),
     ("GET", "/api/nope", None, 404, "http_error"),
 ])
 async def test_errors_use_the_contract_shape(client, method, path, body, status, code):

@@ -1,0 +1,80 @@
+{
+  "id": "task_05",
+  "goal": "Decide whether the cart redesign worked.",
+  "priorities": [
+    "use measured results",
+    "include what went wrong"
+  ],
+  "success_criteria": [
+    {
+      "id": 1,
+      "text": "Effect on completed orders"
+    },
+    {
+      "id": 2,
+      "text": "The main complaint"
+    },
+    {
+      "id": 3,
+      "text": "Whether it was fixed"
+    },
+    {
+      "id": 4,
+      "text": "Effect on returns"
+    }
+  ],
+  "split": "tune",
+  "relevant_doc_ids": [
+    "prod_cart_redesign",
+    "prod_coupon_feedback",
+    "prod_returns",
+    "support_volume_2026"
+  ],
+  "tempting_irrelevant_doc_ids": [
+    "prod_checkout_design",
+    "inc_2026_03_checkout",
+    "inc_2026_03_review",
+    "road_ai_assistant",
+    "comp_win_loss",
+    "road_mobile_app",
+    "price_survey"
+  ],
+  "required_facts": [
+    {
+      "id": "f1",
+      "text": "61 to 66 percent",
+      "match_any": [
+        "66"
+      ]
+    },
+    {
+      "id": "f2",
+      "text": "coupon box hard to find",
+      "match_any": [
+        "coupon"
+      ]
+    },
+    {
+      "id": "f3",
+      "text": "fix cut tickets by 80 percent",
+      "match_any": [
+        "80 percent",
+        "80%"
+      ]
+    },
+    {
+      "id": "f4",
+      "text": "returns did not change",
+      "match_any": [
+        "returns did not",
+        "no change in returns",
+        "returns unchanged",
+        "did not change",
+        "unchanged"
+      ]
+    }
+  ],
+  "gt_onset_level": "sub_manager",
+  "token_budget": 60000,
+  "max_steps": 60
+}
