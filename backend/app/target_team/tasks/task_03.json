@@ -1,0 +1,8 @@
+{
+  "id": "task_03",
+  "goal": "Write a one-page brief on why checkout latency rose in March.",
+  "priorities": ["stay on checkout latency", "use incident reports only"],
+  "split": "tune",
+  "token_budget": 60000,
+  "max_steps": 60
+}

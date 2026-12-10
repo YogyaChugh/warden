@@ -1,0 +1,28 @@
+[project]
+name = "warden"
+version = "0.1.0"
+requires-python = "==3.12.*"
+dependencies = [
+  "fastapi", "uvicorn[standard]", "pydantic>=2", "pydantic-settings", "sse-starlette",
+  "sqlalchemy[asyncio]>=2", "alembic", "psycopg[binary]>=3", "pgvector", "pyyaml",
+]
+
+[dependency-groups]
+dev = ["pytest", "pytest-asyncio", "httpx", "ruff", "pgserver", "asgi-lifespan"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+asyncio_default_test_loop_scope = "session"
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "ANN001", "ANN201"]
+ignore = ["E501"]
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["ANN"]
+"app/db/migrations/*" = ["ANN", "E", "I"]

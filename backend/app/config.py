@@ -1,0 +1,52 @@
+import hashlib
+import json
+from functools import lru_cache
+from pathlib import Path
+from typing import Any
+
+import yaml
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+CONFIG_PATH = Path(__file__).resolve().parent.parent / "config" / "warden.yaml"
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_file=(".env", "../.env"), extra="ignore", env_ignore_empty=True)
+
+    database_url: str = "postgresql+psycopg://warden:warden@localhost:5432/warden"
+    worker_model: str = ""
+    warden_model: str = ""
+    embedding_model: str = ""
+    run_token_budget_default: int = 60_000
+    run_max_steps: int = 60
+    # No default on purpose: paid calls must refuse to start until someone sets a cap.
+    daily_spend_cap_usd: float | None = None
+    warden_enabled_default: bool = True
+    cors_origins: list[str] = ["http://localhost:3000"]
+
+
+@lru_cache
+def settings() -> Settings:
+    return Settings()
+
+
+@lru_cache
+def file_config() -> dict[str, Any]:
+    return yaml.safe_load(CONFIG_PATH.read_text())
+
+
+def run_config(task_id: str, warden_enabled: bool, overrides: dict[str, Any]) -> dict[str, Any]:
+    """Everything that determines how a run behaves. Never holds secrets."""
+    s = settings()
+    return {
+        "task_id": task_id,
+        "warden_enabled": warden_enabled,
+        "models": {"worker": s.worker_model, "warden": s.warden_model, "embedding": s.embedding_model},
+        "budgets": {"tokens": s.run_token_budget_default, "max_steps": s.run_max_steps},
+        **file_config(),
+        "overrides": overrides,
+    }
+
+
+def config_hash(config: dict[str, Any]) -> str:
+    return hashlib.sha256(json.dumps(config, sort_keys=True).encode()).hexdigest()[:16]
