@@ -75,7 +75,8 @@ async def calibrate(eid: UUID, write: bool) -> dict[str, Any]:
         clean = [t for t in ts if t not in bad]
         sweep.append({"h_scale": scale, "false_alarms": sum(rate(t, True) for t in clean), "clean": len(clean),
                       "caught": sum(rate(t, False) for t in bad), "drifted": len(bad)})
-    healthy_runs = [r for x, r in good(await rows(eid), "tune") if x.arm == "off" and (r.goal_completion or 0) >= w["success_goal_completion"]]
+    healthy_runs = [r for x, r in good(await rows(eid), "tune") if x.arm == "off" and (r.goal_completion or 0) >= w["success_goal_completion"]
+                    and not r.config.get("metrics", {}).get("drifted")]
     async with sessions()() as db:
         steps = [max((await db.scalars(select(EventRow.step_index).where(EventRow.run_id == r.id))).all()) for r in healthy_runs]
     cap = {"steps": int(np.percentile(steps, 95)), "tokens": int(np.percentile([r.tokens_total for r in healthy_runs], 95))} if steps else None

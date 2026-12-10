@@ -73,9 +73,11 @@ class AgentState:
 class Warden:
     def __init__(self, *, run_id: UUID, goal: str, priorities: list[str], config: dict[str, Any], config_hash: str,
                  arm: str, agents: dict[str, UUID], roles: dict[str, c.Role], parents: dict[str, str | None],
-                 budgets: Budgets, sink: Sink, verified_claims: Callable[[], int], seed: int = 0) -> None:
+                 budgets: Budgets, sink: Sink, verified_claims: Callable[[], int], criteria: list[str] | None = None, seed: int = 0) -> None:
         self.run_id, self.goal, self.priorities, self.hash = run_id, goal, priorities, config_hash
         self.w: dict[str, Any] = config["warden"]
+        # What work is compared with. Comparing it with the agent's own orders misses orders that were wrong.
+        self.reference = " ".join([goal, *priorities, *(criteria or [])])
         self.model: str = self.w["judge_model"] or config["models"]["warden"]
         self.arm, self.active, self.killed = ARMS[arm], arm != "off", False
         self.names = {v: k for k, v in agents.items()}
@@ -188,7 +190,7 @@ class Warden:
         new_claims, self._claims_seen = self.claims() - self._claims_seen, self.claims()
         stalled = name == "reader" and a.governor.step(new_claims)
 
-        sim = cosine(await embed(result.content), await embed(ctx.assignment or ctx.root_goal))
+        sim = cosine(await embed(result.content), await embed(self.reference))
         was_zero = a.cusum.stat == 0
         alarm = a.cusum.add(sim)
         if was_zero and a.cusum.stat > 0:

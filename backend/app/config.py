@@ -22,7 +22,7 @@ class Settings(BaseSettings):
     opencode_bin: str = "opencode"
     whowhen_dir: str = "~/agent-watchdog/data/whowhen/Hand-Crafted"
     free_models_only: bool = True
-    llm_concurrency: int = 3
+    llm_concurrency: int = 5
     langfuse_public_key: str = ""
     langfuse_secret_key: str = ""
     langfuse_host: str = "https://cloud.langfuse.com"

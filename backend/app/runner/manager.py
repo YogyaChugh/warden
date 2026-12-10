@@ -115,7 +115,7 @@ class RunManager:
         sink.budgets = Budgets(caps, PARENTS)
         rc.warden = Warden(run_id=run_id, goal=rc.goal, priorities=rc.priorities, config=config, config_hash=run.config_hash,
                            arm=arm, agents=rc.agents, roles=ROLES, parents=PARENTS, budgets=sink.budgets, sink=sink,
-                           verified_claims=lambda: rc.verified,
+                           verified_claims=lambda: rc.verified, criteria=[x["text"] for x in rc.criteria],
                            seed=int(hashlib.sha256(f"{task['id']}{seed}".encode()).hexdigest()[:8], 16))
         state: State = fork["state"] if fork else fresh_state()
         if fork:
