@@ -61,3 +61,7 @@ runs out hands its notes back to the manager. Nothing else changed, the drift th
 **This weakens the held-out test.** Tasks 7 to 10 had been run, and their scores seen, before the fix. The fix
 was set from tasks 1 to 6, but "held out" now means "not used to set numbers", not "never seen". The whole
 experiment is run again from the start, off arm included. After that it is not changed again, whatever it says.
+- **The check on the fix** was six Warden-on runs of tasks 1 to 6, looked at for one thing: do leads still
+  end runs early? None did (one run ended on the manager's budget, one on the run's). Scores were not a
+  reason to change anything. `random_rate` is set from the on arm's real step-in rate once those runs are in,
+  before any random_matched run starts.
