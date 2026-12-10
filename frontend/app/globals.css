@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+@theme static {
+  --color-page: #111111;
+  --color-panel: #191919;
+  --color-raised: #222222;
+  --color-line: #2e2e2e;
+  --color-ink: #efefef;
+  --color-soft: #a3a3a3;
+  --color-accent: #338ced;
+  /* drift and status: the same three everywhere */
+  --color-ok: #0aac23;
+  --color-warn: #d28e05;
+  --color-bad: #eb6263;
+  /* team levels */
+  --color-manager: #338ced;
+  --color-sub_manager: #e76624;
+  --color-worker: #00a888;
+  --font-sans: ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, monospace;
+}
+
+:root { color-scheme: dark; }
+body { background: var(--color-page); color: var(--color-ink); font-family: var(--font-sans); font-size: 14px; }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.react-flow__attribution { display: none; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

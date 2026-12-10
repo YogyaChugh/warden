@@ -51,6 +51,7 @@ async def main() -> None:
     p.add_argument("--tasks", default="all", help="all, tune, heldout, or a comma-separated list")
     p.add_argument("--repeats", type=int, default=1)
     p.add_argument("--parallel", type=int, default=3)
+    p.add_argument("--only", help="with run or resume: just these arms")
     p.add_argument("--write", action="store_true")
     p.add_argument("--limit", type=int, default=20)
     a = p.parse_args()
@@ -79,7 +80,7 @@ async def main() -> None:
         await forks.execute_all(await find(a.name), a.repeats, a.limit, a.parallel)
         await runs.close()
         return
-    await experiments.execute(eid, a.parallel)
+    await experiments.execute(eid, a.parallel, a.only.split(",") if a.only else None)
     await runs.close()
 
 

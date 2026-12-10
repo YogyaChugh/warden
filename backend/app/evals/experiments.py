@@ -11,11 +11,12 @@ from app.config import settings
 from app.db.models import Experiment, ExperimentRun, InterventionRow, Run
 from app.db.session import sessions
 from app.evals.stats import holm, mean_ci, paired_p
+from app.runner.events import bus
 from app.runner.manager import runs
 from app.target_team.tasks_loader import load_tasks
 
 log = logging.getLogger(__name__)
-LIMIT_WAIT_SECONDS = 1800
+LIMIT_WAIT_SECONDS = 1800  # a free model's daily limit is worth waiting out
 METRICS = ("goal_completion", "wasted_token_share", "tokens_total", "overhead_share", "seconds", "cost_list_usd", "cost_cached_usd")
 # Declared before any main run: every arm against Warden, on these two measures.
 DECLARED = ("goal_completion", "wasted_token_share")
@@ -44,8 +45,8 @@ async def rows(eid: UUID) -> list[tuple[ExperimentRun, Run]]:
             .where(ExperimentRun.experiment_id == eid).order_by(Run.started_at))).all()]
 
 
-async def execute(eid: UUID, parallel: int = 3) -> None:
-    """Do whatever is missing. Off and on come first in each repeat, because they matter most."""
+async def execute(eid: UUID, parallel: int = 3, only: list[str] | None = None) -> None:
+    """Do whatever is missing. Off and on come first, because they matter most."""
     async with sessions()() as db:
         e = await db.get(Experiment, eid)
     assert e
@@ -54,7 +55,8 @@ async def execute(eid: UUID, parallel: int = 3) -> None:
     done = {(x.task_id, x.arm, x.repeat_idx) for x, r in await rows(eid) if r.status in ("done", "stopped")}
     main = [a for a in cfg["arms"] if a in ("off", "on")]
     rest = [a for a in cfg["arms"] if a not in main]
-    todo = [(t, a, i) for group in (main, rest) for i in range(cfg["repeats"]) for t in cfg["task_ids"] for a in group]
+    todo = [(t, a, i) for group in (main, rest) for i in range(cfg["repeats"]) for t in cfg["task_ids"] for a in group
+            if not only or a in only]
     todo = [x for x in todo if x not in done]
     gate, failures = asyncio.Semaphore(parallel), 0
 
@@ -73,11 +75,15 @@ async def execute(eid: UUID, parallel: int = 3) -> None:
                 if run and run.status != "failed":
                     return
                 log.warning("%s %s #%s failed; waiting before another try", task_id, arm, i)
-                await asyncio.sleep(LIMIT_WAIT_SECONDS if not cfg["worker_model"].startswith("fake:") else 0)
+                if not cfg["worker_model"].startswith("fake:"):
+                    why = str((await bus.history(run_id))[-1].payload.get("reason", "")).lower()
+                    await asyncio.sleep(LIMIT_WAIT_SECONDS if "limit" in why or "quota" in why else 30)
             failures += 1
 
     await asyncio.gather(*(one(*x) for x in todo))
-    await _status(eid, "failed" if failures else "done")
+    done = {(x.task_id, x.arm, x.repeat_idx) for x, _ in good(await rows(eid))}
+    whole = len(done) == len(cfg["task_ids"]) * cfg["repeats"] * len(cfg["arms"])
+    await _status(eid, "done" if whole else "failed" if failures else "queued")
 
 
 def measures(r: Run) -> dict[str, float | None]:

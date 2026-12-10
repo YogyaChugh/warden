@@ -289,7 +289,7 @@ def build(rc: RunCtx, checkpointer: Any) -> Any:  # noqa: ANN401
             f"NOTES TAKEN: {len(state['notes'])}\nREPORT: {'ready' if state['draft'] else 'not started'}"), ManagerMove, usage)
         said = f"{m.action}: {m.subtask}"
         if m.action == "finish" and state["draft"]:
-            return Out({"next": "deliver"}, said)
+            return Out({"next": "deliver"}, f"finish: {state['draft'][:600]}")
         if m.action == "research":
             text = m.subtask or rc.goal
             if rc.redispatch.allow("research_lead", text):

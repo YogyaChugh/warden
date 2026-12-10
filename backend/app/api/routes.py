@@ -15,6 +15,7 @@ from app.db.models import (
     Agent,
     BudgetRow,
     DelegationRow,
+    DriftScore,
     EventRow,
     Experiment,
     Fork,
@@ -65,10 +66,13 @@ async def start_run(req: c.StartRun) -> c.RunCreated:
 
 
 @api.get("/runs")
-async def list_runs() -> list[dict[str, Any]]:
+async def list_runs(limit: int = 300) -> list[dict[str, Any]]:
+    peak = select(func.max(DriftScore.combined)).where(DriftScore.run_id == Run.id).scalar_subquery()
     async with sessions()() as db:
-        found = (await db.scalars(select(Run).order_by(Run.started_at.desc()))).all()
-    return [columns(r, "config", "final_report") | {"warden_enabled": r.config["warden_enabled"]} for r in found]
+        found = (await db.execute(select(Run, peak).order_by(Run.started_at.desc()).limit(min(limit, 1000)))).all()
+    return [columns(r, "config", "final_report") | {
+        "warden_enabled": r.config["warden_enabled"], "arm": r.config.get("arm"), "worker_model": r.config["models"]["worker"],
+        "fork_branch": r.config.get("branch"), "drift_peak": drift} for r, drift in found]
 
 
 @api.get("/runs/{run_id}")
