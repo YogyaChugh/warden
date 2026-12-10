@@ -10,7 +10,7 @@ import pytest
 BACKEND = Path(__file__).resolve().parent.parent
 _pg = pgserver.get_server(tempfile.mkdtemp(), cleanup_mode="delete")
 # Never let a developer's .env point the tests at a real model.
-os.environ |= {"WORKER_MODEL": "fake:scripted", "WARDEN_MODEL": "fake:scripted", "LANGFUSE_PUBLIC_KEY": "", "FREE_MODELS_ONLY": "true"}
+os.environ |= {"WORKER_MODEL": "fake:scripted", "WARDEN_MODEL": "fake:scripted", "LANGFUSE_PUBLIC_KEY": "", "FREE_MODELS_ONLY": "true", "FAKE_DELAY": "0"}
 os.environ["DATABASE_URL"] = _pg.get_uri().replace("postgresql://", "postgresql+psycopg://")
 subprocess.run([sys.executable, "-m", "alembic", "upgrade", "head"], cwd=BACKEND, check=True, capture_output=True)
 

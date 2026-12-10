@@ -84,7 +84,7 @@ export function Drift({ view }: { view: View }) {
   );
 }
 
-export function Cost({ view, run }: { view: View; run: RunDetail }) {
+export function Cost({ view }: { view: View }) {
   const { worker, warden } = view.meter;
   const row = (label: string, m: Meter) => (
     <tr><td className="py-1">{label}</td><td className="text-right">{num(m.calls)}</td><td className="text-right">{num(m.tokens)}</td><td className="text-right">{usd(m.list)}</td><td className="text-right">{m.input ? pct(m.cached / m.input) : "–"}</td></tr>

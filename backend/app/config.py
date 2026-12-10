@@ -22,6 +22,7 @@ class Settings(BaseSettings):
     opencode_bin: str = "opencode"
     whowhen_dir: str = "~/agent-watchdog/data/whowhen/Hand-Crafted"
     free_models_only: bool = True
+    fake_delay: float = 0.0  # seconds per simulated call, so a demo can be watched
     llm_concurrency: int = 5
     langfuse_public_key: str = ""
     langfuse_secret_key: str = ""

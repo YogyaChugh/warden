@@ -4,6 +4,7 @@ It exists to test the machinery and rehearse the demo. Numbers from it are not r
 It reads tempting documents now and then, so there is something for Warden to catch, and
 goes back on track when it sees a Warden message.
 """
+import asyncio
 import hashlib
 import json
 import re
@@ -11,6 +12,7 @@ from typing import Any
 
 from pydantic import BaseModel
 
+from app.config import settings
 from app.llm import Raw
 
 
@@ -31,6 +33,7 @@ class FakeModel:
         text = "\n".join(m["content"] for m in messages)
         out = getattr(self, "_" + schema.__name__.lower())(system, text)
         body = json.dumps(out)
+        await asyncio.sleep(settings().fake_delay)
         return Raw(body, (len(system) + len(text)) // 4, len(body) // 4 + 20)
 
     def _plan(self, system: str, text: str) -> dict[str, Any]:

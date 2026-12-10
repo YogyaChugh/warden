@@ -11,6 +11,7 @@ services:
     build: backend
     env_file: [{path: .env, required: false}]
     environment:
+      FAKE_DELAY: "0.7"
       DATABASE_URL: postgresql+psycopg://warden:warden@postgres:5432/warden
     ports: ["127.0.0.1:8000:8000"]
     depends_on: {postgres: {condition: service_healthy}}

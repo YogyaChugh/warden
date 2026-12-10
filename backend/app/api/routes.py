@@ -148,7 +148,9 @@ async def list_interventions(run_id: UUID) -> list[dict[str, Any]]:
 @api.get("/runs/{run_id}/delegations")
 async def list_delegations(run_id: UUID) -> list[dict[str, Any]]:
     await find_run(run_id)
-    return [columns(d) for d in await rows_for(DelegationRow, run_id)]
+    # Ids end in the step they were handed out on.
+    found = sorted(await rows_for(DelegationRow, run_id), key=lambda d: int(d.subtask_id.rsplit("-", 1)[1]))
+    return [columns(d) for d in found]
 
 
 @api.get("/runs/{run_id}/cost")

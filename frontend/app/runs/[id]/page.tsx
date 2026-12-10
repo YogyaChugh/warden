@@ -86,7 +86,7 @@ export default function RunPage() {
         <Card title="What happened">{events.length ? <Feed events={events} /> : <Loading what="events" />}</Card>
         <div className="grid min-w-0 content-start gap-4 lg:col-span-2 lg:grid-cols-2 2xl:col-span-1 2xl:grid-cols-1">
           <Card title="Drift" note="0 is on goal. Amber from 0.35, red from 0.60."><Drift view={view} /></Card>
-          <Card title="Cost"><Cost view={view} run={r} /></Card>
+          <Card title="Cost"><Cost view={view} /></Card>
           <Card title="Step-ins"><Interventions view={view} /></Card>
           <Card title="Budgets"><Budgets view={view} /></Card>
         </div>

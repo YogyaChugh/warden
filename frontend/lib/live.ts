@@ -14,8 +14,7 @@ export function useEvents(id: string, replay: number | null) {
   useEffect(() => {
     let last = 0;
     let queue: WardenEvent[] = [];
-    setEvents([]);
-    setLink("connecting");
+    const reset = () => { setEvents([]); setLink("connecting"); };
     const take = (e: WardenEvent) => {
       if (e.seq <= last) return;
       last = e.seq;
@@ -40,7 +39,7 @@ export function useEvents(id: string, replay: number | null) {
         }
         setLink("ended");
       })().catch((e) => { if (e.name !== "AbortError") setLink("lost"); });
-      return () => { stop.abort(); clearInterval(timer); };
+      return () => { stop.abort(); clearInterval(timer); reset(); };
     }
     // EventSource reconnects by itself and sends the last id it saw, so nothing is missed.
     const es = new EventSource(`${API}/runs/${id}/stream`);
@@ -51,7 +50,7 @@ export function useEvents(id: string, replay: number | null) {
       take(e);
       if (isEnd(e)) es.close();
     });
-    return () => { es.close(); clearInterval(timer); };
+    return () => { es.close(); clearInterval(timer); reset(); };
   }, [id, replay]);
   return { events, link };
 }
