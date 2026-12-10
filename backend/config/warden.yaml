@@ -11,7 +11,7 @@ warden:
   budget_warn_share: 0.8
   warden_spend_cap_usd: 0.25      # per run
   false_alarm_budget: 0.10
-  cusum_h: {manager: 0.40, sub_manager: 0.40, worker: 0.40}   # placeholders until calibrated
+  cusum_h: {manager: 0.228, sub_manager: 0.511, worker: 0.118}   # from calibrate, 39 agent traces
   drift_bands: {amber: 0.35, red: 0.60}
   success_goal_completion: 0.8
   judge_model: null               # falls back to WARDEN_MODEL
@@ -23,11 +23,11 @@ warden:
   governor: {start: 8, add: 1, cut: 0.5, floor: 2}
   reanchor_every: 3
   random_rate: 0.1                # random_matched arm; set from the "on" arm's real rate
-  cap_only: {steps: 30, tokens: 40000}   # cap_only arm; set from healthy runs
+  cap_only: {steps: 21, tokens: 34023}   # 95th percentile of 2 healthy runs
   wall_clock_seconds: 2400        # free models are slow
   budget_floor: {tokens: 6000, seconds: 900, tool_calls: 4}
   # Tier 1: the CUSUM adds (mu - similarity - slack) each step. Set by calibrate_drift.py.
-  cusum: {mu: {manager: 0.70, sub_manager: 0.65, worker: 0.65}, slack: 0.03}
+  cusum: {mu: {manager: 0.818, sub_manager: 0.742, worker: 0.773}, slack: 0.03}
   prompt_layout_check: true
 
 # US dollars per million tokens; the multipliers apply to the input price.

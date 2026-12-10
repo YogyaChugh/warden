@@ -37,3 +37,14 @@ Warden on, against each of the other six arms, on two measures: goal completion 
 share. Twelve comparisons, paired by task, exact sign-flip test, Holm-corrected, 0.05. Tasks 7 to 10
 are reported separately. Thresholds come from Warden-off runs of tasks 1 to 6 and are frozen first.
 Anything that does not separate is reported as unresolved.
+
+### Calibration, before the main experiment
+- Drift was first measured against each agent's own orders. On the pilot that was near chance at
+  picking out off-goal reads (AUC 0.54 over 29 reads), because a wrong order looks fine to whoever
+  follows it. Measured against the goal, priorities and success criteria it was 0.79 on the same
+  reads, then 0.85 on a fresh pilot. Tuning tasks only; tasks 7 to 10 are the test.
+- Thresholds are frozen from the second pilot: 3 of 3 drifting agents caught, 0 of 36 clean ones
+  flagged. Those are in-sample, so expect worse.
+- Leak test: the shape of a run (step, document id from other tasks) scores 0.14, well below 0.5.
+  Leaving one task out makes that guess lean the wrong way, so read it as "no help", not "perfectly inverted".
+- The step-and-token cap comes from only two healthy runs, so it is rough.

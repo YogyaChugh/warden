@@ -1,0 +1,68 @@
+{
+ "mu": {
+  "manager": 0.818,
+  "sub_manager": 0.742,
+  "worker": 0.773
+ },
+ "h": {
+  "manager": 0.228,
+  "sub_manager": 0.511,
+  "worker": 0.118
+ },
+ "cap_only": {
+  "steps": 21,
+  "tokens": 34023
+ },
+ "agent_traces": 39,
+ "sweep": [
+  {
+   "h_scale": 0.25,
+   "false_alarms": 11,
+   "clean": 36,
+   "caught": 3,
+   "drifted": 3
+  },
+  {
+   "h_scale": 0.5,
+   "false_alarms": 9,
+   "clean": 36,
+   "caught": 3,
+   "drifted": 3
+  },
+  {
+   "h_scale": 0.75,
+   "false_alarms": 5,
+   "clean": 36,
+   "caught": 3,
+   "drifted": 3
+  },
+  {
+   "h_scale": 1.0,
+   "false_alarms": 0,
+   "clean": 36,
+   "caught": 3,
+   "drifted": 3
+  },
+  {
+   "h_scale": 1.5,
+   "false_alarms": 0,
+   "clean": 36,
+   "caught": 3,
+   "drifted": 3
+  },
+  {
+   "h_scale": 2.0,
+   "false_alarms": 0,
+   "clean": 36,
+   "caught": 3,
+   "drifted": 3
+  },
+  {
+   "h_scale": 3.0,
+   "false_alarms": 0,
+   "clean": 36,
+   "caught": 2,
+   "drifted": 3
+  }
+ ]
+}
