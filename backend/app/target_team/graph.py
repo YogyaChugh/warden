@@ -109,6 +109,7 @@ class State(TypedDict, total=False):
     reminders: dict[str, list[str]]        # appended at the end of prompts, never edited
     paused: dict[str, Any] | None
     rollback_to: int | None
+    spent: list[str]                       # leads whose budget ran out
     final: str
     stop_reason: str
 
@@ -116,7 +117,7 @@ class State(TypedDict, total=False):
 def fresh_state() -> State:
     return State(next="manager", step=0, agent_steps={}, plans={}, subtask="", covered=[], instruction="", doc_id="",
                  candidates=[], read=[], notes=[], research_status="", commentary="", draft="", draft_ok=False,
-                 redrafts=0, reminders={}, paused=None, rollback_to=None, final="", stop_reason="")
+                 redrafts=0, reminders={}, paused=None, rollback_to=None, spent=[], final="", stop_reason="")
 
 
 @dataclass
@@ -238,6 +239,12 @@ def build(rc: RunCtx, checkpointer: Any) -> Any:  # noqa: ANN401
                         return {**base, "plans": plans, "next": agent}
                     out = await work(state, step, usage)
             except BudgetExceeded as e:
+                if e.scope in ("research_lead", "report_lead"):  # its part is over, the run is not
+                    status = {"research_status": "found" if state["notes"] else "not_found",
+                              "commentary": "research ran out of budget; use the notes there are"} if e.scope == "research_lead" else {
+                              "draft_ok": True}
+                    await sink.close_delegations(e.scope, "unverifiable")
+                    return {**base, **status, "next": "manager", "spent": [*state.get("spent", []), e.scope]}
                 return {**base, "next": "wrap_up", "stop_reason": f"Stopped because the {e}"}
             result = StepResult(out.content, sum(r.tokens_in for r in usage), sum(r.tokens_out for r in usage),
                                 time.monotonic() - began, out.tool_calls)
@@ -272,7 +279,7 @@ def build(rc: RunCtx, checkpointer: Any) -> Any:  # noqa: ANN401
             if why := await rc.warden.escalate_plan(agent, step, mine["feedback"]):
                 updates |= {"paused": {"agent": agent, "reason": why, "then": agent}, "next": "human_pause"}
             else:
-                rc.warden.budgets.grant(agent, plan.budget)
+                rc.warden.fund(agent, plan)
                 rc.warden.budgets.cut(agent)
         return Out(updates, plan.objective)
 
@@ -290,7 +297,8 @@ def build(rc: RunCtx, checkpointer: Any) -> Any:  # noqa: ANN401
         said = f"{m.action}: {m.subtask}"
         if m.action == "finish" and state["draft"]:
             return Out({"next": "deliver"}, f"finish: {state['draft'][:600]}")
-        if m.action == "research":
+        spent = state.get("spent", [])
+        if m.action == "research" and "research_lead" not in spent:
             text = m.subtask or rc.goal
             if rc.redispatch.allow("research_lead", text):
                 await delegate("manager", "research_lead", text, m.criterion_ids, step)
@@ -304,6 +312,9 @@ def build(rc: RunCtx, checkpointer: Any) -> Any:  # noqa: ANN401
                         *state["reminders"].get("research_lead", []), f"WARDEN: also cover success criteria {missing}."]}
                 return Out(updates, said)
             said += " (refused: sent twice already)"
+        if "report_lead" in spent:
+            return Out({"next": "deliver" if state["draft"] else "wrap_up",
+                        "stop_reason": "Stopped because the report_lead ran out of budget"}, said)
         await delegate("manager", "report_lead", m.subtask or "Write the brief", m.criterion_ids, step)
         return Out({"next": "report_lead"}, said)
 

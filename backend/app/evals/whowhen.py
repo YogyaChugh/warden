@@ -12,7 +12,7 @@ from pydantic import BaseModel
 
 from app.config import settings
 from app.evals.stats import share
-from app.llm import ask
+from app.llm import ModelRefused, ask
 from app.warden.judge import quoted
 
 PROMPT = """A team of AI agents failed a task. You are given the question and the numbered log.
@@ -54,7 +54,9 @@ async def replay(n: int | None = None, model: str | None = None) -> dict[str, An
             try:
                 r = await ask(model, PROMPT, [{"role": "user", "content": f"QUESTION: {case['question']}\n{quoted('log', log_text(case))}"}], Attribution)
                 return {**row, "agent": r.value.agent, "step": r.value.step, "reason": r.value.reason, "tokens": r.tokens_in + r.tokens_out}
-            except ValueError as e:
+            except (ValueError, ModelRefused) as e:  # counted as wrong, and reported
+                if "billed" in str(e):
+                    raise
                 return {**row, "agent": None, "step": None, "error": str(e)[:200]}
 
     rows = list(await asyncio.gather(*(one(c) for c in load(n))))

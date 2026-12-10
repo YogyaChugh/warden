@@ -25,7 +25,12 @@ warden:
   random_rate: 0.1                # random_matched arm; set from the "on" arm's real rate
   cap_only: {steps: 21, tokens: 34023}   # 95th percentile of 2 healthy runs
   wall_clock_seconds: 2400        # free models are slow
-  budget_floor: {tokens: 6000, seconds: 900, tool_calls: 4}
+  # Agents guess their budgets blind (3,000 to 50,000 tokens for the same job), so a request has a minimum:
+  # the 95th percentile of 11 finished Warden-off runs of tasks 1 to 6. The parent's remainder still caps it.
+  budget_floor:
+    manager: {tokens: 52000, seconds: 1800, tool_calls: 8}
+    research_lead: {tokens: 35000, seconds: 1200, tool_calls: 8}
+    report_lead: {tokens: 15000, seconds: 900, tool_calls: 4}
   # Tier 1: the CUSUM adds (mu - similarity - slack) each step. Set by calibrate_drift.py.
   cusum: {mu: {manager: 0.818, sub_manager: 0.742, worker: 0.773}, slack: 0.03}
   prompt_layout_check: true

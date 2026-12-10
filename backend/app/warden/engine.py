@@ -137,11 +137,14 @@ class Warden:
         if verdict.verdict == "approve":
             self.plans[name] = True
             if self.on and self.arm.gate:
-                # Agents guess badly at how long a model takes, so a request has a floor. It is still capped by the parent.
-                floor = self.w["budget_floor"]
-                self.budgets.grant(name, plan.budget.model_copy(update={
-                    k: max(v, getattr(plan.budget, k)) for k, v in floor.items()}))
+                self.fund(name, plan)
         return verdict
+
+    def fund(self, name: str, plan: c.Plan) -> None:
+        """Grant what the plan asks for, but never less than a healthy run needs or more than the parent has."""
+        floor = self.w["budget_floor"].get(name, {})
+        self.budgets.grant(name, plan.budget.model_copy(update={
+            k: max(v, getattr(plan.budget, k)) for k, v in floor.items()}))
 
     async def _review(self, name: str, plan: c.Plan) -> PlanVerdict:
         r = await review(self.model, self.goal, self.priorities, plan, self.w["judge_timeout_seconds"])

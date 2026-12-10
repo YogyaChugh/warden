@@ -48,3 +48,16 @@ Anything that does not separate is reported as unresolved.
 - Leak test: the shape of a run (step, document id from other tasks) scores 0.14, well below 0.5.
   Leaving one task out makes that guess lean the wrong way, so read it as "no help", not "perfectly inverted".
 - The step-and-token cap comes from only two healthy runs, so it is rough.
+
+### First run of the main experiment (v1), and why it was repeated
+Sixty runs, Warden off and on. Warden on was clearly worse: goal completion 0.64 against 0.81. The numbers
+are kept in `results/main_v1.json`. Two design mistakes explain it, and neither had shown up, because the
+pilot only ran with Warden off:
+- Leads guess their own budget without knowing what a step costs (3,000 to 50,000 tokens for the same job),
+  and Warden held them to the guess.
+- One lead running out ended the whole run with no report.
+Fixes: a grant is at least the 95th percentile of finished Warden-off runs on tasks 1 to 6, and a lead that
+runs out hands its notes back to the manager. Nothing else changed, the drift thresholds included.
+**This weakens the held-out test.** Tasks 7 to 10 had been run, and their scores seen, before the fix. The fix
+was set from tasks 1 to 6, but "held out" now means "not used to set numbers", not "never seen". The whole
+experiment is run again from the start, off arm included. After that it is not changed again, whatever it says.

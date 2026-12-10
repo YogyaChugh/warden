@@ -236,3 +236,21 @@ async def test_restart_fails_orphaned_runs(client):
 async def test_wrong_payload_is_refused(client):
     with pytest.raises(TypeError):
         await bus.append(uuid4(), "tool_call", RunStatusPayload(status="done"))
+
+
+async def test_a_lead_out_of_budget_hands_back_what_it_has(client, monkeypatch):
+    """Its part ends; the run goes on to a report."""
+    from app.contracts import Budget
+    from app.warden.engine import Warden
+
+    fund = Warden.fund
+    monkeypatch.setattr(Warden, "fund", lambda self, name, plan: self.budgets.grant(
+        name, Budget(tokens=1500, seconds=900, tool_calls=30)) if name == "research_lead" else fund(self, name, plan))
+    run_id = await finished(client)
+    run = (await client.get(f"/api/runs/{run_id}")).json()
+    assert run["status"] == "done" and run["final_report"]
+
+
+async def test_a_plan_gets_at_least_what_a_healthy_run_needs(client, run_id):
+    run = (await client.get(f"/api/runs/{run_id}")).json()
+    assert all(b["tokens_limit"] >= 10_000 for b in run["budgets"])
