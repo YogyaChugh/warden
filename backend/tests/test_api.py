@@ -229,7 +229,7 @@ async def test_restart_fails_orphaned_runs(client):
     async with sessions()() as db:
         await db.execute(update(Run).where(Run.id == run).values(status="running"))
         await db.commit()
-    await runs.recover()
+    await runs.recover(0)
     assert (await client.get(f"/api/runs/{run}")).json()["status"] == "failed"
 
 

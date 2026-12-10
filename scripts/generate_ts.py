@@ -38,7 +38,7 @@ def build() -> str:
         if not (isinstance(m, type) and issubclass(m, c.Strict)) or m is c.Strict or name == "Event":
             continue
         # Request bodies may omit fields with defaults; everything we send always has them.
-        request = m in (c.StartRun, c.ResolveIntervention, c.ReplayStream, c.Chaos)
+        request = m in (c.StartRun, c.ResolveIntervention, c.ReplayStream, c.Chaos, c.StartExperiment, c.StartFork, c.StartReplay)
         out.append(f"export interface {name} {{")
         for f, info in m.model_fields.items():
             out.append(f"  {f}{'?' if request and not info.is_required() else ''}: {ts(info.annotation)};")

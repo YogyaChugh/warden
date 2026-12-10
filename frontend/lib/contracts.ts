@@ -194,6 +194,25 @@ export interface Chaos {
   level?: "manager" | "sub_manager" | "worker";
 }
 
+export interface StartExperiment {
+  name: string;
+  task_ids: Array<string>;
+  repeats?: number;
+  arms?: Array<"off" | "on" | "judge_every_step" | "tier0_only" | "cap_only" | "random_matched" | "reanchor">;
+}
+
+export interface StartFork {
+  event_seq: number;
+  intervention_type: "warn" | "force_replan" | "cut_budget" | "rollback_retry";
+  k?: number;
+}
+
+export interface StartReplay {
+  dataset?: "whowhen";
+  n?: number;
+  classifier_config?: Record<string, string>;
+}
+
 export interface ReplayStream {
   speed?: number;
 }

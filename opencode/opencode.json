@@ -1,0 +1,2 @@
+{"$schema": "https://opencode.ai/config.json", "share": "disabled", "snapshot": false, "autoupdate": false,
+ "small_model": "opencode-go/subq-savant-1.4-free", "model": "opencode-go/subq-savant-1.4-free", "compaction": {"auto": false}}

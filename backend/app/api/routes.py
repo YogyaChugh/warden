@@ -1,7 +1,8 @@
 import asyncio
+import json
 from collections.abc import AsyncIterator
 from typing import Any
-from uuid import UUID
+from uuid import UUID, uuid4
 
 from fastapi import APIRouter, Header
 from sqlalchemy import func, select
@@ -9,9 +10,21 @@ from sse_starlette import EventSourceResponse, ServerSentEvent
 
 from app import contracts as c
 from app.api.errors import ApiError
-from app.config import settings
-from app.db.models import Agent, BudgetRow, DelegationRow, EventRow, InterventionRow, Run
+from app.config import CONFIG_PATH, settings
+from app.db.models import (
+    Agent,
+    BudgetRow,
+    DelegationRow,
+    EventRow,
+    Experiment,
+    Fork,
+    InterventionRow,
+    ReplayCase,
+    ReplayResult,
+    Run,
+)
 from app.db.session import sessions
+from app.evals import experiments, forks, whowhen
 from app.runner.events import bus
 from app.runner.manager import runs
 from app.target_team.corpus_store import docs
@@ -177,17 +190,123 @@ async def inject_chaos(run_id: UUID, req: c.Chaos) -> dict[str, str]:
     return {"status": "injected"}
 
 
-def planned(method: str, path: str, package: str) -> None:
-    """Contract endpoints owned by a later work package: honest 501s, never fake data."""
-    async def endpoint() -> None:
-        raise ApiError(501, "not_built_yet", f"Arrives with {package}")
-    api.add_api_route(path, endpoint, methods=[method], name=f"{method} {path}")
+background: set[asyncio.Task[Any]] = set()
 
 
-for m, p, wp in [
-    ("POST", "/experiments", "WP6"), ("GET", "/experiments/{id}", "WP6"),
-    ("GET", "/experiments/{id}/frontier", "WP6"), ("GET", "/experiments/{id}/causal", "WP8"),
-    ("POST", "/replay", "WP6"), ("GET", "/replay/{id}", "WP6"),
-    ("POST", "/runs/{id}/forks", "WP8"), ("GET", "/forks/{id}", "WP8"),
-]:
-    planned(m, p, wp)
+def later(work: Any) -> None:  # noqa: ANN401
+    """asyncio only keeps a weak reference to a task, so hold one until it ends."""
+    t = asyncio.create_task(work)
+    background.add(t)
+    t.add_done_callback(background.discard)
+
+
+@api.post("/experiments", status_code=201)
+async def start_experiment(req: c.StartExperiment) -> dict[str, str]:
+    for t in req.task_ids:
+        if t not in load_tasks():
+            raise ApiError(404, "task_not_found", f"No task {t!r}")
+    eid = await experiments.create(req.name, req.task_ids, req.repeats, list(req.arms))
+    later(experiments.execute(eid))
+    return {"experiment_id": str(eid)}
+
+
+@api.get("/experiments")
+async def list_experiments() -> list[dict[str, Any]]:
+    async with sessions()() as db:
+        found = (await db.scalars(select(Experiment).order_by(Experiment.created_at.desc()))).all()
+    return [columns(e) for e in found]
+
+
+async def find_summary(experiment_id: UUID) -> dict[str, Any]:
+    got = await experiments.summary(experiment_id)
+    if got is None:
+        raise ApiError(404, "experiment_not_found", f"No experiment {experiment_id}")
+    return got
+
+
+@api.get("/experiments/{experiment_id}")
+async def get_experiment(experiment_id: UUID) -> dict[str, Any]:
+    return await find_summary(experiment_id)
+
+
+@api.get("/experiments/{experiment_id}/frontier")
+async def get_frontier(experiment_id: UUID) -> list[dict[str, Any]]:
+    keep = ("arm", "runs", "cost_list_usd", "cost_cached_usd", "goal_completion", "seconds")
+    return [{k: row[k] for k in keep} for row in (await find_summary(experiment_id))["arms"]]
+
+
+@api.get("/experiments/{experiment_id}/causal")
+async def get_causal(experiment_id: UUID) -> list[dict[str, Any]]:
+    await find_summary(experiment_id)
+    return await forks.causal(experiment_id)
+
+
+@api.post("/runs/{run_id}/forks", status_code=201)
+async def start_fork(run_id: UUID, req: c.StartFork) -> dict[str, str]:
+    run = await find_run(run_id)
+    if run.status not in ("done", "stopped"):
+        raise ApiError(409, "run_not_finished", "Only a finished run can be forked")
+    try:
+        fid = await forks.create(run_id, req.event_seq, req.intervention_type, req.k)
+    except forks.CannotFork as e:
+        raise ApiError(409, "cannot_fork", str(e)) from e
+    later(forks.execute(fid))
+    return {"fork_id": str(fid)}
+
+
+@api.get("/runs/{run_id}/forks")
+async def list_forks(run_id: UUID) -> list[dict[str, Any]]:
+    await find_run(run_id)
+    return [columns(f) for f in await rows_for(Fork, run_id)]
+
+
+@api.get("/forks/{fork_id}")
+async def get_fork(fork_id: UUID) -> dict[str, Any]:
+    got = await forks.detail(fork_id)
+    if got is None:
+        raise ApiError(404, "fork_not_found", f"No fork {fork_id}")
+    return got
+
+
+async def run_replay(case_id: UUID, n: int, model: str | None) -> None:
+    try:
+        got = await whowhen.replay(n, model)
+    except Exception as e:
+        got = {"error": str(e)[:300]}
+    async with sessions()() as db:
+        db.add(ReplayResult(case_id=case_id, predicted={"rows": got.pop("rows", [])}, metrics=got))
+        await db.commit()
+
+
+@api.post("/replay", status_code=201)
+async def start_replay(req: c.StartReplay) -> dict[str, str]:
+    if not whowhen.load(1):
+        raise ApiError(409, "dataset_missing", "The Who&When files are not on this machine; see README")
+    case = ReplayCase(id=uuid4(), source=req.dataset, trace_ref=f"first {req.n}", annotated_labels={})
+    async with sessions()() as db:
+        db.add(case)
+        await db.commit()
+    later(run_replay(case.id, req.n, req.classifier_config.get("model")))
+    return {"replay_id": str(case.id)}
+
+
+@api.get("/replay")
+async def list_replays() -> list[dict[str, Any]]:
+    async with sessions()() as db:
+        return [columns(x) for x in (await db.scalars(select(ReplayCase))).all()]
+
+
+@api.get("/replay/{replay_id}")
+async def get_replay(replay_id: UUID) -> dict[str, Any]:
+    async with sessions()() as db:
+        if await db.get(ReplayCase, replay_id) is None:
+            raise ApiError(404, "replay_not_found", f"No replay {replay_id}")
+        got = await db.scalar(select(ReplayResult).where(ReplayResult.case_id == replay_id))
+    return {"status": "done", **got.metrics, **got.predicted} if got else {"status": "running"}
+
+
+@api.get("/results")
+async def get_results() -> dict[str, Any]:
+    """Saved results of the offline tests (judge report card, Who&When, leak test)."""
+    folder = CONFIG_PATH.parents[2] / "results"
+    return {p.stem: json.loads(p.read_text()) for p in sorted(folder.glob("*.json"))}

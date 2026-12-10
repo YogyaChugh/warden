@@ -19,8 +19,10 @@ class Settings(BaseSettings):
     embedding_model: str = "BAAI/bge-small-en-v1.5"
     openai_base_url: str = "https://opencode.ai/inference/go/openai/v1"
     openai_api_key: str = ""
+    opencode_bin: str = "opencode"
+    whowhen_dir: str = "~/agent-watchdog/data/whowhen/Hand-Crafted"
     free_models_only: bool = True
-    llm_concurrency: int = 2
+    llm_concurrency: int = 3
     langfuse_public_key: str = ""
     langfuse_secret_key: str = ""
     langfuse_host: str = "https://cloud.langfuse.com"

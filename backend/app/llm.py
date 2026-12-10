@@ -113,6 +113,10 @@ def backend(model: str) -> Backend:
         from app.fixtures.fake_model import FakeModel
 
         return FakeModel(loops=model == "fake:loop")
+    if model.startswith("opencode:"):
+        from app.opencode import OpenCode
+
+        return OpenCode(model)
     return OpenAICompatible(model)
 
 

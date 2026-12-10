@@ -5,6 +5,7 @@ import logging
 import time
 from contextlib import AsyncExitStack
 from dataclasses import dataclass, field
+from datetime import timedelta
 from typing import Any
 from uuid import UUID, uuid4
 
@@ -16,7 +17,7 @@ from sqlalchemy import func, select, update
 
 from app import contracts as c
 from app.config import config_hash, run_config, settings
-from app.db.models import Agent, ChaosInjection, Run
+from app.db.models import Agent, ChaosInjection, EventRow, Run
 from app.db.session import sessions
 from app.evals.tracing import tracer
 from app.llm import ModelLimit, ModelRefused
@@ -58,7 +59,7 @@ class RunManager:
         self._stack = AsyncExitStack()
         self._beat: asyncio.Task[None] | None = None
 
-    async def open(self) -> None:
+    async def open(self, *, quiet_seconds: int = 900) -> None:
         self._stack = AsyncExitStack()
         uri = settings().database_url.replace("postgresql+psycopg://", "postgresql://")
         pool = AsyncConnectionPool(uri, max_size=6, open=False, kwargs={
@@ -67,7 +68,7 @@ class RunManager:
         self.saver = AsyncPostgresSaver(pool)  # type: ignore[arg-type]
         await self.saver.setup()
         await corpus_store.index()
-        await self.recover()
+        await self.recover(quiet_seconds)
         self._beat = asyncio.create_task(self._heartbeat())
 
     async def close(self) -> None:
@@ -255,10 +256,13 @@ class RunManager:
         return True
 
     # ---- housekeeping ----
-    async def recover(self) -> None:
-        """After a crash nothing is executing, so anything still 'running' is an orphan."""
+    async def recover(self, quiet_seconds: int = 900) -> None:
+        """After a crash, fail runs nobody is executing. Recent activity may be another process's experiment."""
+        last = select(func.max(EventRow.ts)).where(EventRow.run_id == Run.id).scalar_subquery()
+        old = func.now() - timedelta(seconds=quiet_seconds)
         async with sessions()() as db:
-            ids = (await db.scalars(select(Run.id).where(Run.status.not_in(ENDED)))).all()
+            ids = (await db.scalars(select(Run.id).where(
+                Run.status.not_in(ENDED), func.coalesce(last, Run.started_at) < old))).all()
         for run_id in ids:
             if run_id not in self.live:
                 await self.set_status(run_id, "failed", "the server restarted during this run")

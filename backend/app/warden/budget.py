@@ -17,10 +17,11 @@ class Meter:
     warned: bool = False
 
     def over(self) -> str | None:
-        for name in ("tokens", "seconds", "tool_calls"):
+        for name in ("tokens", "seconds"):
             if getattr(self, f"{name}_used") >= getattr(self, f"{name}_limit"):
                 return name
-        return None
+        # A report lead may rightly plan for no tool calls at all.
+        return "tool_calls" if self.tool_calls_used > self.tool_calls_limit else None
 
     def share(self) -> float:
         return max(getattr(self, f"{n}_used") / max(1, getattr(self, f"{n}_limit"))

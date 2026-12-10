@@ -253,5 +253,24 @@ class Chaos(Strict):
     level: Role = "worker"
 
 
+class StartExperiment(Strict):
+    name: str = Field(min_length=1, max_length=80)
+    task_ids: list[str] = Field(min_length=1)
+    repeats: int = Field(default=1, ge=1, le=5)
+    arms: list[Arm] = Field(default=["off", "on"], min_length=1)
+
+
+class StartFork(Strict):
+    event_seq: int
+    intervention_type: Literal["warn", "force_replan", "cut_budget", "rollback_retry"]
+    k: int = Field(default=3, ge=1, le=5)
+
+
+class StartReplay(Strict):
+    dataset: Literal["whowhen"] = "whowhen"
+    n: int = Field(default=58, ge=1, le=58)
+    classifier_config: dict[str, str] = {}  # {"model": "provider:name"}
+
+
 class ReplayStream(Strict):
     speed: float = Field(default=1.0, gt=0, le=100)

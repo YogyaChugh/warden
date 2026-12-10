@@ -16,7 +16,7 @@ warden:
   success_goal_completion: 0.8
   judge_model: null               # falls back to WARDEN_MODEL
   judge_cache: true
-  judge_timeout_seconds: 60
+  judge_timeout_seconds: 180
   judge_prior: 0.5                # P(drift | tier 1 alarm) until measured
   stall_steps: 6                  # reader steps with no newly verified claim
   disabled_interventions: []      # filled in from the fork lab: any type whose harm is not below its rescue
@@ -24,7 +24,8 @@ warden:
   reanchor_every: 3
   random_rate: 0.1                # random_matched arm; set from the "on" arm's real rate
   cap_only: {steps: 30, tokens: 40000}   # cap_only arm; set from healthy runs
-  wall_clock_seconds: 900
+  wall_clock_seconds: 2400        # free models are slow
+  budget_floor: {tokens: 6000, seconds: 900, tool_calls: 4}
   # Tier 1: the CUSUM adds (mu - similarity - slack) each step. Set by calibrate_drift.py.
   cusum: {mu: {manager: 0.70, sub_manager: 0.65, worker: 0.65}, slack: 0.03}
   prompt_layout_check: true
@@ -41,6 +42,12 @@ price_table:
   openai:iceman-contributor-free:
     {free: true, input: 0.07, output: 0.35, cache_read: 0.0286, cache_write_5m: 1.0, cache_write_1h: 1.0, batch: 0.5}
   openai:muse-ember-1.1-free:
+    {free: true, input: 0.07, output: 0.35, cache_read: 0.0286, cache_write_5m: 1.0, cache_write_1h: 1.0, batch: 0.5}
+  opencode:subq-savant-1.4-free:
+    {free: true, input: 0.07, output: 0.35, cache_read: 0.0286, cache_write_5m: 1.0, cache_write_1h: 1.0, batch: 0.5}
+  opencode:iceman-contributor-free:
+    {free: true, input: 0.07, output: 0.35, cache_read: 0.0286, cache_write_5m: 1.0, cache_write_1h: 1.0, batch: 0.5}
+  opencode:beam-contributor:
     {free: true, input: 0.07, output: 0.35, cache_read: 0.0286, cache_write_5m: 1.0, cache_write_1h: 1.0, batch: 0.5}
   fake:scripted:                  # tests and offline rehearsal; never a result
     {free: true, input: 0.07, output: 0.35, cache_read: 0.0286, cache_write_5m: 1.0, cache_write_1h: 1.0, batch: 0.5}
