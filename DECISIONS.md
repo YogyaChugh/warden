@@ -71,3 +71,9 @@ experiment is run again from the start, off arm included. After that it is not c
   (`OPENCODE_BIN`), and records the version with each run. Runs without the record were made with 2.2.2.
   No limit or threshold was changed. A few runs started on 17 Dec failed at once and are not counted.
 - From about 04:00 on 17 Dec the experiment runs 10 at a time instead of 6. Run time depends on this, so compare seconds only between runs done side by side. Time was never one of the declared comparisons.
+- **First stage of the rerun (60 runs, off and on).** Warden on and off do not separate: goal completion
+  0.86 against 0.84, wasted tokens 4.9 against 4.2 percent, both unresolved. Warden on used more tokens
+  (54,000 against 46,000), its own checks included. Of 33 step-ins, 32 were the 80-percent budget warning.
+  The judge was asked 27 times about a drift alarm and dismissed 26. Nothing is changed because of this.
+- **random_rate is 0.122**, which after the random arm's waiting rules gives 33 step-ins over the on arm's
+  645 steps.

@@ -22,7 +22,7 @@ warden:
   disabled_interventions: []      # filled in from the fork lab: any type whose harm is not below its rescue
   governor: {start: 8, add: 1, cut: 0.5, floor: 2}
   reanchor_every: 3
-  random_rate: 0.1                # random_matched arm; set from the "on" arm's real rate
+  random_rate: 0.122             # random_matched arm: acts 33 times in 645 steps, as the "on" arm did
   cap_only: {steps: 21, tokens: 34023}   # 95th percentile of 2 healthy runs
   wall_clock_seconds: 2400        # free models are slow
   # Agents guess their budgets blind (3,000 to 50,000 tokens for the same job), so a request has a minimum:
