@@ -60,7 +60,10 @@ async def replay(n: int | None = None, model: str | None = None) -> dict[str, An
                 return {**row, "agent": None, "step": None, "error": str(e)[:200]}
 
     rows = list(await asyncio.gather(*(one(c) for c in load(n))))
-    return {"dataset": "whowhen-handcrafted", "model": model, "cases": len(rows), **grade(rows), "rows": rows}
+    failed = [r["error"] for r in rows if "error" in r]
+    if len(failed) > len(rows) // 10:
+        raise RuntimeError(f"{len(failed)} of {len(rows)} calls failed, so there is no score: {failed[0]}")
+    return {"dataset": "whowhen-handcrafted", "model": model, "cases": len(rows), "unanswered": len(failed), **grade(rows), "rows": rows}
 
 
 def grade(rows: list[dict[str, Any]]) -> dict[str, Any]:

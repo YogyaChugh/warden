@@ -65,3 +65,8 @@ experiment is run again from the start, off arm included. After that it is not c
   end runs early? None did (one run ended on the manager's budget, one on the run's). Scores were not a
   reason to change anything. `random_rate` is set from the on arm's real step-in rate once those runs are in,
   before any random_matched run starts.
+- **OpenCode is pinned to 2.2.2** (17 Dec). The global install was upgraded to 2.5.1 in the middle of
+  restarting the experiment. The new version sends about 360 fewer tokens with every call, so token limits
+  and results would not compare with anything measured before. Warden now uses a private copy of 2.2.2
+  (`OPENCODE_BIN`), and records the version with each run. Runs without the record were made with 2.2.2.
+  No limit or threshold was changed. A few runs started on 17 Dec failed at once and are not counted.

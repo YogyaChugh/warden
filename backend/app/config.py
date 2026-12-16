@@ -1,5 +1,6 @@
 import hashlib
 import json
+import subprocess
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -55,7 +56,18 @@ def run_config(task_id: str, warden_enabled: bool, overrides: dict[str, Any]) ->
         "budgets": {"tokens": s.run_token_budget_default, "max_steps": s.run_max_steps},
         **file_config(),
         "overrides": overrides,
+        "opencode_version": opencode_version(),
     }
+
+
+@lru_cache
+def opencode_version() -> str | None:
+    """OpenCode adds its own text to every call, so runs made with different versions do not compare."""
+    try:
+        r = subprocess.run([settings().opencode_bin, "--version"], capture_output=True, text=True, timeout=30, stdin=subprocess.DEVNULL)
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    return r.stdout.strip() or None
 
 
 def config_hash(config: dict[str, Any]) -> str:
