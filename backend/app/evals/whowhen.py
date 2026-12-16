@@ -47,13 +47,22 @@ def log_text(case: dict[str, Any], budget: int = 36_000) -> str:
 async def replay(n: int | None = None, model: str | None = None) -> dict[str, Any]:
     model = model or settings().warden_model
     gate = asyncio.Semaphore(settings().llm_concurrency)
+    # Answers are kept as they arrive, so a rerun only asks the cases that failed.
+    kept = Path(__file__).resolve().parents[2] / ".cache" / f"whowhen-{model.replace(':', '-')}.jsonl"
+    kept.parent.mkdir(exist_ok=True)
+    have = {r["id"]: r for r in map(json.loads, kept.read_text().splitlines())} if kept.exists() else {}
 
     async def one(case: dict[str, Any]) -> dict[str, Any]:
         row = {"id": case["id"], "true_agent": case["mistake_agent"], "true_step": int(case["mistake_step"]), "steps": len(case["history"])}
+        if case["id"] in have:
+            return have[case["id"]]
         async with gate:
             try:
                 r = await ask(model, PROMPT, [{"role": "user", "content": f"QUESTION: {case['question']}\n{quoted('log', log_text(case))}"}], Attribution)
-                return {**row, "agent": r.value.agent, "step": r.value.step, "reason": r.value.reason, "tokens": r.tokens_in + r.tokens_out}
+                row |= {"agent": r.value.agent, "step": r.value.step, "reason": r.value.reason, "tokens": r.tokens_in + r.tokens_out}
+                with kept.open("a") as f:
+                    f.write(json.dumps(row) + "\n")
+                return row
             except (ValueError, ModelRefused) as e:  # counted as wrong, and reported
                 if "billed" in str(e):
                     raise

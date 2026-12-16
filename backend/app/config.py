@@ -21,6 +21,7 @@ class Settings(BaseSettings):
     openai_base_url: str = "https://opencode.ai/inference/go/openai/v1"
     openai_api_key: str = ""
     opencode_bin: str = "opencode"
+    opencode_timeout: int = 150  # seconds for one reply
     whowhen_dir: str = "~/agent-watchdog/data/whowhen/Hand-Crafted"
     free_models_only: bool = True
     fake_delay: float = 0.0  # seconds per simulated call, so a demo can be watched

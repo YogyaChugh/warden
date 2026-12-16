@@ -49,7 +49,7 @@ class Server:
             env=os.environ | {"OPENCODE_SERVER_PASSWORD": password,
                               "PATH": f"{Path(binary).resolve().parent}:{Path(binary).parent}:{os.environ['PATH']}"})
         atexit.register(self.process.terminate)
-        self.client = httpx.AsyncClient(base_url=f"http://127.0.0.1:{port}", auth=("opencode", password), timeout=150)
+        self.client = httpx.AsyncClient(base_url=f"http://127.0.0.1:{port}", auth=("opencode", password), timeout=settings().opencode_timeout)
         for _ in range(120):
             try:
                 if (await self.client.get("/api/info")).status_code == 200:
