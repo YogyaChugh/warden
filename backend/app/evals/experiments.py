@@ -77,7 +77,8 @@ async def execute(eid: UUID, parallel: int = 3, only: list[str] | None = None) -
                 log.warning("%s %s #%s failed; waiting before another try", task_id, arm, i)
                 if not cfg["worker_model"].startswith("fake:"):
                     why = str((await bus.history(run_id))[-1].payload.get("reason", "")).lower()
-                    await asyncio.sleep(LIMIT_WAIT_SECONDS if "limit" in why or "quota" in why else 30)
+                    offline = "eai_again" in why or "enotfound" in why
+                    await asyncio.sleep(LIMIT_WAIT_SECONDS if offline or "limit" in why or "quota" in why else 30)
             failures += 1
 
     await asyncio.gather(*(one(*x) for x in todo))
