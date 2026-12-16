@@ -70,3 +70,4 @@ experiment is run again from the start, off arm included. After that it is not c
   and results would not compare with anything measured before. Warden now uses a private copy of 2.2.2
   (`OPENCODE_BIN`), and records the version with each run. Runs without the record were made with 2.2.2.
   No limit or threshold was changed. A few runs started on 17 Dec failed at once and are not counted.
+- From about 04:00 on 17 Dec the experiment runs 10 at a time instead of 6. Run time depends on this, so compare seconds only between runs done side by side. Time was never one of the declared comparisons.
