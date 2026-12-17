@@ -93,7 +93,7 @@ flowchart TB
 - **The fork lab** replays one moment twice, with and without a step-in, and counts rescues and harms.
 
 Why each choice was made: [DECISIONS.md](DECISIONS.md). Full spec: [docs/SPEC.pdf](docs/SPEC.pdf).
-Six-minute demo: [docs/DEMO.md](docs/DEMO.md).
+Full report: [docs/REPORT.md](docs/REPORT.md). Six-minute demo: [docs/DEMO.md](docs/DEMO.md).
 
 ## Run it
 
