@@ -18,8 +18,8 @@ step-and-token cap, random step-ins, and repeating the goal every few steps.
 ## Results
 
 <!-- results -->
-**The claim did not hold.** Across three versions of Warden and 270 real runs, it never beat leaving the
-team alone, and a plain cap on steps and tokens did as well for about 25 to 30 percent fewer tokens.
+**The claim did not hold.** Across four versions of Warden and 360 real runs, it never beat leaving the
+team alone, and a plain cap on steps and tokens did as well for about 20 to 30 percent fewer tokens.
 Every number was written down before the run it comes from. All runs used one free model, so no money was spent.
 
 | Test | Tasks | Goal met: off / Warden / cap | Tokens per run: off / Warden / cap | Warden's own cost |
@@ -27,9 +27,10 @@ Every number was written down before the run it comes from. All runs used one fr
 | v1 | 1 to 10 (30 runs each, off and on) | 84% / 86% / not run | 46,000 / 54,000 / not run | 16% |
 | v2 | 11 to 20 (new, harder) | 79% / 77% / 78% | 49,700 / 46,000 / 34,600 | 2% |
 | v3 | 21 to 30 (new) | 85% / 85% / 87% | 39,600 / 38,500 / 29,400 | 3% |
+| v4 | 31 to 40 (new) | 78% / 81% / 81% | 42,800 / 39,900 / 32,900 | 2% |
 
-None of the differences in goal met or wasted tokens can be told apart from chance (every corrected p-value
-is above 0.2). Numbers: `results/main2.json`, `v2.json`, `v3.json`. An earlier first try
+None of the differences in goal met, wasted tokens or tokens per run can be told apart from chance (every
+corrected p-value is above 0.4). Numbers: `results/main2.json`, `v2.json`, `v3.json`. An earlier first try
 (`results/main_v1.json`) made the team worse because Warden held agents to budgets they had guessed blind;
 that was fixed before the numbers above, and DECISIONS.md says what had been seen by then.
 

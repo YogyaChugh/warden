@@ -3,8 +3,7 @@
 A watchdog for teams of AI agents, built from a 57-page spec, and an honest account of whether it works.
 
 **Short answer:** the system works as software. The claim that it improves a team's work did **not** hold
-in the first three tests, 270 runs in all. The reasons are measured and explained below. A fourth test is
-described at the end.
+in four tests, 360 runs in all. The reasons are measured and explained below.
 
 ## 1. What was built
 
@@ -37,10 +36,11 @@ goal, looping) without anyone judging by eye.
 | v1 | 1 to 10 | 84% / 86% / not run | 46,000 / 54,000 / not run | 16% |
 | v2 | 11 to 20 | 79% / 77% / 78% | 49,700 / 46,000 / 34,600 | 2% |
 | v3 | 21 to 30 | 85% / 85% / 87% | 39,600 / 38,500 / 29,400 | 3% |
+| v4 | 31 to 40 | 78% / 81% / 81% | 42,800 / 39,900 / 32,900 | 2% |
 
-Thirty runs per cell, three repeats of ten tasks. No difference in goal met or wasted tokens can be told
-apart from chance (smallest corrected p-value 0.875, smallest uncorrected 0.22). Data: `results/main2.json`,
-`v2.json`, `v3.json`.
+Thirty runs per cell, three repeats of ten tasks. No difference in goal met, wasted tokens or tokens per run
+can be told apart from chance (smallest corrected p-value 0.47, smallest uncorrected 0.08). Data:
+`results/main2.json`, `v2.json`, `v3.json`, `v4.json`.
 
 ### 3.1 Why it did not help
 
@@ -58,7 +58,7 @@ apart from chance (smallest corrected p-value 0.875, smallest uncorrected 0.22).
    | Cut the budget | 0 | 0 | 18 | -9,900 |
 
    About four moments in five end the same either way. Data: `results/forks-v2.json`.
-3. **A plain cap did as well, cheaper.** It used 25 to 30 percent fewer tokens at the same goal met.
+3. **A plain cap did as well, cheaper.** It used 20 to 30 percent fewer tokens at the same goal met.
 
 ### 3.2 What went wrong first, and what was fixed
 
@@ -106,7 +106,11 @@ committed before the first run: corrected p below 0.05 on tokens per run against
 the 95% range for the goal-met difference above -10 points. Against the plain cap, the result is reported
 either way. See the end of `DECISIONS.md`.
 
-**Result:** see the update at the bottom of this file once the runs finish.
+**Result: the claim did not hold.** Warden used 2,900 fewer tokens per run than off (95% range -7,900 to
++2,000; corrected p = 1.0), which is not distinguishable from zero, so the rule failed on its first condition.
+Goal met was 81% against 78% (range -5 to +14 points). Against the plain cap, Warden used 7,000 *more*
+tokens (corrected p = 0.47). Warden cut a budget 10 times in 30 runs and gave 19 budget warnings. Data:
+`results/v4.json`.
 
 ## 6. How to run it
 

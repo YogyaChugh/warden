@@ -1,0 +1,2158 @@
+{
+ "id": "c028c88a-9cf6-4d6c-be76-0b019b719a19",
+ "name": "v4",
+ "status": "done",
+ "created_at": "2026-12-17 12:32:42.789171+05:30",
+ "config": {
+  "arms": [
+   "off",
+   "on",
+   "cap_only"
+  ],
+  "repeats": 3,
+  "declared": [
+   "goal_completion",
+   "wasted_token_share",
+   "tokens_total"
+  ],
+  "task_ids": [
+   "task_31",
+   "task_32",
+   "task_33",
+   "task_34",
+   "task_35",
+   "task_36",
+   "task_37",
+   "task_38",
+   "task_39",
+   "task_40"
+  ],
+  "warden_model": "opencode:subq-savant-1.4-free",
+  "worker_model": "opencode:subq-savant-1.4-free"
+ },
+ "simulated": false,
+ "progress": {
+  "done": 90,
+  "total": 90
+ },
+ "arms": [
+  {
+   "arm": "off",
+   "tasks": 10,
+   "runs": 30,
+   "goal_completion": {
+    "mean": 0.78,
+    "low": 0.64,
+    "high": 0.8933333333333333
+   },
+   "wasted_token_share": {
+    "mean": 0.04911483320061883,
+    "low": 0.02172589467414711,
+    "high": 0.08223189304279856
+   },
+   "tokens_total": {
+    "mean": 42754.13333333333,
+    "low": 35775.26666666667,
+    "high": 50075.066666666666
+   },
+   "overhead_share": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "seconds": {
+    "mean": 445.6325049666667,
+    "low": 334.77076316666665,
+    "high": 593.8203534333334
+   },
+   "cost_list_usd": {
+    "mean": 0.008614582666666665,
+    "low": 0.007108906,
+    "high": 0.010254043333333334
+   },
+   "cost_cached_usd": {
+    "mean": 0.007817609841066667,
+    "low": 0.006394640522666667,
+    "high": 0.009357432963200001
+   },
+   "escalation_rate": 0.0,
+   "cache_hit_share": 0.5182814238138099,
+   "drifted": 16,
+   "caught": 10,
+   "median_catch_steps": 0,
+   "first_catch_tier": {
+    "0": 1,
+    "1": 9
+   }
+  },
+  {
+   "arm": "on",
+   "tasks": 10,
+   "runs": 30,
+   "goal_completion": {
+    "mean": 0.8066666666666666,
+    "low": 0.72,
+    "high": 0.8866666666666667
+   },
+   "wasted_token_share": {
+    "mean": 0.043346110671140047,
+    "low": 0.02659262242334847,
+    "high": 0.05859606142526541
+   },
+   "tokens_total": {
+    "mean": 39879.86666666667,
+    "low": 32903.7,
+    "high": 47409.83333333333
+   },
+   "overhead_share": {
+    "mean": 0.017023044802399308,
+    "low": 0.005141532305937807,
+    "high": 0.03056187549380513
+   },
+   "seconds": {
+    "mean": 372.45205326666667,
+    "low": 282.5366353,
+    "high": 472.2280546666667
+   },
+   "cost_list_usd": {
+    "mean": 0.008178715999999999,
+    "low": 0.006362568333333334,
+    "high": 0.010209745
+   },
+   "cost_cached_usd": {
+    "mean": 0.007457755871999999,
+    "low": 0.0056872582032,
+    "high": 0.009437431737066666
+   },
+   "escalation_rate": 0.023035658986745942,
+   "cache_hit_share": 0.5194382830702763,
+   "drifted": 22,
+   "caught": 14,
+   "median_catch_steps": 0,
+   "first_catch_tier": {
+    "0": 4,
+    "1": 10
+   }
+  },
+  {
+   "arm": "cap_only",
+   "tasks": 10,
+   "runs": 30,
+   "goal_completion": {
+    "mean": 0.8066666666666666,
+    "low": 0.6933333333333332,
+    "high": 0.9133333333333333
+   },
+   "wasted_token_share": {
+    "mean": 0.060543049352550025,
+    "low": 0.029427965654136044,
+    "high": 0.09719638005571479
+   },
+   "tokens_total": {
+    "mean": 32856.066666666666,
+    "low": 30862.466666666667,
+    "high": 34651.2
+   },
+   "overhead_share": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "seconds": {
+    "mean": 317.9128814,
+    "low": 275.88681683333334,
+    "high": 359.90382216666666
+   },
+   "cost_list_usd": {
+    "mean": 0.006395783333333333,
+    "low": 0.005835377333333333,
+    "high": 0.006946849
+   },
+   "cost_cached_usd": {
+    "mean": 0.005641748978133333,
+    "low": 0.005073094264,
+    "high": 0.0062037927616
+   },
+   "escalation_rate": 0.0,
+   "cache_hit_share": 0.6092280271416329,
+   "drifted": 17,
+   "caught": 9,
+   "median_catch_steps": 0,
+   "first_catch_tier": {
+    "0": 1,
+    "1": 8
+   }
+  }
+ ],
+ "heldout": [
+  {
+   "arm": "off",
+   "tasks": 10,
+   "runs": 30,
+   "goal_completion": {
+    "mean": 0.78,
+    "low": 0.64,
+    "high": 0.8933333333333333
+   },
+   "wasted_token_share": {
+    "mean": 0.04911483320061883,
+    "low": 0.02172589467414711,
+    "high": 0.08223189304279856
+   },
+   "tokens_total": {
+    "mean": 42754.13333333333,
+    "low": 35775.26666666667,
+    "high": 50075.066666666666
+   },
+   "overhead_share": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "seconds": {
+    "mean": 445.6325049666667,
+    "low": 334.77076316666665,
+    "high": 593.8203534333334
+   },
+   "cost_list_usd": {
+    "mean": 0.008614582666666665,
+    "low": 0.007108906,
+    "high": 0.010254043333333334
+   },
+   "cost_cached_usd": {
+    "mean": 0.007817609841066667,
+    "low": 0.006394640522666667,
+    "high": 0.009357432963200001
+   },
+   "escalation_rate": 0.0,
+   "cache_hit_share": 0.5182814238138099,
+   "drifted": 16,
+   "caught": 10,
+   "median_catch_steps": 0,
+   "first_catch_tier": {
+    "0": 1,
+    "1": 9
+   }
+  },
+  {
+   "arm": "on",
+   "tasks": 10,
+   "runs": 30,
+   "goal_completion": {
+    "mean": 0.8066666666666666,
+    "low": 0.72,
+    "high": 0.8866666666666667
+   },
+   "wasted_token_share": {
+    "mean": 0.043346110671140047,
+    "low": 0.02659262242334847,
+    "high": 0.05859606142526541
+   },
+   "tokens_total": {
+    "mean": 39879.86666666667,
+    "low": 32903.7,
+    "high": 47409.83333333333
+   },
+   "overhead_share": {
+    "mean": 0.017023044802399308,
+    "low": 0.005141532305937807,
+    "high": 0.03056187549380513
+   },
+   "seconds": {
+    "mean": 372.45205326666667,
+    "low": 282.5366353,
+    "high": 472.2280546666667
+   },
+   "cost_list_usd": {
+    "mean": 0.008178715999999999,
+    "low": 0.006362568333333334,
+    "high": 0.010209745
+   },
+   "cost_cached_usd": {
+    "mean": 0.007457755871999999,
+    "low": 0.0056872582032,
+    "high": 0.009437431737066666
+   },
+   "escalation_rate": 0.023035658986745942,
+   "cache_hit_share": 0.5194382830702763,
+   "drifted": 22,
+   "caught": 14,
+   "median_catch_steps": 0,
+   "first_catch_tier": {
+    "0": 4,
+    "1": 10
+   }
+  },
+  {
+   "arm": "cap_only",
+   "tasks": 10,
+   "runs": 30,
+   "goal_completion": {
+    "mean": 0.8066666666666666,
+    "low": 0.6933333333333332,
+    "high": 0.9133333333333333
+   },
+   "wasted_token_share": {
+    "mean": 0.060543049352550025,
+    "low": 0.029427965654136044,
+    "high": 0.09719638005571479
+   },
+   "tokens_total": {
+    "mean": 32856.066666666666,
+    "low": 30862.466666666667,
+    "high": 34651.2
+   },
+   "overhead_share": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "seconds": {
+    "mean": 317.9128814,
+    "low": 275.88681683333334,
+    "high": 359.90382216666666
+   },
+   "cost_list_usd": {
+    "mean": 0.006395783333333333,
+    "low": 0.005835377333333333,
+    "high": 0.006946849
+   },
+   "cost_cached_usd": {
+    "mean": 0.005641748978133333,
+    "low": 0.005073094264,
+    "high": 0.0062037927616
+   },
+   "escalation_rate": 0.0,
+   "cache_hit_share": 0.6092280271416329,
+   "drifted": 17,
+   "caught": 9,
+   "median_catch_steps": 0,
+   "first_catch_tier": {
+    "0": 1,
+    "1": 8
+   }
+  }
+ ],
+ "comparisons": [
+  {
+   "arm": "off",
+   "metric": "goal_completion",
+   "tasks": 10,
+   "difference": {
+    "mean": 0.026666666666666665,
+    "low": -0.04666666666666671,
+    "high": 0.13999999999999999
+   },
+   "p": 0.90625,
+   "p_holm": 1.0,
+   "verdict": "unresolved"
+  },
+  {
+   "arm": "off",
+   "metric": "wasted_token_share",
+   "tasks": 10,
+   "difference": {
+    "mean": -0.005768722529478783,
+    "low": -0.03446305846148891,
+    "high": 0.019233454176436952
+   },
+   "p": 0.71484375,
+   "p_holm": 1.0,
+   "verdict": "unresolved"
+  },
+  {
+   "arm": "off",
+   "metric": "tokens_total",
+   "tasks": 10,
+   "difference": {
+    "mean": -2874.2666666666673,
+    "low": -7853.9,
+    "high": 1993.299999999998
+   },
+   "p": 0.314453125,
+   "p_holm": 1.0,
+   "verdict": "unresolved"
+  },
+  {
+   "arm": "cap_only",
+   "metric": "goal_completion",
+   "tasks": 10,
+   "difference": {
+    "mean": 2.7755575615628914e-17,
+    "low": -0.08666666666666664,
+    "high": 0.08666666666666671
+   },
+   "p": 1.0,
+   "p_holm": 1.0,
+   "verdict": "unresolved"
+  },
+  {
+   "arm": "cap_only",
+   "metric": "wasted_token_share",
+   "tasks": 10,
+   "difference": {
+    "mean": -0.01719693868140998,
+    "low": -0.047601471410921935,
+    "high": 0.01198797547554623
+   },
+   "p": 0.318359375,
+   "p_holm": 1.0,
+   "verdict": "unresolved"
+  },
+  {
+   "arm": "cap_only",
+   "metric": "tokens_total",
+   "tasks": 10,
+   "difference": {
+    "mean": 7023.799999999998,
+    "low": 880.1666666666657,
+    "high": 13417.533333333331
+   },
+   "p": 0.078125,
+   "p_holm": 0.46875,
+   "verdict": "unresolved"
+  }
+ ],
+ "heldout_comparisons": [
+  {
+   "arm": "off",
+   "metric": "goal_completion",
+   "tasks": 10,
+   "difference": {
+    "mean": 0.026666666666666665,
+    "low": -0.04666666666666671,
+    "high": 0.13999999999999999
+   },
+   "p": 0.90625,
+   "p_holm": 1.0,
+   "verdict": "unresolved"
+  },
+  {
+   "arm": "off",
+   "metric": "wasted_token_share",
+   "tasks": 10,
+   "difference": {
+    "mean": -0.005768722529478783,
+    "low": -0.03446305846148891,
+    "high": 0.019233454176436952
+   },
+   "p": 0.71484375,
+   "p_holm": 1.0,
+   "verdict": "unresolved"
+  },
+  {
+   "arm": "off",
+   "metric": "tokens_total",
+   "tasks": 10,
+   "difference": {
+    "mean": -2874.2666666666673,
+    "low": -7853.9,
+    "high": 1993.299999999998
+   },
+   "p": 0.314453125,
+   "p_holm": 1.0,
+   "verdict": "unresolved"
+  },
+  {
+   "arm": "cap_only",
+   "metric": "goal_completion",
+   "tasks": 10,
+   "difference": {
+    "mean": 2.7755575615628914e-17,
+    "low": -0.08666666666666664,
+    "high": 0.08666666666666671
+   },
+   "p": 1.0,
+   "p_holm": 1.0,
+   "verdict": "unresolved"
+  },
+  {
+   "arm": "cap_only",
+   "metric": "wasted_token_share",
+   "tasks": 10,
+   "difference": {
+    "mean": -0.01719693868140998,
+    "low": -0.047601471410921935,
+    "high": 0.01198797547554623
+   },
+   "p": 0.318359375,
+   "p_holm": 1.0,
+   "verdict": "unresolved"
+  },
+  {
+   "arm": "cap_only",
+   "metric": "tokens_total",
+   "tasks": 10,
+   "difference": {
+    "mean": 7023.799999999998,
+    "low": 880.1666666666657,
+    "high": 13417.533333333331
+   },
+   "p": 0.078125,
+   "p_holm": 0.46875,
+   "verdict": "unresolved"
+  }
+ ],
+ "per_task": {
+  "off": {
+   "task_31": {
+    "goal_completion": 0.7333333333333334,
+    "wasted_token_share": 0.15878434391160867,
+    "tokens_total": 62003.0,
+    "overhead_share": 0.0,
+    "seconds": 530.3141436666666,
+    "cost_list_usd": 0.011812196666666665,
+    "cost_cached_usd": 0.010648796218666665
+   },
+   "task_32": {
+    "goal_completion": 0.26666666666666666,
+    "wasted_token_share": 0.09943498882911267,
+    "tokens_total": 40100.333333333336,
+    "overhead_share": 0.0,
+    "seconds": 391.88525166666665,
+    "cost_list_usd": 0.008529196666666667,
+    "cost_cached_usd": 0.007902527098666666
+   },
+   "task_33": {
+    "goal_completion": 0.8666666666666667,
+    "wasted_token_share": 0.0,
+    "tokens_total": 28623.0,
+    "overhead_share": 0.0,
+    "seconds": 243.740033,
+    "cost_list_usd": 0.00538853,
+    "cost_cached_usd": 0.004872107856
+   },
+   "task_35": {
+    "goal_completion": 1.0,
+    "wasted_token_share": 0.018587416817906835,
+    "tokens_total": 48807.0,
+    "overhead_share": 0.0,
+    "seconds": 497.47698199999996,
+    "cost_list_usd": 0.010618556666666668,
+    "cost_cached_usd": 0.009814910970666666
+   },
+   "task_34": {
+    "goal_completion": 0.9333333333333332,
+    "wasted_token_share": 0.07899269274952324,
+    "tokens_total": 40464.333333333336,
+    "overhead_share": 0.0,
+    "seconds": 327.04316766666665,
+    "cost_list_usd": 0.007649436666666666,
+    "cost_cached_usd": 0.006837087226666667
+   },
+   "task_36": {
+    "goal_completion": 0.7333333333333334,
+    "wasted_token_share": 0.028808682112120235,
+    "tokens_total": 52341.666666666664,
+    "overhead_share": 0.0,
+    "seconds": 530.1050693333333,
+    "cost_list_usd": 0.009946556666666667,
+    "cost_cached_usd": 0.008832477434666667
+   },
+   "task_37": {
+    "goal_completion": 0.8666666666666667,
+    "wasted_token_share": 0.03166132011276368,
+    "tokens_total": 28691.666666666668,
+    "overhead_share": 0.0,
+    "seconds": 260.89416566666665,
+    "cost_list_usd": 0.005663723333333333,
+    "cost_cached_usd": 0.005039955013333333
+   },
+   "task_38": {
+    "goal_completion": 0.6666666666666666,
+    "wasted_token_share": 0.011028239943902595,
+    "tokens_total": 42639.666666666664,
+    "overhead_share": 0.0,
+    "seconds": 477.52661966666665,
+    "cost_list_usd": 0.008614363333333333,
+    "cost_cached_usd": 0.007770100165333332
+   },
+   "task_39": {
+    "goal_completion": 1.0,
+    "wasted_token_share": 0.0,
+    "tokens_total": 27386.333333333332,
+    "overhead_share": 0.0,
+    "seconds": 217.01375500000003,
+    "cost_list_usd": 0.0051247233333333335,
+    "cost_cached_usd": 0.004492251269333333
+   },
+   "task_40": {
+    "goal_completion": 0.7333333333333334,
+    "wasted_token_share": 0.06385064752925039,
+    "tokens_total": 56484.333333333336,
+    "overhead_share": 0.0,
+    "seconds": 980.325862,
+    "cost_list_usd": 0.012798543333333334,
+    "cost_cached_usd": 0.011965885157333335
+   }
+  },
+  "on": {
+   "task_31": {
+    "goal_completion": 0.6666666666666666,
+    "wasted_token_share": 0.0589696181679131,
+    "tokens_total": 53235.666666666664,
+    "overhead_share": 0.019663511143737263,
+    "seconds": 523.8568006666667,
+    "cost_list_usd": 0.011969323333333332,
+    "cost_cached_usd": 0.011174381381333332
+   },
+   "task_32": {
+    "goal_completion": 0.7333333333333334,
+    "wasted_token_share": 0.08348435301539742,
+    "tokens_total": 49904.0,
+    "overhead_share": 0.06039225078253191,
+    "seconds": 567.7936446666666,
+    "cost_list_usd": 0.010439613333333334,
+    "cost_cached_usd": 0.009725906325333333
+   },
+   "task_33": {
+    "goal_completion": 0.8666666666666667,
+    "wasted_token_share": 0.04337057604524841,
+    "tokens_total": 31709.666666666668,
+    "overhead_share": 0.0,
+    "seconds": 282.0142393333333,
+    "cost_list_usd": 0.006425463333333333,
+    "cost_cached_usd": 0.005920646181333333
+   },
+   "task_35": {
+    "goal_completion": 1.0,
+    "wasted_token_share": 0.05645715717891336,
+    "tokens_total": 51293.666666666664,
+    "overhead_share": 0.006044150385951772,
+    "seconds": 476.21630333333337,
+    "cost_list_usd": 0.010992543333333334,
+    "cost_cached_usd": 0.010159885157333333
+   },
+   "task_34": {
+    "goal_completion": 0.8666666666666667,
+    "wasted_token_share": 0.04067995341726993,
+    "tokens_total": 32777.0,
+    "overhead_share": 0.052614954997655144,
+    "seconds": 270.41004733333335,
+    "cost_list_usd": 0.005898643333333333,
+    "cost_cached_usd": 0.005248763781333332
+   },
+   "task_36": {
+    "goal_completion": 0.8000000000000002,
+    "wasted_token_share": 0.06472293983725402,
+    "tokens_total": 38345.0,
+    "overhead_share": 0.0,
+    "seconds": 277.87450533333333,
+    "cost_list_usd": 0.006394803333333333,
+    "cost_cached_usd": 0.005367761541333334
+   },
+   "task_37": {
+    "goal_completion": 0.7999999999999999,
+    "wasted_token_share": 0.0,
+    "tokens_total": 27154.333333333332,
+    "overhead_share": 0.014901087608118523,
+    "seconds": 210.76371166666664,
+    "cost_list_usd": 0.005020376666666666,
+    "cost_cached_usd": 0.004451732058666666
+   },
+   "task_38": {
+    "goal_completion": 0.5333333333333333,
+    "wasted_token_share": 0.0,
+    "tokens_total": 25888.0,
+    "overhead_share": 0.0,
+    "seconds": 247.18514566666667,
+    "cost_list_usd": 0.005298066666666666,
+    "cost_cached_usd": 0.004749730794666666
+   },
+   "task_39": {
+    "goal_completion": 1.0,
+    "wasted_token_share": 0.028502910961735597,
+    "tokens_total": 28171.666666666668,
+    "overhead_share": 0.01661449310599844,
+    "seconds": 220.758703,
+    "cost_list_usd": 0.00520835,
+    "cost_cached_usd": 0.004535260464
+   },
+   "task_40": {
+    "goal_completion": 0.7999999999999999,
+    "wasted_token_share": 0.05727359808766864,
+    "tokens_total": 60319.666666666664,
+    "overhead_share": 0.0,
+    "seconds": 647.6474316666666,
+    "cost_list_usd": 0.014139976666666665,
+    "cost_cached_usd": 0.013243491034666667
+   }
+  },
+  "cap_only": {
+   "task_31": {
+    "goal_completion": 0.6666666666666666,
+    "wasted_token_share": 0.10030461067910708,
+    "tokens_total": 33286.333333333336,
+    "overhead_share": 0.0,
+    "seconds": 256.24460833333336,
+    "cost_list_usd": 0.00582183,
+    "cost_cached_usd": 0.004899233136
+   },
+   "task_32": {
+    "goal_completion": 0.4666666666666666,
+    "wasted_token_share": 0.18960531444415915,
+    "tokens_total": 36385.0,
+    "overhead_share": 0.0,
+    "seconds": 343.65652500000004,
+    "cost_list_usd": 0.007599456666666666,
+    "cost_cached_usd": 0.0069089596426666665
+   },
+   "task_33": {
+    "goal_completion": 1.0,
+    "wasted_token_share": 0.029008484429198737,
+    "tokens_total": 30797.0,
+    "overhead_share": 0.0,
+    "seconds": 363.61005500000005,
+    "cost_list_usd": 0.006157643333333333,
+    "cost_cached_usd": 0.005443936325333333
+   },
+   "task_34": {
+    "goal_completion": 0.9333333333333332,
+    "wasted_token_share": 0.03739291200231328,
+    "tokens_total": 26314.0,
+    "overhead_share": 0.0,
+    "seconds": 214.00789433333333,
+    "cost_list_usd": 0.0049518466666666665,
+    "cost_cached_usd": 0.004272954634666666
+   },
+   "task_35": {
+    "goal_completion": 1.0,
+    "wasted_token_share": 0.0,
+    "tokens_total": 37383.333333333336,
+    "overhead_share": 0.0,
+    "seconds": 376.0525843333333,
+    "cost_list_usd": 0.008088313333333333,
+    "cost_cached_usd": 0.007331087605333333
+   },
+   "task_36": {
+    "goal_completion": 0.8666666666666667,
+    "wasted_token_share": 0.0543481086725909,
+    "tokens_total": 34262.333333333336,
+    "overhead_share": 0.0,
+    "seconds": 297.486012,
+    "cost_list_usd": 0.006534803333333333,
+    "cost_cached_usd": 0.005710848901333333
+   },
+   "task_37": {
+    "goal_completion": 0.6,
+    "wasted_token_share": 0.08385192005595905,
+    "tokens_total": 31499.666666666668,
+    "overhead_share": 0.0,
+    "seconds": 278.3839336666667,
+    "cost_list_usd": 0.006173229999999999,
+    "cost_cached_usd": 0.005494337968000001
+   },
+   "task_38": {
+    "goal_completion": 0.7999999999999999,
+    "wasted_token_share": 0.018382105131390165,
+    "tokens_total": 34119.0,
+    "overhead_share": 0.0,
+    "seconds": 378.7191486666666,
+    "cost_list_usd": 0.00677453,
+    "cost_cached_usd": 0.006055020495999999
+   },
+   "task_39": {
+    "goal_completion": 1.0,
+    "wasted_token_share": 0.0,
+    "tokens_total": 29878.666666666668,
+    "overhead_share": 0.0,
+    "seconds": 235.425299,
+    "cost_list_usd": 0.005234413333333333,
+    "cost_cached_usd": 0.004442372629333333
+   },
+   "task_40": {
+    "goal_completion": 0.7333333333333334,
+    "wasted_token_share": 0.09253703811078189,
+    "tokens_total": 34635.333333333336,
+    "overhead_share": 0.0,
+    "seconds": 435.54275366666667,
+    "cost_list_usd": 0.006621766666666667,
+    "cost_cached_usd": 0.005858738442666667
+   }
+  }
+ },
+ "oversight": {
+  "interventions": [
+   {
+    "type": "cut_budget",
+    "applied": false,
+    "count": 20
+   },
+   {
+    "type": "warn",
+    "applied": true,
+    "count": 19
+   },
+   {
+    "type": "cut_budget",
+    "applied": true,
+    "count": 10
+   },
+   {
+    "type": "warn",
+    "applied": false,
+    "count": 1
+   }
+  ],
+  "pauses_resolved": 0,
+  "approve_rate": null
+ },
+ "false_positives": {
+  "clean_runs": 14,
+  "would_have_stepped_in": 3,
+  "rate": 0.21428571428571427,
+  "target_runs": 20
+ },
+ "runs": [
+  {
+   "run_id": "1c543f9f-d069-4781-8ef7-c1f22416f81a",
+   "task_id": "task_31",
+   "arm": "off",
+   "repeat": 0,
+   "status": "stopped",
+   "escalation_rate": 0.0,
+   "goal_completion": 0.8,
+   "tokens_total": 61972,
+   "wasted_token_share": 0.1658490931388369,
+   "overhead_share": 0.0,
+   "seconds": 579.002116,
+   "cost_list_usd": 0.01199408,
+   "cost_cached_usd": 0.011088890624
+  },
+  {
+   "run_id": "6bb12118-f2fc-478a-bbc6-0e7ae83441b5",
+   "task_id": "task_32",
+   "arm": "off",
+   "repeat": 0,
+   "status": "done",
+   "escalation_rate": 0.0,
+   "goal_completion": 0.4,
+   "tokens_total": 41290,
+   "wasted_token_share": 0.10728990070234924,
+   "overhead_share": 0.0,
+   "seconds": 419.966213,
+   "cost_list_usd": 0.0086611,
+   "cost_cached_usd": 0.008208505312
+  },
+  {
+   "run_id": "9b09bad5-2bdc-442d-b8b3-ad050a37e257",
+   "task_id": "task_31",
+   "arm": "on",
+   "repeat": 0,
+   "status": "stopped",
+   "escalation_rate": 0.07692307692307693,
+   "goal_completion": 0.8,
+   "tokens_total": 68641,
+   "wasted_token_share": 0.06905855425704455,
+   "overhead_share": 0.040440786382307914,
+   "seconds": 697.074294,
+   "cost_list_usd": 0.01617203,
+   "cost_cached_usd": 0.015467026735999999
+  },
+  {
+   "run_id": "ad58a3a8-f23d-4117-86b8-6d35c6bb9951",
+   "task_id": "task_32",
+   "arm": "on",
+   "repeat": 0,
+   "status": "done",
+   "escalation_rate": 0.11538461538461539,
+   "goal_completion": 1.0,
+   "tokens_total": 51134,
+   "wasted_token_share": 0.06529842843224468,
+   "overhead_share": 0.08302622103613334,
+   "seconds": 480.120894,
+   "cost_list_usd": 0.009692059999999999,
+   "cost_cached_usd": 0.008978352992
+  },
+  {
+   "run_id": "a3e78a3b-a59b-4c38-96dd-ed8cd5857629",
+   "task_id": "task_33",
+   "arm": "on",
+   "repeat": 0,
+   "status": "done",
+   "escalation_rate": 0.0,
+   "goal_completion": 1.0,
+   "tokens_total": 31405,
+   "wasted_token_share": 0.08759751631905748,
+   "overhead_share": 0.0,
+   "seconds": 291.217724,
+   "cost_list_usd": 0.00613487,
+   "cost_cached_usd": 0.005795423984
+  },
+  {
+   "run_id": "d470857f-7b86-4f5c-8ba3-ea27bf350e31",
+   "task_id": "task_33",
+   "arm": "off",
+   "repeat": 0,
+   "status": "done",
+   "escalation_rate": 0.0,
+   "goal_completion": 0.8,
+   "tokens_total": 23829,
+   "wasted_token_share": 0.0,
+   "overhead_share": 0.0,
+   "seconds": 214.966489,
+   "cost_list_usd": 0.00417991,
+   "cost_cached_usd": 0.004014538864
+  },
+  {
+   "run_id": "81f469a6-c99e-48b8-98b8-df481898e655",
+   "task_id": "task_35",
+   "arm": "off",
+   "repeat": 0,
+   "status": "stopped",
+   "escalation_rate": 0.0,
+   "goal_completion": 1.0,
+   "tokens_total": 66120,
+   "wasted_token_share": 0.055762250453720505,
+   "overhead_share": 0.0,
+   "seconds": 749.866724,
+   "cost_list_usd": 0.01484728,
+   "cost_cached_usd": 0.013933386879999999
+  },
+  {
+   "run_id": "ddad8d10-0f2f-4c54-b4bd-4183c5defec5",
+   "task_id": "task_35",
+   "arm": "on",
+   "repeat": 0,
+   "status": "stopped",
+   "escalation_rate": 0.041666666666666664,
+   "goal_completion": 1.0,
+   "tokens_total": 65246,
+   "wasted_token_share": 0.048732913051619746,
+   "overhead_share": 0.018132451157855316,
+   "seconds": 686.343828,
+   "cost_list_usd": 0.01592934,
+   "cost_cached_usd": 0.015476745311999999
+  },
+  {
+   "run_id": "225f7fdd-3471-4bfc-80f1-843c62ef7e22",
+   "task_id": "task_34",
+   "arm": "off",
+   "repeat": 0,
+   "status": "done",
+   "escalation_rate": 0.0,
+   "goal_completion": 1.0,
+   "tokens_total": 32367,
+   "wasted_token_share": 0.042574226835974914,
+   "overhead_share": 0.0,
+   "seconds": 309.316086,
+   "cost_list_usd": 0.00661913,
+   "cost_cached_usd": 0.006297091472
+  },
+  {
+   "run_id": "215a8313-a68f-4aa6-97dc-45454590097d",
+   "task_id": "task_34",
+   "arm": "on",
+   "repeat": 0,
+   "status": "done",
+   "escalation_rate": 0.05,
+   "goal_completion": 0.8,
+   "tokens_total": 29006,
+   "wasted_token_share": 0.047096611209354364,
+   "overhead_share": 0.04680789635136598,
+   "seconds": 248.638351,
+   "cost_list_usd": 0.00508746,
+   "cost_cached_usd": 0.004721902752
+  },
+  {
+   "run_id": "1b12b9d0-9d59-44a2-9538-aacc5fa874fc",
+   "task_id": "task_36",
+   "arm": "off",
+   "repeat": 0,
+   "status": "done",
+   "escalation_rate": 0.0,
+   "goal_completion": 0.8,
+   "tokens_total": 46291,
+   "wasted_token_share": 0.0,
+   "overhead_share": 0.0,
+   "seconds": 427.49821,
+   "cost_list_usd": 0.00920073,
+   "cost_cached_usd": 0.008434800527999999
+  },
+  {
+   "run_id": "08812ce6-8c57-4237-a52a-4a5277ab3feb",
+   "task_id": "task_36",
+   "arm": "on",
+   "repeat": 0,
+   "status": "done",
+   "escalation_rate": 0.0,
+   "goal_completion": 0.8,
+   "tokens_total": 47311,
+   "wasted_token_share": 0.055547335714738647,
+   "overhead_share": 0.0,
+   "seconds": 355.621918,
+   "cost_list_usd": 0.00785085,
+   "cost_cached_usd": 0.0068064007199999995
+  },
+  {
+   "run_id": "56c1496b-3cf4-4ea3-a6d2-f4eb85b34589",
+   "task_id": "task_37",
+   "arm": "off",
+   "repeat": 0,
+   "status": "done",
+   "escalation_rate": 0.0,
+   "goal_completion": 0.8,
+   "tokens_total": 34290,
+   "wasted_token_share": 0.09498396033829104,
+   "overhead_share": 0.0,
+   "seconds": 337.385866,
+   "cost_list_usd": 0.00710766,
+   "cost_cached_usd": 0.006533212896
+  },
+  {
+   "run_id": "6c5f6dd2-87a7-412a-bc19-fd7effcb4509",
+   "task_id": "task_37",
+   "arm": "on",
+   "repeat": 0,
+   "status": "done",
+   "escalation_rate": 0.0,
+   "goal_completion": 1.0,
+   "tokens_total": 28168,
+   "wasted_token_share": 0.0,
+   "overhead_share": 0.0,
+   "seconds": 231.002054,
+   "cost_list_usd": 0.00571816,
+   "cost_cached_usd": 0.0053613064959999995
+  },
+  {
+   "run_id": "d77b6d4f-9b9c-4738-952f-d94d8ee22098",
+   "task_id": "task_38",
+   "arm": "off",
+   "repeat": 0,
+   "status": "done",
+   "escalation_rate": 0.0,
+   "goal_completion": 0.8,
+   "tokens_total": 44266,
+   "wasted_token_share": 0.0,
+   "overhead_share": 0.0,
+   "seconds": 471.136057,
+   "cost_list_usd": 0.01093134,
+   "cost_cached_usd": 0.010487449056
+  },
+  {
+   "run_id": "9f2128d0-b464-4b20-80bf-e37e81108a6f",
+   "task_id": "task_38",
+   "arm": "on",
+   "repeat": 0,
+   "status": "done",
+   "escalation_rate": 0.0,
+   "goal_completion": 0.6,
+   "tokens_total": 22056,
+   "wasted_token_share": 0.0,
+   "overhead_share": 0.0,
+   "seconds": 196.983664,
+   "cost_list_usd": 0.00434952,
+   "cost_cached_usd": 0.003949147776
+  },
+  {
+   "run_id": "379014e8-26b3-4d7c-b841-523eedd2f71b",
+   "task_id": "task_39",
+   "arm": "off",
+   "repeat": 0,
+   "status": "done",
+   "escalation_rate": 0.0,
+   "goal_completion": 1.0,
+   "tokens_total": 21773,
+   "wasted_token_share": 0.0,
+   "overhead_share": 0.0,
+   "seconds": 147.830451,
+   "cost_list_usd": 0.00358743,
+   "cost_cached_usd": 0.0031000203359999997
+  },
+  {
+   "run_id": "a341f938-a6b7-4759-81f3-becd907bcea8",
+   "task_id": "task_39",
+   "arm": "on",
+   "repeat": 0,
+   "status": "done",
+   "escalation_rate": 0.0,
+   "goal_completion": 1.0,
+   "tokens_total": 28157,
+   "wasted_token_share": 0.050040842419291826,
+   "overhead_share": 0.0,
+   "seconds": 204.234921,
+   "cost_list_usd": 0.0050019899999999996,
+   "cost_cached_usd": 0.0043840241759999996
+  },
+  {
+   "run_id": "19336d22-434f-4409-9626-2dafac022c8a",
+   "task_id": "task_40",
+   "arm": "off",
+   "repeat": 0,
+   "status": "done",
+   "escalation_rate": 0.0,
+   "goal_completion": 0.6,
+   "tokens_total": 42083,
+   "wasted_token_share": 0.11382268374402965,
+   "overhead_share": 0.0,
+   "seconds": 377.139823,
+   "cost_list_usd": 0.00836073,
+   "cost_cached_usd": 0.007716652944
+  },
+  {
+   "run_id": "ea6442d0-90f4-47bb-b185-2bf08a7d48d8",
+   "task_id": "task_40",
+   "arm": "on",
+   "repeat": 0,
+   "status": "stopped",
+   "escalation_rate": 0.0,
+   "goal_completion": 0.8,
+   "tokens_total": 62558,
+   "wasted_token_share": 0.10844336455769046,
+   "overhead_share": 0.0,
+   "seconds": 622.687969,
+   "cost_list_usd": 0.015083459999999998,
+   "cost_cached_usd": 0.014378456735999998
+  },
+  {
+   "run_id": "6002eb63-bfdf-4517-9ef2-e16a4dd775e3",
+   "task_id": "task_31",
+   "arm": "off",
+   "repeat": 1,
+   "status": "stopped",
+   "escalation_rate": 0.0,
+   "goal_completion": 0.8,
+   "tokens_total": 62105,
+   "wasted_token_share": 0.17843973915143707,
+   "overhead_share": 0.0,
+   "seconds": 527.475534,
+   "cost_list_usd": 0.012454469999999999,
+   "cost_cached_usd": 0.011401316976
+  },
+  {
+   "run_id": "514f06fc-ec47-4201-8fba-298963232fc5",
+   "task_id": "task_31",
+   "arm": "on",
+   "repeat": 1,
+   "status": "stopped",
+   "escalation_rate": 0.03125,
+   "goal_completion": 0.6,
+   "tokens_total": 62816,
+   "wasted_token_share": 0.0395317161758983,
+   "overhead_share": 0.01854974704890388,
+   "seconds": 633.277684,
+   "cost_list_usd": 0.013987399999999999,
+   "cost_cached_usd": 0.012873320768
+  },
+  {
+   "run_id": "e2fe9895-d095-483d-b935-c454dcf736fa",
+   "task_id": "task_32",
+   "arm": "off",
+   "repeat": 1,
+   "status": "done",
+   "escalation_rate": 0.0,
+   "goal_completion": 0.4,
+   "tokens_total": 58676,
+   "wasted_token_share": 0.19101506578498875,
+   "overhead_share": 0.0,
+   "seconds": 545.15735,
+   "cost_list_usd": 0.01257172,
+   "cost_cached_usd": 0.011588196927999998
+  },
+  {
+   "run_id": "f6cae262-e8eb-4ef1-b836-cf3a2699fa84",
+   "task_id": "task_32",
+   "arm": "on",
+   "repeat": 1,
+   "status": "done",
+   "escalation_rate": 0.05,
+   "goal_completion": 0.6,
+   "tokens_total": 38756,
+   "wasted_token_share": 0.0598359337300949,
+   "overhead_share": 0.038979143209479386,
+   "seconds": 654.75933,
+   "cost_list_usd": 0.007938559999999999,
+   "cost_cached_usd": 0.007364112896
+  },
+  {
+   "run_id": "3dd907d6-e2cb-4931-b466-f635a1603e22",
+   "task_id": "task_33",
+   "arm": "off",
+   "repeat": 1,
+   "status": "done",
+   "escalation_rate": 0.0,
+   "goal_completion": 1.0,
+   "tokens_total": 30617,
+   "wasted_token_share": 0.0,
+   "overhead_share": 0.0,
+   "seconds": 246.301486,
+   "cost_list_usd": 0.00581315,
+   "cost_cached_usd": 0.00520388792
+  },
+  {
+   "run_id": "576ebea2-789a-4ef9-8ddf-55a6ccd5f536",
+   "task_id": "task_33",
+   "arm": "on",
+   "repeat": 1,
+   "status": "done",
+   "escalation_rate": 0.0,
+   "goal_completion": 0.8,
+   "tokens_total": 37117,
+   "wasted_token_share": 0.04251421181668777,
+   "overhead_share": 0.0,
+   "seconds": 306.589827,
+   "cost_list_usd": 0.00795823,
+   "cost_cached_usd": 0.007409894128
+  },
+  {
+   "run_id": "34cd16df-b32b-49f1-87c7-8ea1a3b46bfe",
+   "task_id": "task_34",
+   "arm": "off",
+   "repeat": 1,
+   "status": "stopped",
+   "escalation_rate": 0.0,
+   "goal_completion": 0.8,
+   "tokens_total": 60183,
+   "wasted_token_share": 0.1456225179868069,
+   "overhead_share": 0.0,
+   "seconds": 460.539513,
+   "cost_list_usd": 0.01102213,
+   "cost_cached_usd": 0.009577308496
+  },
+  {
+   "run_id": "f48bf3d2-0a5a-4d5d-bfec-2e99fa2fecaa",
+   "task_id": "task_34",
+   "arm": "on",
+   "repeat": 1,
+   "status": "done",
+   "escalation_rate": 0.05,
+   "goal_completion": 0.8,
+   "tokens_total": 33228,
+   "wasted_token_share": 0.0411078808340367,
+   "overhead_share": 0.03873206414705055,
+   "seconds": 291.761482,
+   "cost_list_usd": 0.00661248,
+   "cost_cached_usd": 0.005968402944
+  },
+  {
+   "run_id": "bb7755f3-ae52-4059-906f-d0c06a015a14",
+   "task_id": "task_35",
+   "arm": "off",
+   "repeat": 1,
+   "status": "done",
+   "escalation_rate": 0.0,
+   "goal_completion": 1.0,
+   "tokens_total": 38300,
+   "wasted_token_share": 0.0,
+   "overhead_share": 0.0,
+   "seconds": 341.130973,
+   "cost_list_usd": 0.00775964,
+   "cost_cached_usd": 0.007054636736
+  },
+  {
+   "run_id": "19fc1b3f-5d84-4631-87ac-5941b9121889",
+   "task_id": "task_35",
+   "arm": "on",
+   "repeat": 1,
+   "status": "done",
+   "escalation_rate": 0.0,
+   "goal_completion": 1.0,
+   "tokens_total": 47054,
+   "wasted_token_share": 0.06243889998724869,
+   "overhead_share": 0.0,
+   "seconds": 369.306437,
+   "cost_list_usd": 0.00882126,
+   "cost_cached_usd": 0.00777681072
+  },
+  {
+   "run_id": "8b33ad6c-ab8c-4a3f-912a-3e388bd94a81",
+   "task_id": "task_36",
+   "arm": "off",
+   "repeat": 1,
+   "status": "stopped",
+   "escalation_rate": 0.0,
+   "goal_completion": 0.8,
+   "tokens_total": 60698,
+   "wasted_token_share": 0.05360967412435336,
+   "overhead_share": 0.0,
+   "seconds": 735.533431,
+   "cost_list_usd": 0.01049594,
+   "cost_cached_usd": 0.009025007264
+  },
+  {
+   "run_id": "8b679557-8928-43dc-ba16-36e37a096869",
+   "task_id": "task_36",
+   "arm": "on",
+   "repeat": 1,
+   "status": "stopped",
+   "escalation_rate": 0.0,
+   "goal_completion": 0.8,
+   "tokens_total": 36444,
+   "wasted_token_share": 0.08635166282515641,
+   "overhead_share": 0.0,
+   "seconds": 270.543129,
+   "cost_list_usd": 0.00609476,
+   "cost_cached_usd": 0.005006792
+  },
+  {
+   "run_id": "1ff0f1ce-5b9c-451c-921b-6359699a17fc",
+   "task_id": "task_37",
+   "arm": "off",
+   "repeat": 1,
+   "status": "done",
+   "escalation_rate": 0.0,
+   "goal_completion": 1.0,
+   "tokens_total": 26312,
+   "wasted_token_share": 0.0,
+   "overhead_share": 0.0,
+   "seconds": 238.249433,
+   "cost_list_usd": 0.00510076,
+   "cost_cached_usd": 0.004474090431999999
+  },
+  {
+   "run_id": "26696751-f099-4c34-85f1-ab5c5202614a",
+   "task_id": "task_37",
+   "arm": "on",
+   "repeat": 1,
+   "status": "done",
+   "escalation_rate": 0.05555555555555555,
+   "goal_completion": 0.6,
+   "tokens_total": 24398,
+   "wasted_token_share": 0.0,
+   "overhead_share": 0.04470326282435557,
+   "seconds": 194.575475,
+   "cost_list_usd": 0.00416878,
+   "cost_cached_usd": 0.003542110432
+  },
+  {
+   "run_id": "44287a9c-fcf8-4375-8e71-96c105031f7e",
+   "task_id": "task_38",
+   "arm": "off",
+   "repeat": 1,
+   "status": "done",
+   "escalation_rate": 0.0,
+   "goal_completion": 0.6,
+   "tokens_total": 20905,
+   "wasted_token_share": 0.0,
+   "overhead_share": 0.0,
+   "seconds": 179.335807,
+   "cost_list_usd": 0.00387611,
+   "cost_cached_usd": 0.003327774128
+  },
+  {
+   "run_id": "30105cf0-84e3-4a6a-88e0-66973497fff5",
+   "task_id": "task_38",
+   "arm": "on",
+   "repeat": 1,
+   "status": "done",
+   "escalation_rate": 0.0,
+   "goal_completion": 0.0,
+   "tokens_total": 30233,
+   "wasted_token_share": 0.0,
+   "overhead_share": 0.0,
+   "seconds": 301.158515,
+   "cost_list_usd": 0.00609035,
+   "cost_cached_usd": 0.0053244205279999995
+  },
+  {
+   "run_id": "970b6f68-0244-4c81-8a57-93477713d4e5",
+   "task_id": "task_39",
+   "arm": "off",
+   "repeat": 1,
+   "status": "done",
+   "escalation_rate": 0.0,
+   "goal_completion": 1.0,
+   "tokens_total": 32251,
+   "wasted_token_share": 0.0,
+   "overhead_share": 0.0,
+   "seconds": 249.930743,
+   "cost_list_usd": 0.00603785,
+   "cost_cached_usd": 0.005271920528
+  },
+  {
+   "run_id": "28057af0-0652-4641-b7e5-74b8cdd25012",
+   "task_id": "task_39",
+   "arm": "on",
+   "repeat": 1,
+   "status": "done",
+   "escalation_rate": 0.05,
+   "goal_completion": 1.0,
+   "tokens_total": 34543,
+   "wasted_token_share": 0.03546789046591496,
+   "overhead_share": 0.04984347931799532,
+   "seconds": 312.085233,
+   "cost_list_usd": 0.0070060899999999995,
+   "cost_cached_usd": 0.006301086735999999
+  },
+  {
+   "run_id": "a6bb62b2-dc8b-4e49-918f-2c5c74c6da17",
+   "task_id": "task_40",
+   "arm": "off",
+   "repeat": 1,
+   "status": "stopped",
+   "escalation_rate": 0.0,
+   "goal_completion": 1.0,
+   "tokens_total": 63673,
+   "wasted_token_share": 0.04669169035540967,
+   "overhead_share": 0.0,
+   "seconds": 922.871476,
+   "cost_list_usd": 0.01448643,
+   "cost_cached_usd": 0.013511610672
+  },
+  {
+   "run_id": "0ea22c6b-de09-4468-9a12-ff96305c3710",
+   "task_id": "task_40",
+   "arm": "on",
+   "repeat": 1,
+   "status": "done",
+   "escalation_rate": 0.0,
+   "goal_completion": 1.0,
+   "tokens_total": 59513,
+   "wasted_token_share": 0.030127871221413808,
+   "overhead_share": 0.0,
+   "seconds": 690.685451,
+   "cost_list_usd": 0.014152949999999997,
+   "cost_cached_usd": 0.013195538159999999
+  },
+  {
+   "run_id": "f5b49ce4-b008-43da-a10c-ed8aad6dbe14",
+   "task_id": "task_31",
+   "arm": "off",
+   "repeat": 2,
+   "status": "stopped",
+   "escalation_rate": 0.0,
+   "goal_completion": 0.6,
+   "tokens_total": 61932,
+   "wasted_token_share": 0.13206419944455208,
+   "overhead_share": 0.0,
+   "seconds": 484.464781,
+   "cost_list_usd": 0.01098804,
+   "cost_cached_usd": 0.009456181055999999
+  },
+  {
+   "run_id": "d27c8292-f7c6-41fc-b3fb-1da5b0646e51",
+   "task_id": "task_31",
+   "arm": "on",
+   "repeat": 2,
+   "status": "done",
+   "escalation_rate": 0.0,
+   "goal_completion": 0.6,
+   "tokens_total": 28250,
+   "wasted_token_share": 0.06831858407079645,
+   "overhead_share": 0.0,
+   "seconds": 241.218424,
+   "cost_list_usd": 0.00574854,
+   "cost_cached_usd": 0.00518279664
+  },
+  {
+   "run_id": "c7149709-5262-4873-8f27-510585bacc73",
+   "task_id": "task_32",
+   "arm": "off",
+   "repeat": 2,
+   "status": "done",
+   "escalation_rate": 0.0,
+   "goal_completion": 0.0,
+   "tokens_total": 20335,
+   "wasted_token_share": 0.0,
+   "overhead_share": 0.0,
+   "seconds": 210.532192,
+   "cost_list_usd": 0.00435477,
+   "cost_cached_usd": 0.003910879056
+  },
+  {
+   "run_id": "cf69d540-bce2-4662-b938-c7e8a28af10a",
+   "task_id": "task_32",
+   "arm": "on",
+   "repeat": 2,
+   "status": "done",
+   "escalation_rate": 0.08695652173913043,
+   "goal_completion": 0.6,
+   "tokens_total": 59822,
+   "wasted_token_share": 0.1253186968838527,
+   "overhead_share": 0.059171388101983004,
+   "seconds": 568.50071,
+   "cost_list_usd": 0.01368822,
+   "cost_cached_usd": 0.012835253088
+  },
+  {
+   "run_id": "80c692c6-3136-4810-a27f-77f03df738ba",
+   "task_id": "task_33",
+   "arm": "off",
+   "repeat": 2,
+   "status": "done",
+   "escalation_rate": 0.0,
+   "goal_completion": 0.8,
+   "tokens_total": 31423,
+   "wasted_token_share": 0.0,
+   "overhead_share": 0.0,
+   "seconds": 269.952124,
+   "cost_list_usd": 0.00617253,
+   "cost_cached_usd": 0.005397896784
+  },
+  {
+   "run_id": "d1ee8cdc-f6a2-4df2-97f2-92bf709d1459",
+   "task_id": "task_33",
+   "arm": "on",
+   "repeat": 2,
+   "status": "done",
+   "escalation_rate": 0.0,
+   "goal_completion": 0.8,
+   "tokens_total": 26607,
+   "wasted_token_share": 0.0,
+   "overhead_share": 0.0,
+   "seconds": 248.235167,
+   "cost_list_usd": 0.00518329,
+   "cost_cached_usd": 0.004556620432
+  },
+  {
+   "run_id": "aa3886f8-9983-45be-afc2-da28518c8ee6",
+   "task_id": "task_34",
+   "arm": "off",
+   "repeat": 2,
+   "status": "done",
+   "escalation_rate": 0.0,
+   "goal_completion": 1.0,
+   "tokens_total": 28843,
+   "wasted_token_share": 0.04878133342578789,
+   "overhead_share": 0.0,
+   "seconds": 211.273904,
+   "cost_list_usd": 0.00530705,
+   "cost_cached_usd": 0.004636861712
+  },
+  {
+   "run_id": "ee8e921f-2e6e-456c-92d4-ef06fce3b018",
+   "task_id": "task_34",
+   "arm": "on",
+   "repeat": 2,
+   "status": "done",
+   "escalation_rate": 0.08333333333333333,
+   "goal_completion": 1.0,
+   "tokens_total": 36097,
+   "wasted_token_share": 0.03383536820841874,
+   "overhead_share": 0.0723049044945489,
+   "seconds": 270.830309,
+   "cost_list_usd": 0.0059959900000000005,
+   "cost_cached_usd": 0.005055985648
+  },
+  {
+   "run_id": "e64a56ba-4c41-4e9a-8e53-feb9e070392a",
+   "task_id": "task_35",
+   "arm": "off",
+   "repeat": 2,
+   "status": "done",
+   "escalation_rate": 0.0,
+   "goal_completion": 1.0,
+   "tokens_total": 42001,
+   "wasted_token_share": 0.0,
+   "overhead_share": 0.0,
+   "seconds": 401.433249,
+   "cost_list_usd": 0.00924875,
+   "cost_cached_usd": 0.008456709296
+  },
+  {
+   "run_id": "1fbffdd3-c5c4-4359-9b99-3585355e8d1c",
+   "task_id": "task_35",
+   "arm": "on",
+   "repeat": 2,
+   "status": "stopped",
+   "escalation_rate": 0.0,
+   "goal_completion": 1.0,
+   "tokens_total": 41581,
+   "wasted_token_share": 0.05819965849787163,
+   "overhead_share": 0.0,
+   "seconds": 372.998645,
+   "cost_list_usd": 0.00822703,
+   "cost_cached_usd": 0.00722609944
+  },
+  {
+   "run_id": "572aa8eb-26dd-4e8a-ae54-ce859f046bb5",
+   "task_id": "task_36",
+   "arm": "off",
+   "repeat": 2,
+   "status": "done",
+   "escalation_rate": 0.0,
+   "goal_completion": 0.6,
+   "tokens_total": 50036,
+   "wasted_token_share": 0.03281637221200735,
+   "overhead_share": 0.0,
+   "seconds": 427.283567,
+   "cost_list_usd": 0.010143,
+   "cost_cached_usd": 0.009037624511999999
+  },
+  {
+   "run_id": "cdfbbc44-511a-413a-b16e-6e90a8db3af1",
+   "task_id": "task_36",
+   "arm": "on",
+   "repeat": 2,
+   "status": "stopped",
+   "escalation_rate": 0.0,
+   "goal_completion": 0.8,
+   "tokens_total": 31280,
+   "wasted_token_share": 0.052269820971867005,
+   "overhead_share": 0.0,
+   "seconds": 207.458469,
+   "cost_list_usd": 0.0052388,
+   "cost_cached_usd": 0.004290091904
+  },
+  {
+   "run_id": "8eeb5b7f-bd81-4bd1-99bd-f59a013e99fc",
+   "task_id": "task_37",
+   "arm": "off",
+   "repeat": 2,
+   "status": "done",
+   "escalation_rate": 0.0,
+   "goal_completion": 0.8,
+   "tokens_total": 25473,
+   "wasted_token_share": 0.0,
+   "overhead_share": 0.0,
+   "seconds": 207.047198,
+   "cost_list_usd": 0.00478275,
+   "cost_cached_usd": 0.0041125617120000004
+  },
+  {
+   "run_id": "6d521304-6b77-4f06-9136-bc0bee5138cd",
+   "task_id": "task_37",
+   "arm": "on",
+   "repeat": 2,
+   "status": "done",
+   "escalation_rate": 0.0,
+   "goal_completion": 0.8,
+   "tokens_total": 28897,
+   "wasted_token_share": 0.0,
+   "overhead_share": 0.0,
+   "seconds": 206.713606,
+   "cost_list_usd": 0.0051741899999999995,
+   "cost_cached_usd": 0.004451779248
+  },
+  {
+   "run_id": "8f55f16f-55dc-4231-99e8-750e615a5fbf",
+   "task_id": "task_38",
+   "arm": "off",
+   "repeat": 2,
+   "status": "stopped",
+   "escalation_rate": 0.0,
+   "goal_completion": 0.6,
+   "tokens_total": 62748,
+   "wasted_token_share": 0.033084719831707785,
+   "overhead_share": 0.0,
+   "seconds": 782.107995,
+   "cost_list_usd": 0.01103564,
+   "cost_cached_usd": 0.009495077312
+  },
+  {
+   "run_id": "f6df3265-fe1c-4443-bb61-1d2b4d0a39da",
+   "task_id": "task_38",
+   "arm": "on",
+   "repeat": 2,
+   "status": "done",
+   "escalation_rate": 0.0,
+   "goal_completion": 1.0,
+   "tokens_total": 25375,
+   "wasted_token_share": 0.0,
+   "overhead_share": 0.0,
+   "seconds": 243.413258,
+   "cost_list_usd": 0.005454329999999999,
+   "cost_cached_usd": 0.004975624079999999
+  },
+  {
+   "run_id": "f9cbe64b-cb05-4461-9f51-b06f6afe5ef5",
+   "task_id": "task_39",
+   "arm": "off",
+   "repeat": 2,
+   "status": "done",
+   "escalation_rate": 0.0,
+   "goal_completion": 1.0,
+   "tokens_total": 28135,
+   "wasted_token_share": 0.0,
+   "overhead_share": 0.0,
+   "seconds": 253.280071,
+   "cost_list_usd": 0.0057488899999999996,
+   "cost_cached_usd": 0.005104812943999999
+  },
+  {
+   "run_id": "a25cbbaa-bd48-461e-9634-e311f0cee121",
+   "task_id": "task_39",
+   "arm": "on",
+   "repeat": 2,
+   "status": "done",
+   "escalation_rate": 0.0,
+   "goal_completion": 1.0,
+   "tokens_total": 21815,
+   "wasted_token_share": 0.0,
+   "overhead_share": 0.0,
+   "seconds": 145.955955,
+   "cost_list_usd": 0.0036169699999999997,
+   "cost_cached_usd": 0.00292067048
+  },
+  {
+   "run_id": "06c6d89d-aa46-47cc-b485-199544359fa5",
+   "task_id": "task_40",
+   "arm": "off",
+   "repeat": 2,
+   "status": "stopped",
+   "escalation_rate": 0.0,
+   "goal_completion": 0.6,
+   "tokens_total": 63697,
+   "wasted_token_share": 0.03103756848831185,
+   "overhead_share": 0.0,
+   "seconds": 1640.966287,
+   "cost_list_usd": 0.01554847,
+   "cost_cached_usd": 0.014669391856
+  },
+  {
+   "run_id": "2e7501d1-d643-4027-95c2-541f82d5eaba",
+   "task_id": "task_40",
+   "arm": "on",
+   "repeat": 2,
+   "status": "stopped",
+   "escalation_rate": 0.0,
+   "goal_completion": 0.6,
+   "tokens_total": 58888,
+   "wasted_token_share": 0.033249558483901646,
+   "overhead_share": 0.0,
+   "seconds": 629.568875,
+   "cost_list_usd": 0.013183519999999999,
+   "cost_cached_usd": 0.012156478208
+  },
+  {
+   "run_id": "55d9b8ee-8927-4710-9885-30b80c4a31f4",
+   "task_id": "task_31",
+   "arm": "cap_only",
+   "repeat": 0,
+   "status": "stopped",
+   "escalation_rate": 0.0,
+   "goal_completion": 0.8,
+   "tokens_total": 32697,
+   "wasted_token_share": 0.0,
+   "overhead_share": 0.0,
+   "seconds": 234.155269,
+   "cost_list_usd": 0.0055561099999999995,
+   "cost_cached_usd": 0.004607401904
+  },
+  {
+   "run_id": "48b6a26e-a020-4403-90be-ce6fb6217c16",
+   "task_id": "task_32",
+   "arm": "cap_only",
+   "repeat": 0,
+   "status": "stopped",
+   "escalation_rate": 0.0,
+   "goal_completion": 0.4,
+   "tokens_total": 34954,
+   "wasted_token_share": 0.24972821422440922,
+   "overhead_share": 0.0,
+   "seconds": 373.676331,
+   "cost_list_usd": 0.0075147799999999996,
+   "cost_cached_usd": 0.0068445917119999995
+  },
+  {
+   "run_id": "861c4f0a-8d0c-4319-a96b-17e948d7123b",
+   "task_id": "task_33",
+   "arm": "cap_only",
+   "repeat": 0,
+   "status": "stopped",
+   "escalation_rate": 0.0,
+   "goal_completion": 1.0,
+   "tokens_total": 35145,
+   "wasted_token_share": 0.0,
+   "overhead_share": 0.0,
+   "seconds": 343.255171,
+   "cost_list_usd": 0.00769419,
+   "cost_cached_usd": 0.007032705455999999
+  },
+  {
+   "run_id": "9acd06ef-c90a-4395-8533-254267268235",
+   "task_id": "task_34",
+   "arm": "cap_only",
+   "repeat": 0,
+   "status": "done",
+   "escalation_rate": 0.0,
+   "goal_completion": 0.8,
+   "tokens_total": 22755,
+   "wasted_token_share": 0.054889035376840256,
+   "overhead_share": 0.0,
+   "seconds": 160.727166,
+   "cost_list_usd": 0.00398825,
+   "cost_cached_usd": 0.0033354692
+  },
+  {
+   "run_id": "953ec2b9-0469-4c17-81f6-c348fca1e19b",
+   "task_id": "task_35",
+   "arm": "cap_only",
+   "repeat": 0,
+   "status": "stopped",
+   "escalation_rate": 0.0,
+   "goal_completion": 1.0,
+   "tokens_total": 33422,
+   "wasted_token_share": 0.0,
+   "overhead_share": 0.0,
+   "seconds": 329.207857,
+   "cost_list_usd": 0.00637406,
+   "cost_cached_usd": 0.005599426784
+  },
+  {
+   "run_id": "1b5d9795-e246-4762-91bc-ccbaa5894c57",
+   "task_id": "task_36",
+   "arm": "cap_only",
+   "repeat": 0,
+   "status": "stopped",
+   "escalation_rate": 0.0,
+   "goal_completion": 1.0,
+   "tokens_total": 33246,
+   "wasted_token_share": 0.048547193647356074,
+   "overhead_share": 0.0,
+   "seconds": 307.856602,
+   "cost_list_usd": 0.0057434999999999995,
+   "cost_cached_usd": 0.004829606879999999
+  },
+  {
+   "run_id": "a3075342-307f-464a-863a-3be5ba3eafc7",
+   "task_id": "task_37",
+   "arm": "cap_only",
+   "repeat": 0,
+   "status": "stopped",
+   "escalation_rate": 0.0,
+   "goal_completion": 0.6,
+   "tokens_total": 30853,
+   "wasted_token_share": 0.12890156548795903,
+   "overhead_share": 0.0,
+   "seconds": 229.450546,
+   "cost_list_usd": 0.00540575,
+   "cost_cached_usd": 0.004596301808
+  },
+  {
+   "run_id": "6d7cb6ff-a756-44f3-a1c6-77c426284f25",
+   "task_id": "task_38",
+   "arm": "cap_only",
+   "repeat": 0,
+   "status": "stopped",
+   "escalation_rate": 0.0,
+   "goal_completion": 0.4,
+   "tokens_total": 31882,
+   "wasted_token_share": 0.0,
+   "overhead_share": 0.0,
+   "seconds": 441.677393,
+   "cost_list_usd": 0.00659638,
+   "cost_cached_usd": 0.005934895456
+  },
+  {
+   "run_id": "8ac45df7-d61b-439c-8887-607f4e370b67",
+   "task_id": "task_39",
+   "arm": "cap_only",
+   "repeat": 0,
+   "status": "done",
+   "escalation_rate": 0.0,
+   "goal_completion": 1.0,
+   "tokens_total": 31533,
+   "wasted_token_share": 0.0,
+   "overhead_share": 0.0,
+   "seconds": 274.291973,
+   "cost_list_usd": 0.00589939,
+   "cost_cached_usd": 0.005055126831999999
+  },
+  {
+   "run_id": "d7e1741a-a21e-42d4-94b0-d11f5da50af6",
+   "task_id": "task_40",
+   "arm": "cap_only",
+   "repeat": 0,
+   "status": "stopped",
+   "escalation_rate": 0.0,
+   "goal_completion": 0.6,
+   "tokens_total": 36273,
+   "wasted_token_share": 0.17208391916852755,
+   "overhead_share": 0.0,
+   "seconds": 712.195874,
+   "cost_list_usd": 0.00715911,
+   "cost_cached_usd": 0.006436699248
+  },
+  {
+   "run_id": "d2b74503-470b-47ba-a709-7591002209f5",
+   "task_id": "task_31",
+   "arm": "cap_only",
+   "repeat": 1,
+   "status": "stopped",
+   "escalation_rate": 0.0,
+   "goal_completion": 0.6,
+   "tokens_total": 32872,
+   "wasted_token_share": 0.24917863227062545,
+   "overhead_share": 0.0,
+   "seconds": 257.921359,
+   "cost_list_usd": 0.00551544,
+   "cost_cached_usd": 0.004584139392
+  },
+  {
+   "run_id": "e0073675-fb94-45df-b856-33cd2a55cc70",
+   "task_id": "task_32",
+   "arm": "cap_only",
+   "repeat": 1,
+   "status": "stopped",
+   "escalation_rate": 0.0,
+   "goal_completion": 0.6,
+   "tokens_total": 37474,
+   "wasted_token_share": 0.11896248065325292,
+   "overhead_share": 0.0,
+   "seconds": 345.792802,
+   "cost_list_usd": 0.00819266,
+   "cost_cached_usd": 0.007487656735999999
+  },
+  {
+   "run_id": "16129b12-802f-4233-9ccd-e0b9d81a42e0",
+   "task_id": "task_33",
+   "arm": "cap_only",
+   "repeat": 1,
+   "status": "stopped",
+   "escalation_rate": 0.0,
+   "goal_completion": 1.0,
+   "tokens_total": 34691,
+   "wasted_token_share": 0.08702545328759621,
+   "overhead_share": 0.0,
+   "seconds": 299.502394,
+   "cost_list_usd": 0.007150289999999999,
+   "cost_cached_usd": 0.006384360527999999
+  },
+  {
+   "run_id": "341eb46a-78f5-4f38-8aea-99efa2af0f19",
+   "task_id": "task_34",
+   "arm": "cap_only",
+   "repeat": 1,
+   "status": "done",
+   "escalation_rate": 0.0,
+   "goal_completion": 1.0,
+   "tokens_total": 21748,
+   "wasted_token_share": 0.0,
+   "overhead_share": 0.0,
+   "seconds": 152.362363,
+   "cost_list_usd": 0.0035602,
+   "cost_cached_usd": 0.0029074192
+  },
+  {
+   "run_id": "e8308f44-b8d8-4974-95bb-f54e57f57213",
+   "task_id": "task_35",
+   "arm": "cap_only",
+   "repeat": 1,
+   "status": "stopped",
+   "escalation_rate": 0.0,
+   "goal_completion": 1.0,
+   "tokens_total": 35915,
+   "wasted_token_share": 0.0,
+   "overhead_share": 0.0,
+   "seconds": 342.266828,
+   "cost_list_usd": 0.00795921,
+   "cost_cached_usd": 0.0072455029919999995
+  },
+  {
+   "run_id": "fac61e1b-674f-436b-881d-1a11498b7213",
+   "task_id": "task_36",
+   "arm": "cap_only",
+   "repeat": 1,
+   "status": "stopped",
+   "escalation_rate": 0.0,
+   "goal_completion": 0.8,
+   "tokens_total": 35383,
+   "wasted_token_share": 0.07184241019698726,
+   "overhead_share": 0.0,
+   "seconds": 297.665625,
+   "cost_list_usd": 0.00744429,
+   "cost_cached_usd": 0.006721879248
+  },
+  {
+   "run_id": "22a3cd81-aa58-44e6-9414-a6e904343f7e",
+   "task_id": "task_37",
+   "arm": "cap_only",
+   "repeat": 1,
+   "status": "done",
+   "escalation_rate": 0.0,
+   "goal_completion": 0.2,
+   "tokens_total": 29436,
+   "wasted_token_share": 0.0,
+   "overhead_share": 0.0,
+   "seconds": 263.133753,
+   "cost_list_usd": 0.00613704,
+   "cost_cached_usd": 0.005632222848
+  },
+  {
+   "run_id": "03db3167-d46e-4301-943e-a1b7fabf993f",
+   "task_id": "task_38",
+   "arm": "cap_only",
+   "repeat": 1,
+   "status": "stopped",
+   "escalation_rate": 0.0,
+   "goal_completion": 1.0,
+   "tokens_total": 35858,
+   "wasted_token_share": 0.0,
+   "overhead_share": 0.0,
+   "seconds": 395.210709,
+   "cost_list_usd": 0.0071966999999999995,
+   "cost_cached_usd": 0.0064394742719999995
+  },
+  {
+   "run_id": "62a18af9-09e9-422b-bdab-14f78eab5174",
+   "task_id": "task_39",
+   "arm": "cap_only",
+   "repeat": 1,
+   "status": "done",
+   "escalation_rate": 0.0,
+   "goal_completion": 1.0,
+   "tokens_total": 27856,
+   "wasted_token_share": 0.0,
+   "overhead_share": 0.0,
+   "seconds": 218.07308,
+   "cost_list_usd": 0.00474964,
+   "cost_cached_usd": 0.004027229248
+  },
+  {
+   "run_id": "1358855f-7cea-4866-a9fa-8f0416069337",
+   "task_id": "task_40",
+   "arm": "cap_only",
+   "repeat": 1,
+   "status": "stopped",
+   "escalation_rate": 0.0,
+   "goal_completion": 0.8,
+   "tokens_total": 32144,
+   "wasted_token_share": 0.0586112493777999,
+   "overhead_share": 0.0,
+   "seconds": 250.102686,
+   "cost_list_usd": 0.00553196,
+   "cost_cached_usd": 0.004731215552
+  },
+  {
+   "run_id": "89d366cd-08c4-4019-b8ee-1de88ef1a156",
+   "task_id": "task_31",
+   "arm": "cap_only",
+   "repeat": 2,
+   "status": "stopped",
+   "escalation_rate": 0.0,
+   "goal_completion": 0.6,
+   "tokens_total": 34290,
+   "wasted_token_share": 0.05173519976669583,
+   "overhead_share": 0.0,
+   "seconds": 276.657197,
+   "cost_list_usd": 0.00639394,
+   "cost_cached_usd": 0.005506158112
+  },
+  {
+   "run_id": "c8464e6f-5682-4aa9-968e-1af6ff63f0e0",
+   "task_id": "task_32",
+   "arm": "cap_only",
+   "repeat": 2,
+   "status": "stopped",
+   "escalation_rate": 0.0,
+   "goal_completion": 0.4,
+   "tokens_total": 36727,
+   "wasted_token_share": 0.20012524845481525,
+   "overhead_share": 0.0,
+   "seconds": 311.500442,
+   "cost_list_usd": 0.00709093,
+   "cost_cached_usd": 0.00639463048
+  },
+  {
+   "run_id": "e61676f5-a499-4e78-929b-35f44fa9432e",
+   "task_id": "task_33",
+   "arm": "cap_only",
+   "repeat": 2,
+   "status": "done",
+   "escalation_rate": 0.0,
+   "goal_completion": 1.0,
+   "tokens_total": 22555,
+   "wasted_token_share": 0.0,
+   "overhead_share": 0.0,
+   "seconds": 448.0726,
+   "cost_list_usd": 0.00362845,
+   "cost_cached_usd": 0.002914742992
+  },
+  {
+   "run_id": "c6052900-2772-4374-bc10-68af68459652",
+   "task_id": "task_34",
+   "arm": "cap_only",
+   "repeat": 2,
+   "status": "stopped",
+   "escalation_rate": 0.0,
+   "goal_completion": 1.0,
+   "tokens_total": 34439,
+   "wasted_token_share": 0.057289700630099596,
+   "overhead_share": 0.0,
+   "seconds": 328.934154,
+   "cost_list_usd": 0.00730709,
+   "cost_cached_usd": 0.006575975503999999
+  },
+  {
+   "run_id": "49b63f51-d5eb-4483-bc31-175842352fe2",
+   "task_id": "task_35",
+   "arm": "cap_only",
+   "repeat": 2,
+   "status": "stopped",
+   "escalation_rate": 0.0,
+   "goal_completion": 1.0,
+   "tokens_total": 42813,
+   "wasted_token_share": 0.0,
+   "overhead_share": 0.0,
+   "seconds": 456.683068,
+   "cost_list_usd": 0.00993167,
+   "cost_cached_usd": 0.00914833304
+  },
+  {
+   "run_id": "eb36d07e-39ed-41e5-996d-eed627fc0d90",
+   "task_id": "task_36",
+   "arm": "cap_only",
+   "repeat": 2,
+   "status": "stopped",
+   "escalation_rate": 0.0,
+   "goal_completion": 0.8,
+   "tokens_total": 34158,
+   "wasted_token_share": 0.04265472217342936,
+   "overhead_share": 0.0,
+   "seconds": 286.935809,
+   "cost_list_usd": 0.00641662,
+   "cost_cached_usd": 0.005581060576
+  },
+  {
+   "run_id": "3bc8c070-76e2-419c-9e5c-699ff58592d5",
+   "task_id": "task_37",
+   "arm": "cap_only",
+   "repeat": 2,
+   "status": "stopped",
+   "escalation_rate": 0.0,
+   "goal_completion": 1.0,
+   "tokens_total": 34210,
+   "wasted_token_share": 0.12265419467991816,
+   "overhead_share": 0.0,
+   "seconds": 342.567502,
+   "cost_list_usd": 0.006976899999999999,
+   "cost_cached_usd": 0.006254489248
+  },
+  {
+   "run_id": "6a5cb565-a3ec-414b-8c82-1e05ef580855",
+   "task_id": "task_38",
+   "arm": "cap_only",
+   "repeat": 2,
+   "status": "stopped",
+   "escalation_rate": 0.0,
+   "goal_completion": 1.0,
+   "tokens_total": 34617,
+   "wasted_token_share": 0.055146315394170496,
+   "overhead_share": 0.0,
+   "seconds": 299.269344,
+   "cost_list_usd": 0.00653051,
+   "cost_cached_usd": 0.00579069176
+  },
+  {
+   "run_id": "5187d3eb-73e1-48a7-a876-979cdc815285",
+   "task_id": "task_39",
+   "arm": "cap_only",
+   "repeat": 2,
+   "status": "stopped",
+   "escalation_rate": 0.0,
+   "goal_completion": 1.0,
+   "tokens_total": 30247,
+   "wasted_token_share": 0.0,
+   "overhead_share": 0.0,
+   "seconds": 213.910844,
+   "cost_list_usd": 0.00505421,
+   "cost_cached_usd": 0.004244761808
+  },
+  {
+   "run_id": "8ca2314e-4c22-4c3f-8e29-44f79a9d382f",
+   "task_id": "task_40",
+   "arm": "cap_only",
+   "repeat": 2,
+   "status": "stopped",
+   "escalation_rate": 0.0,
+   "goal_completion": 0.8,
+   "tokens_total": 35489,
+   "wasted_token_share": 0.0469159457860182,
+   "overhead_share": 0.0,
+   "seconds": 344.329701,
+   "cost_list_usd": 0.00717423,
+   "cost_cached_usd": 0.006408300528
+  }
+ ]
+}

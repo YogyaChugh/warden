@@ -1,6 +1,6 @@
 # The demo (about six minutes)
 
-Before: start both servers (see the README) and open the experiment named v3 and the Replay page in tabs.
+Before: start both servers (see the README) and open the experiment named v4 and the Replay page in tabs.
 The simulated team works with no network. Real runs take several minutes, so use finished ones.
 
 1. **The problem (30 s).** Teams of agents drift and nothing inside the team notices. Warden watches and steps in.
@@ -8,8 +8,8 @@ The simulated team works with no network. Real runs take several minutes, so use
    Say it is simulated. Off runs into the hard limit. On, a free check spots the loop. Point at the cost meter.
 3. **A real run (60 s).** Open a finished run on the v3 experiment: the agent tree, the event feed, the drift
    line, and a step-in with its receipt (evidence, model, cost).
-4. **The result (90 s).** The experiment page for v3, then v2: three rows, nothing separates, and a plain cap
-   uses a quarter fewer tokens. Say it plainly: the claim did not hold.
+4. **The result (90 s).** The experiment page for v4, then v3 and v2: three rows each, nothing separates, and a
+   plain cap uses a fifth to a third fewer tokens. Say it plainly: the claim did not hold.
 5. **Why (90 s).** The "Rescue and harm" section: the same moment replayed with and without a step-in.
    Reminders and re-plans rarely change the outcome, restarts hurt, a budget cut only saves tokens.
    Then the judge: it missed 9 of 10 true drifts in v1, and the fix.

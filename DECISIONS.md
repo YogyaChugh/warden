@@ -118,3 +118,6 @@ v1 stays on `main` as measured. Its remaining 150 runs were paused, not discarde
   per run, Holm-corrected over all six. The claim holds only if tokens per run are lower than off (corrected
   p below 0.05) and the lower end of the 95% range for the goal-completion difference is above -10 points.
   Against cap_only it is reported either way. Nothing changes after the first run.
+- **v4 result: the claim does not hold.** Tokens per run, on against off: -2,874 (range -7,854 to +1,993),
+  corrected p 1.0. Goal met 81% against 78%. On against cap_only: +7,024 tokens, corrected p 0.47.
+  `results/v4.json`. No further tests were run.
