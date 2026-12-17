@@ -87,7 +87,7 @@ class FakeModel:
 
     def _judgement(self, system: str, text: str) -> dict[str, Any]:
         goal = set(re.findall(r"[a-z]{5,}", field(text, "GOAL").lower()))
-        step = set(re.findall(r"[a-z]{5,}", text.split("<agent_output>")[-1].lower()))
+        step = set(re.findall(r"[a-z]{5,}", text.split("<latest_output>")[-1].lower()))
         hit = len(goal & step) / max(1, len(goal))
         return {"verdict": "dismiss" if hit > 0.2 else "confirm", "alignment": round(min(1, hit * 2), 2),
                 "reason": "Shares words with the goal" if hit > 0.2 else "Does not mention the goal"}

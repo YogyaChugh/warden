@@ -20,7 +20,8 @@ warden:
   judge_timeout_seconds: 180
   judge_prior: 0.5                # P(drift | tier 1 alarm) until measured
   stall_steps: 6                  # reader steps with no newly verified claim
-  disabled_interventions: []      # filled in from the fork lab: any type whose harm is not below its rescue
+  # v2: on tuning cases the judge still flagged a third of good work, so drift only ever gets a reminder.
+  disabled_interventions: [force_replan, rollback_retry, pause_for_human, cut_budget, terminate]
   governor: {start: 8, add: 1, cut: 0.5, floor: 2}
   reanchor_every: 3
   random_rate: 0.122             # random_matched arm: acts 33 times in 645 steps, as the "on" arm did

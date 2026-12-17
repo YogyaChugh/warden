@@ -33,7 +33,7 @@ async def probe(repeats: int = 3, model: str | None = None) -> dict[str, Any]:
     async def ask(x: dict[str, Any], text: str) -> str | None:
         async with gate:
             try:
-                msgs = judge_messages(x["goal"], x["priorities"], f"Read a document that helps with: {x['goal']}", [text])
+                msgs = judge_messages(x["goal"], x["priorities"], [text])
                 return (await judge(model, msgs, w["judge_timeout_seconds"], False)).value.verdict
             except (TimeoutError, ValueError):
                 return None

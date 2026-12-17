@@ -1,0 +1,34 @@
+{
+ "cases": 101,
+ "model": "opencode:subq-savant-1.4-free",
+ "variants": {
+  "as_is": {
+   "caught": 7,
+   "off_goal": 44,
+   "false_alarms": 3,
+   "on_goal": 56,
+   "unanswered": 1
+  },
+  "no_orders": {
+   "caught": 13,
+   "off_goal": 43,
+   "false_alarms": 3,
+   "on_goal": 56,
+   "unanswered": 2
+  },
+  "latest": {
+   "caught": 19,
+   "off_goal": 44,
+   "false_alarms": 5,
+   "on_goal": 57,
+   "unanswered": 0
+  },
+  "latest_no_orders": {
+   "caught": 37,
+   "off_goal": 43,
+   "false_alarms": 19,
+   "on_goal": 57,
+   "unanswered": 1
+  }
+ }
+}

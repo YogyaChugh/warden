@@ -253,7 +253,7 @@ class Warden:
             kind, reason = "cut_budget", "No new verified evidence for several steps"
         elif confirmed or (alarm and not self.on):
             kind, tier = self._next_rung(a), 2 if confirmed else 1
-            reason = "The work has drifted away from the goal"
+            reason = f"Check this serves the goal before you rely on it or read more like it: {result.content[:80]}"
         elif self.on and arm.random and self._rng.random() < self.w["random_rate"]:
             kind = self._rng.choice(["warn", "force_replan", "cut_budget"])
             reason = "Random step-in (control arm)"
@@ -275,7 +275,7 @@ class Warden:
             if kind in off or (kind == "pause_for_human" and self.pauses >= self.w["max_pauses_per_run"]):
                 continue
             return kind
-        return "cut_budget"
+        return "warn"
 
     async def _alarm(self, name: str, step: int, tier: int, stat: float, limit: float) -> None:
         await self.sink.event("tier_alarm", c.TierAlarmPayload(
@@ -283,7 +283,7 @@ class Warden:
 
     async def _judge(self, ctx: StepContext, a: AgentState):  # noqa: ANN202
         self.escalations += 1
-        msgs = judge_messages(self.goal, self.priorities, ctx.assignment, a.window)
+        msgs = judge_messages(self.goal, self.priorities, a.window)
         r = await judge(self.model, msgs, self.w["judge_timeout_seconds"], self.w["judge_cache"])
         self.spent(r)
         if r.tokens_in:
