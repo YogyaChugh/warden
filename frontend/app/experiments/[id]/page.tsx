@@ -1,11 +1,11 @@
 "use client";
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { Fragment, useState } from "react";
 import { ArmBars, Frontier, RescueHarm } from "@/components/charts";
-import { Card, Empty, Loading, Page, Problem, Simulated, Stat, StatusChip, Table } from "@/components/ui";
-import { ARMS, type ArmRow, call, type Causal, type Comparison, num, pct, type Summary, usd, words } from "@/lib/api";
+import { Button, Card, Empty, Loading, Page, Problem, Simulated, Stat, StatusChip, Table } from "@/components/ui";
+import { ARMS, type ArmRow, call, post, type Causal, type Comparison, num, pct, type Summary, usd, words } from "@/lib/api";
 
 const signed = (n: number) => `${n > 0 ? "+" : ""}${(n * 100).toFixed(1)} pts`;
 
@@ -22,6 +22,20 @@ function Arms({ rows }: { rows: ArmRow[] }) {
       <td className="whitespace-nowrap">{Object.entries(a.first_catch_tier).map(([t, n]) => `tier ${t}: ${n}`).join(", ") || "–"}</td></tr>))}</Table>;
 }
 
+function Langfuse({ id }: { id: string }) {
+  const status = useQuery({ queryKey: ["langfuse"], queryFn: () => call<{ configured: boolean }>("/langfuse") });
+  const send = useMutation({ mutationFn: () => post<Record<string, string>>(`/experiments/${id}/langfuse`) });
+  if (!status.data) return null;
+  if (!status.data.configured) return <span className="text-soft">Langfuse is not connected (add its keys to .env)</span>;
+  return <span className="flex flex-wrap items-center gap-3">
+    <Button onClick={() => send.mutate()} disabled={send.isPending}>{send.isPending ? "Sending…" : "Send to Langfuse"}</Button>
+    {send.error && <span className="text-bad">{send.error.message}</span>}
+    {send.data && Object.entries(send.data).map(([arm, url]) => url
+      ? <a key={arm} className="underline underline-offset-4" href={url} target="_blank" rel="noreferrer">{ARMS[arm] ?? arm} in Langfuse</a>
+      : <span key={arm}>{ARMS[arm] ?? arm} sent</span>)}
+  </span>;
+}
+
 export default function ExperimentPage() {
   const { id } = useParams<{ id: string }>();
   const [held, setHeld] = useState(false);
@@ -36,7 +50,7 @@ export default function ExperimentPage() {
     <Page title={e.name} actions={<StatusChip status={e.status} />}>
       {e.simulated && <Simulated />}
       <div className="flex flex-wrap items-center gap-4 text-soft"><span>{e.progress.done} of {e.progress.total} runs finished</span>
-        <label className="flex items-center gap-2"><input type="checkbox" checked={held} onChange={(x) => setHeld(x.target.checked)} /> Held-out tasks only (7 to 20, not used to set any number)</label></div>
+        <label className="flex items-center gap-2"><input type="checkbox" checked={held} onChange={(x) => setHeld(x.target.checked)} /> Held-out tasks only (7 to 20, not used to set any number)</label><Langfuse id={id} /></div>
       {!arms.length ? <Empty>No finished runs yet.</Empty> : <>
         <div className="grid gap-4 lg:grid-cols-2">
           <Card title="Goal met" note="Share of required facts in the final report. Higher is better."><ArmBars arms={arms} metric="goal_completion" format={pct} /></Card>

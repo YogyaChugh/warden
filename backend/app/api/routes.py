@@ -25,7 +25,8 @@ from app.db.models import (
     Run,
 )
 from app.db.session import sessions
-from app.evals import experiments, forks, whowhen
+from app.evals import experiments, forks, langfuse_evals, whowhen
+from app.evals.tracing import tracer
 from app.runner.events import bus
 from app.runner.manager import runs
 from app.target_team.corpus_store import docs
@@ -212,8 +213,28 @@ async def start_experiment(req: c.StartExperiment) -> dict[str, str]:
         if t not in load_tasks():
             raise ApiError(404, "task_not_found", f"No task {t!r}")
     eid = await experiments.create(req.name, req.task_ids, req.repeats, list(req.arms))
-    later(experiments.execute(eid))
+
+    async def work() -> None:
+        await experiments.execute(eid)
+        if tracer.client:  # runs were traced live; add the experiment itself
+            await langfuse_evals.push(eid, traces=False)
+    later(work())
     return {"experiment_id": str(eid)}
+
+
+@api.get("/langfuse")
+async def langfuse_status() -> dict[str, Any]:
+    return {"configured": tracer.client is not None, "host": settings().langfuse_host if tracer.client else None}
+
+
+@api.post("/experiments/{experiment_id}/langfuse")
+async def send_to_langfuse(experiment_id: UUID, traces: bool = True) -> dict[str, str]:
+    """Copy a finished experiment into Langfuse: one experiment run per arm. Returns their addresses."""
+    await find_summary(experiment_id)
+    try:
+        return await langfuse_evals.push(experiment_id, traces=traces)
+    except langfuse_evals.NotConfigured as e:
+        raise ApiError(409, "langfuse_not_configured", str(e)) from e
 
 
 @api.get("/experiments")

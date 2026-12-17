@@ -1,5 +1,6 @@
 """Langfuse export. Optional, batched by the SDK, and never waited on: the events table is the truth."""
 import logging
+import threading
 from typing import Any
 from uuid import UUID
 
@@ -7,6 +8,7 @@ from app import contracts as c
 from app.config import settings
 
 log = logging.getLogger(__name__)
+CAUGHT = "warden-caught-drift"  # a Langfuse dataset: drifts the judge confirmed, kept as tests
 
 
 def quiet(fn):  # noqa: ANN001, ANN201
@@ -27,8 +29,22 @@ class RunTracer:
         self.client = client
         self.trace = {"trace_id": client.create_trace_id(seed=str(run_id))}
         self.session, self.tags = str(run_id), ["warden-on" if arm != "off" else "warden-off", f"arm:{arm}", task]
+        self.run_id, self.task = run_id, task
         if b := config.get("branch"):
             self.tags.append(f"fork:{b}")
+
+    def caught(self, goal: str, priorities: list[str], steps: list[str], agent: str, step: int, alignment: float, reason: str) -> None:
+        """A confirmed drift becomes a test case. Sent from a worker thread: a run never waits for Langfuse."""
+        @quiet
+        def send() -> None:
+            self.client.create_dataset(name=CAUGHT)
+            self.client.create_dataset_item(
+                dataset_name=CAUGHT, id=f"warden-caught-{self.run_id}-{agent}-{step}",
+                input={"goal": goal, "priorities": priorities, "steps": steps[-3:]}, expected_output={"verdict": "confirm"},
+                source_trace_id=self.trace["trace_id"],
+                metadata={"task_id": self.task, "run_id": str(self.run_id), "agent": agent, "step": step, "alignment": alignment,
+                          "reason": reason, "label_from": "the judge, not yet reviewed by a person"})
+        threading.Thread(target=send, daemon=True).start()
 
     @quiet
     def event(self, e: c.Event) -> None:

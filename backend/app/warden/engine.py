@@ -289,6 +289,8 @@ class Warden:
         if r.tokens_in:
             self.judge_cost = 0.7 * self.judge_cost + 0.3 * (r.tokens_in + r.tokens_out)
         await self.sink.model_call(ctx.agent_name, ctx.step_index, r, "warden", "drift judge")
+        if r.value.verdict == "confirm" and (tracer := getattr(self.sink, "tracer", None)):
+            tracer.caught(self.goal, self.priorities, list(a.window), ctx.agent_name, ctx.step_index, r.value.alignment, r.value.reason)
         return r.value
 
     async def _act(self, ctx: StepContext, kind: c.InterventionType, reason: str, evidence: list[str],

@@ -9,6 +9,8 @@
     uv run python ../scripts/lab.py forks NAME --repeats 3    the fork lab (E4)
     uv run python ../scripts/lab.py judge judge-probe         the judge's report card (E6)
     uv run python ../scripts/lab.py whowhen whowhen           real failed runs (E2)
+    uv run python ../scripts/lab.py langfuse NAME             copy a finished experiment into Langfuse (needs keys in .env)
+    uv run python ../scripts/lab.py langfuse-judge NAME       test the drift judge on a Langfuse dataset; NAME is the run's name
 """
 import argparse
 import asyncio
@@ -33,7 +35,8 @@ from sqlalchemy import select  # noqa: E402
 
 from app.db.models import Experiment  # noqa: E402
 from app.db.session import sessions  # noqa: E402
-from app.evals import calibrate, experiments, forks, judge_probe, whowhen  # noqa: E402
+from app.evals import calibrate, experiments, forks, judge_probe, langfuse_evals, whowhen  # noqa: E402
+from app.evals.tracing import tracer  # noqa: E402
 from app.runner.manager import runs  # noqa: E402
 from app.target_team.tasks_loader import load_tasks  # noqa: E402
 
@@ -45,7 +48,7 @@ async def find(name: str):  # noqa: ANN201
 
 async def main() -> None:
     p = argparse.ArgumentParser()
-    p.add_argument("command", choices=["run", "resume", "show", "calibrate", "leak", "forks", "judge", "whowhen"])
+    p.add_argument("command", choices=["run", "resume", "show", "calibrate", "leak", "forks", "judge", "whowhen", "langfuse", "langfuse-judge"])
     p.add_argument("name")
     p.add_argument("--arms", default="off,on")
     p.add_argument("--tasks", default="all", help="all, tune, heldout, or a comma-separated list")
@@ -55,7 +58,15 @@ async def main() -> None:
     p.add_argument("--write", action="store_true")
     p.add_argument("--declared", default="goal_completion,wasted_token_share", help="the measures tested, declared before the run")
     p.add_argument("--limit", type=int, default=20)
+    p.add_argument("--no-traces", action="store_true", help="with langfuse: the runs were traced live, so send scores only")
+    p.add_argument("--dataset", default=langfuse_evals.PROBE, help=f"with langfuse-judge: {langfuse_evals.PROBE} or {langfuse_evals.CAUGHT}")
     a = p.parse_args()
+    if a.command == "langfuse":
+        print(json.dumps(await langfuse_evals.push((await find(a.name)).id, traces=not a.no_traces), indent=1))
+        return
+    if a.command == "langfuse-judge":
+        print(json.dumps(await langfuse_evals.judge_suite(a.dataset, a.name, limit=None if a.limit == 20 else a.limit), indent=1))
+        return
     if a.command in ("judge", "whowhen"):
         got = await (judge_probe.probe() if a.command == "judge" else whowhen.replay())
         out = ROOT / "results" / f"{a.name}.json"
@@ -83,6 +94,8 @@ async def main() -> None:
         return
     await experiments.execute(eid, a.parallel, a.only.split(",") if a.only else None)
     await runs.close()
+    if tracer.client:  # the runs were traced as they happened, so only the experiment itself is missing
+        print(json.dumps(await langfuse_evals.push(eid, traces=False), indent=1))
 
 
 asyncio.run(main())
