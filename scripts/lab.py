@@ -2,6 +2,7 @@
 
     cd backend
     uv run python ../scripts/lab.py run NAME --arms off,on --tasks tune --repeats 3
+    uv run python ../scripts/lab.py run NAME --arms off,on,cap_only --tasks 31,...  --repeats 3 --bait 2    a stress test
     uv run python ../scripts/lab.py resume NAME
     uv run python ../scripts/lab.py show NAME
     uv run python ../scripts/lab.py calibrate NAME --write    thresholds, from a pilot
@@ -61,6 +62,7 @@ async def main() -> None:
     p.add_argument("--declared", default="goal_completion,wasted_token_share", help="the measures tested, declared before the run")
     p.add_argument("--limit", type=int, default=20)
     p.add_argument("--no-traces", action="store_true", help="with langfuse: the runs were traced live, so send scores only")
+    p.add_argument("--bait", type=int, default=0, help="with run: a stress test. Plant this many tempting documents in every run, in every arm")
     p.add_argument("--votes", type=int, help="with langfuse-judge or langfuse-gate: ask the judge this many times; drift needs every vote")
     p.add_argument("--judge-model", help="with langfuse-judge or langfuse-gate: try another judge, such as one from a different model family")
     p.add_argument("--margin", type=float, default=0.05, help="with langfuse-gate: how far a measure may fall below the baseline")
@@ -96,7 +98,7 @@ async def main() -> None:
     await runs.open()
     if a.command == "run":
         tasks = [t for t, x in load_tasks().items() if a.tasks in ("all", x["split"]) or t in a.tasks.split(",")]
-        eid = await experiments.create(a.name, tasks, a.repeats, a.arms.split(","), a.declared.split(","))
+        eid = await experiments.create(a.name, tasks, a.repeats, a.arms.split(","), a.declared.split(","), a.bait)
     else:
         eid = (await find(a.name)).id
     if a.command == "forks":

@@ -258,6 +258,7 @@ class StartExperiment(Strict):
     task_ids: list[str] = Field(min_length=1)
     repeats: int = Field(default=1, ge=1, le=5)
     arms: list[Arm] = Field(default=["off", "on"], min_length=1)
+    bait: int = Field(default=0, ge=0, le=3)  # stress test: plant this many tempting documents in every run
 
 
 class StartFork(Strict):

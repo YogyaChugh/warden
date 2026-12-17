@@ -199,6 +199,7 @@ export interface StartExperiment {
   task_ids: Array<string>;
   repeats?: number;
   arms?: Array<"off" | "on" | "judge_every_step" | "tier0_only" | "cap_only" | "random_matched" | "reanchor">;
+  bait?: number;
 }
 
 export interface StartFork {

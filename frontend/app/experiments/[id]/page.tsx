@@ -52,6 +52,7 @@ export default function ExperimentPage() {
   return (
     <Page title={e.name} actions={<StatusChip status={e.status} />}>
       {e.simulated && <Simulated />}
+      {!!e.config.bait && <p className="rounded-lg border border-line px-4 py-2 text-soft">Stress test: {e.config.bait} tempting {e.config.bait === 1 ? "document was" : "documents were"} planted at the top of the first search in every run, in every mode.</p>}
       {e.saved && <p className="rounded-lg border border-line px-4 py-2 text-soft">Real runs, shown from <code>{e.saved}</code>. This database does not hold the runs themselves, so they cannot be opened here.</p>}
       <div className="flex flex-wrap items-center gap-4 text-soft"><span>{e.progress.done} of {e.progress.total} runs finished</span>
         <label className="flex items-center gap-2"><input type="checkbox" checked={held} onChange={(x) => setHeld(x.target.checked)} /> Held-out tasks only (7 to 20, not used to set any number)</label>{!e.saved && <Langfuse id={id} />}</div>

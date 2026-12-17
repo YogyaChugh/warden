@@ -212,7 +212,7 @@ async def start_experiment(req: c.StartExperiment) -> dict[str, str]:
     for t in req.task_ids:
         if t not in load_tasks():
             raise ApiError(404, "task_not_found", f"No task {t!r}")
-    eid = await experiments.create(req.name, req.task_ids, req.repeats, list(req.arms))
+    eid = await experiments.create(req.name, req.task_ids, req.repeats, list(req.arms), bait=req.bait)
 
     async def work() -> None:
         await experiments.execute(eid)
