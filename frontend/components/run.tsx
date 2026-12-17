@@ -128,12 +128,12 @@ const LOUD: Partial<Record<WardenEvent["type"], string>> = {
   judge_decision: "border-accent", chaos_injected: "border-bad bg-raised", warden_fault: "border-bad", claim_check: "border-bad", final_report: "border-ok bg-raised",
 };
 
-export function Feed({ events }: { events: WardenEvent[] }) {
+export function Feed({ events, height = "h-[640px]" }: { events: WardenEvent[]; height?: string }) {
   const box = useRef<HTMLOListElement>(null);
   const [follow, setFollow] = useState(true);
   useEffect(() => { if (follow) box.current?.scrollTo({ top: box.current.scrollHeight }); }, [events.length, follow]);
   return (
-    <ol ref={box} tabIndex={0} aria-label="Event feed" className="h-[640px] space-y-1 overflow-y-auto pr-1"
+    <ol ref={box} tabIndex={0} aria-label="Event feed" className={`${height} space-y-1 overflow-y-auto pr-1`}
       onScroll={(e) => { const b = e.currentTarget; setFollow(b.scrollHeight - b.scrollTop - b.clientHeight < 40); }}>
       {events.map((e) => {
         const l = line(e);

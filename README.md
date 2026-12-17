@@ -16,10 +16,11 @@ even when the answer is no.
 | The watchdog | Plan gate, code-enforced budgets, free checks for loops and stalls, a drift detector per agent, an LLM judge, six kinds of step-in | `backend/app/warden/` |
 | Evals in Langfuse | Tasks as a dataset, each experiment arm as a Langfuse experiment run with scores, the drift judge graded on a labelled dataset, every caught drift saved as a new test case | `backend/app/evals/langfuse_evals.py` |
 | Back end with APIs | FastAPI, 28 endpoints, live event stream (SSE), Postgres, Alembic | `backend/app/api/routes.py` |
-| Front end | Next.js dashboard: live run page, experiments, replay of real failures | `frontend/` |
+| Front end | Next.js dashboard: live run page, off and on side by side, experiments, replay of real failures | `frontend/` |
 
-Try it in two minutes, with no key and no network: start it ([Run it](#run-it)), press **New run**, pick
-"Simulated team that gets stuck", and run it once with Warden off and once with it on. The Experiments page
+Try it in two minutes, with no key and no network: start it ([Run it](#run-it)), open **Side by side**, and
+press **Start both**. The same task runs twice on one screen, with Warden off and with it on, on a simulated
+team that gets stuck. The Experiments page
 already shows the real results below, read from `results/`.
 
 ## The problem
