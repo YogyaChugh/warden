@@ -6,6 +6,7 @@ from uuid import UUID, uuid4
 import pytest
 from conftest import finished
 
+from app.config import file_config
 from app.contracts import PAYLOADS, RunStatusPayload
 from app.db.models import InterventionRow
 from app.db.session import sessions
@@ -13,8 +14,8 @@ from app.runner.events import bus
 from app.runner.manager import runs
 
 
-async def start(client, on=True, worker="fake:scripted"):
-    r = await client.post("/api/runs", json={"task_id": "task_03", "warden_enabled": on, "overrides": {"worker_model": worker}})
+async def start(client, on=True, worker="fake:scripted", **overrides):
+    r = await client.post("/api/runs", json={"task_id": "task_03", "warden_enabled": on, "overrides": {"worker_model": worker, **overrides}})
     assert r.status_code == 201, r.text
     return r.json()["run_id"]
 
@@ -105,7 +106,7 @@ async def test_run_survives_a_broken_judge(client, monkeypatch):
     async def broken(*a, **k):
         raise TimeoutError("judge is down")
     monkeypatch.setattr("app.warden.engine.review", broken)
-    run = await finished(client)
+    run = await finished(client, warden={**file_config()["warden"], "plan_review": True})
     detail = (await client.get(f"/api/runs/{run}")).json()
     events = (await client.get(f"/api/runs/{run}/events")).json()
     assert detail["status"] == "done" and any(e["type"] == "warden_fault" for e in events)
@@ -130,7 +131,7 @@ async def test_no_delegation_before_an_approved_plan(client, monkeypatch):
             return r
         return replace(r, value=PlanVerdictPayload(verdict="revise", alignment=0.2, reasons=["Try again"]))
     monkeypatch.setattr(engine, "review", stubborn)
-    run = await finished(client)
+    run = await finished(client, warden={**file_config()["warden"], "plan_review": True})
     ev = (await client.get(f"/api/runs/{run}/events")).json()
     for e in [e for e in ev if e["type"] == "delegation" and e["payload"]["from_agent"] in ("manager", "research_lead", "report_lead")]:
         mine = [x for x in ev if x["seq"] < e["seq"] and x["type"] == "plan_verdict" and x["agent"]["name"] == e["payload"]["from_agent"]]
@@ -159,7 +160,7 @@ async def test_a_pause_waits_for_a_person_and_resumes(client, monkeypatch):
     async def never(*a):
         return replace(await real(*a), value=PlanVerdictPayload(verdict="reject", alignment=0, reasons=["No"]))
     monkeypatch.setattr(engine, "review", never)
-    run = await start(client)
+    run = await start(client, warden={**file_config()["warden"], "plan_review": True})
     for _ in range(300):
         if (await client.get(f"/api/runs/{run}")).json()["status"] == "paused":
             break

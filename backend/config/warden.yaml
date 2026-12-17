@@ -5,6 +5,7 @@ warden:
   max_pauses_per_run: 1
   max_plan_revisions: 2
   max_plan_steps: 8
+  plan_review: false              # v2: in v1 a model reviewing plans cost five times the drift judge, for no gain seen
   redispatch_cap: 2
   loop_repeat_count: 3
   heartbeat_minutes: 5

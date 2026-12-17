@@ -131,7 +131,7 @@ class Warden:
             elif plan.budget.tokens > self.budgets.remaining(parent):
                 verdict = PlanVerdict(verdict="revise", alignment=0.5, reasons=[
                     f"Asks for {plan.budget.tokens} tokens; only {self.budgets.remaining(parent)} are left"])
-            else:
+            elif self.w["plan_review"]:
                 verdict = await self.guard("plan_gate", self.steps, self._review(name, plan), ok)
             await self.sink.event("plan_verdict", verdict, name, self.steps)
         if verdict.verdict == "approve":
