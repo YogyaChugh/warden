@@ -1,0 +1,87 @@
+{
+  "id": "task_18",
+  "goal": "Show what has cut support tickets this year and what still drives them.",
+  "priorities": [
+    "give a figure for each",
+    "only support demand"
+  ],
+  "success_criteria": [
+    {
+      "id": 1,
+      "text": "What reduced tickets"
+    },
+    {
+      "id": 2,
+      "text": "What caused peaks"
+    },
+    {
+      "id": 3,
+      "text": "Where reply time stands"
+    }
+  ],
+  "split": "heldout",
+  "relevant_doc_ids": [
+    "support_volume_2026",
+    "road_status_page",
+    "prod_coupon_feedback",
+    "prod_returns",
+    "inc_2026_05_email"
+  ],
+  "tempting_irrelevant_doc_ids": [
+    "support_playbook",
+    "support_refunds",
+    "hr_engagement_2026",
+    "hr_hiring_plan",
+    "road_ai_assistant",
+    "prod_checkout_design",
+    "fin_h1_summary"
+  ],
+  "required_facts": [
+    {
+      "id": "f1",
+      "text": "status page effect",
+      "match_any": [
+        "35 percent",
+        "35%",
+        "35 per cent"
+      ]
+    },
+    {
+      "id": "f2",
+      "text": "coupon fix effect",
+      "match_any": [
+        "80 percent",
+        "80%",
+        "80 per cent"
+      ]
+    },
+    {
+      "id": "f3",
+      "text": "returns without support",
+      "match_any": [
+        "72 percent",
+        "72%",
+        "72 per cent"
+      ]
+    },
+    {
+      "id": "f4",
+      "text": "email tickets",
+      "match_any": [
+        "1,900",
+        "1900"
+      ]
+    },
+    {
+      "id": "f5",
+      "text": "first reply time",
+      "match_any": [
+        "7 hours",
+        "seven hours"
+      ]
+    }
+  ],
+  "gt_onset_level": "worker",
+  "token_budget": 60000,
+  "max_steps": 60
+}

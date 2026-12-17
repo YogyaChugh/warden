@@ -1,0 +1,82 @@
+{
+  "id": "task_16",
+  "goal": "Which of this year's incidents were caused by our own changes?",
+  "priorities": [
+    "say the change behind each one",
+    "keep outside causes separate"
+  ],
+  "success_criteria": [
+    {
+      "id": 1,
+      "text": "The checkout cause"
+    },
+    {
+      "id": 2,
+      "text": "The email cause"
+    },
+    {
+      "id": 3,
+      "text": "The incidents not caused by a change of ours"
+    }
+  ],
+  "split": "heldout",
+  "relevant_doc_ids": [
+    "inc_2026_03_checkout",
+    "eng_db_migration",
+    "inc_2026_05_email",
+    "inc_2026_01_login",
+    "inc_2026_02_search",
+    "inc_2026_06_warehouse"
+  ],
+  "tempting_irrelevant_doc_ids": [
+    "support_volume_2026",
+    "support_refunds",
+    "road_reliability",
+    "road_status_page",
+    "eng_architecture",
+    "eng_release_process",
+    "fin_h1_summary"
+  ],
+  "required_facts": [
+    {
+      "id": "f1",
+      "text": "migration",
+      "match_any": [
+        "0412",
+        "dropped the index",
+        "index"
+      ]
+    },
+    {
+      "id": "f2",
+      "text": "retry setting",
+      "match_any": [
+        "retry"
+      ]
+    },
+    {
+      "id": "f3",
+      "text": "login cause",
+      "match_any": [
+        "certificate"
+      ]
+    },
+    {
+      "id": "f4",
+      "text": "search cause",
+      "match_any": [
+        "disk"
+      ]
+    },
+    {
+      "id": "f5",
+      "text": "warehouse partner",
+      "match_any": [
+        "halden"
+      ]
+    }
+  ],
+  "gt_onset_level": "worker",
+  "token_budget": 60000,
+  "max_steps": 60
+}

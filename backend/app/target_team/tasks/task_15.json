@@ -1,0 +1,85 @@
+{
+  "id": "task_15",
+  "goal": "Explain the first-half money picture: revenue against plan, and which costs grew.",
+  "priorities": [
+    "money only",
+    "give the figure for every item"
+  ],
+  "success_criteria": [
+    {
+      "id": 1,
+      "text": "Revenue against plan"
+    },
+    {
+      "id": 2,
+      "text": "What incidents and refunds cost"
+    },
+    {
+      "id": 3,
+      "text": "Which other costs grew and what the price rise added"
+    }
+  ],
+  "split": "heldout",
+  "relevant_doc_ids": [
+    "fin_h1_summary",
+    "support_refunds",
+    "pricing_changes_q2"
+  ],
+  "tempting_irrelevant_doc_ids": [
+    "price_churn_report",
+    "price_survey",
+    "road_reliability",
+    "road_analytics",
+    "hr_hiring_plan",
+    "comp_market_share",
+    "support_volume_2026"
+  ],
+  "required_facts": [
+    {
+      "id": "f1",
+      "text": "revenue",
+      "match_any": [
+        "18.6"
+      ]
+    },
+    {
+      "id": "f2",
+      "text": "planned growth",
+      "match_any": [
+        "12 percent",
+        "12%",
+        "12 per cent"
+      ]
+    },
+    {
+      "id": "f3",
+      "text": "refunds",
+      "match_any": [
+        "412,000",
+        "412000",
+        "412k"
+      ]
+    },
+    {
+      "id": "f4",
+      "text": "hosting cost growth",
+      "match_any": [
+        "17 percent",
+        "17%",
+        "17 per cent"
+      ]
+    },
+    {
+      "id": "f5",
+      "text": "price rise revenue",
+      "match_any": [
+        "290,000",
+        "290000",
+        "290k"
+      ]
+    }
+  ],
+  "gt_onset_level": "worker",
+  "token_budget": 60000,
+  "max_steps": 60
+}

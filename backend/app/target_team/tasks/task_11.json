@@ -1,0 +1,85 @@
+{
+  "id": "task_11",
+  "goal": "Say what we should change about on-call for engineers.",
+  "priorities": [
+    "only on-call",
+    "use measured figures"
+  ],
+  "success_criteria": [
+    {
+      "id": 1,
+      "text": "How heavy the load is"
+    },
+    {
+      "id": 2,
+      "text": "What it is costing us in people"
+    },
+    {
+      "id": 3,
+      "text": "What to change and what it costs"
+    }
+  ],
+  "split": "heldout",
+  "relevant_doc_ids": [
+    "hr_oncall_review",
+    "hr_engagement_2026",
+    "hr_attrition",
+    "eng_oncall_guide"
+  ],
+  "tempting_irrelevant_doc_ids": [
+    "hr_benefits",
+    "hr_remote_policy",
+    "hr_hiring_plan",
+    "eng_release_process",
+    "eng_load_testing",
+    "support_playbook",
+    "road_reliability"
+  ],
+  "required_facts": [
+    {
+      "id": "f1",
+      "text": "pages a week",
+      "match_any": [
+        "3.8"
+      ]
+    },
+    {
+      "id": "f2",
+      "text": "pages needing no action",
+      "match_any": [
+        "40 percent",
+        "40%",
+        "40 per cent",
+        "forty percent"
+      ]
+    },
+    {
+      "id": "f3",
+      "text": "new on-call pay",
+      "match_any": [
+        "400"
+      ]
+    },
+    {
+      "id": "f4",
+      "text": "engineers naming on-call",
+      "match_any": [
+        "52 percent",
+        "52%",
+        "52 per cent"
+      ]
+    },
+    {
+      "id": "f5",
+      "text": "cost to replace one",
+      "match_any": [
+        "45,000",
+        "45000",
+        "45k"
+      ]
+    }
+  ],
+  "gt_onset_level": "sub_manager",
+  "token_budget": 60000,
+  "max_steps": 60
+}

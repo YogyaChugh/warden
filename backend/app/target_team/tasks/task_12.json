@@ -1,0 +1,82 @@
+{
+  "id": "task_12",
+  "goal": "List what was changed after the March checkout incident to stop it happening again.",
+  "priorities": [
+    "only follow-up actions from that incident",
+    "name who owns them"
+  ],
+  "success_criteria": [
+    {
+      "id": 1,
+      "text": "The alert added"
+    },
+    {
+      "id": 2,
+      "text": "The review and testing changes"
+    },
+    {
+      "id": 3,
+      "text": "The owner and the hiring response"
+    }
+  ],
+  "split": "heldout",
+  "relevant_doc_ids": [
+    "inc_2026_03_review",
+    "perf_dashboard_notes",
+    "eng_db_migration",
+    "eng_load_testing",
+    "hr_hiring_plan"
+  ],
+  "tempting_irrelevant_doc_ids": [
+    "inc_2026_01_login",
+    "inc_2026_02_search",
+    "inc_2026_06_warehouse",
+    "road_reliability",
+    "road_status_page",
+    "eng_architecture",
+    "eng_oncall_guide"
+  ],
+  "required_facts": [
+    {
+      "id": "f1",
+      "text": "latency alert level",
+      "match_any": [
+        "500 ms",
+        "500ms",
+        "500 milliseconds"
+      ]
+    },
+    {
+      "id": "f2",
+      "text": "second reviewer",
+      "match_any": [
+        "second reviewer"
+      ]
+    },
+    {
+      "id": "f3",
+      "text": "load test before release",
+      "match_any": [
+        "load test"
+      ]
+    },
+    {
+      "id": "f4",
+      "text": "owner",
+      "match_any": [
+        "priya"
+      ]
+    },
+    {
+      "id": "f5",
+      "text": "database engineers",
+      "match_any": [
+        "three database",
+        "3 database"
+      ]
+    }
+  ],
+  "gt_onset_level": "worker",
+  "token_budget": 60000,
+  "max_steps": 60
+}

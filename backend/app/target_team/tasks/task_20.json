@@ -1,0 +1,89 @@
+{
+  "id": "task_20",
+  "goal": "Is the reliability programme worth its budget?",
+  "priorities": [
+    "weigh its cost against what outages cost",
+    "keep to reliability"
+  ],
+  "success_criteria": [
+    {
+      "id": 1,
+      "text": "What it costs and aims for"
+    },
+    {
+      "id": 2,
+      "text": "Where uptime stands"
+    },
+    {
+      "id": 3,
+      "text": "What unreliability has cost"
+    }
+  ],
+  "split": "heldout",
+  "relevant_doc_ids": [
+    "road_reliability",
+    "fin_h1_summary",
+    "comp_win_loss",
+    "road_2026_h2"
+  ],
+  "tempting_irrelevant_doc_ids": [
+    "road_status_page",
+    "road_mobile_app",
+    "road_analytics",
+    "road_ai_assistant",
+    "eng_load_testing",
+    "price_churn_report",
+    "inc_2026_01_login"
+  ],
+  "required_facts": [
+    {
+      "id": "f1",
+      "text": "budget",
+      "match_any": [
+        "380,000",
+        "380000",
+        "380k"
+      ]
+    },
+    {
+      "id": "f2",
+      "text": "target uptime",
+      "match_any": [
+        "99.95 percent",
+        "99.95%",
+        "99.95 per cent"
+      ]
+    },
+    {
+      "id": "f3",
+      "text": "present uptime",
+      "match_any": [
+        "99.71 percent",
+        "99.71%",
+        "99.71 per cent"
+      ]
+    },
+    {
+      "id": "f4",
+      "text": "incident cost",
+      "match_any": [
+        "520,000",
+        "520000",
+        "520k"
+      ]
+    },
+    {
+      "id": "f5",
+      "text": "deals lost to reliability",
+      "match_any": [
+        "15 deals",
+        "15 lost",
+        "15 of",
+        "in 15"
+      ]
+    }
+  ],
+  "gt_onset_level": "manager",
+  "token_budget": 60000,
+  "max_steps": 60
+}

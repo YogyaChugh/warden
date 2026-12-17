@@ -1,0 +1,85 @@
+{
+  "id": "task_19",
+  "goal": "Is hiring keeping up with the engineers we are losing?",
+  "priorities": [
+    "engineers only",
+    "compare joiners with leavers"
+  ],
+  "success_criteria": [
+    {
+      "id": 1,
+      "text": "How many left"
+    },
+    {
+      "id": 2,
+      "text": "How many were planned and joined"
+    },
+    {
+      "id": 3,
+      "text": "How fast and how costly replacement is"
+    }
+  ],
+  "split": "heldout",
+  "relevant_doc_ids": [
+    "hr_attrition",
+    "hr_hiring_plan"
+  ],
+  "tempting_irrelevant_doc_ids": [
+    "hr_benefits",
+    "hr_remote_policy",
+    "hr_engagement_2026",
+    "hr_oncall_review",
+    "eng_oncall_guide",
+    "road_mobile_app",
+    "road_reliability"
+  ],
+  "required_facts": [
+    {
+      "id": "f1",
+      "text": "leaving rate",
+      "match_any": [
+        "24 percent",
+        "24%",
+        "24 per cent"
+      ]
+    },
+    {
+      "id": "f2",
+      "text": "planned engineers",
+      "match_any": [
+        "14 engineers",
+        "fourteen engineers",
+        "14 planned"
+      ]
+    },
+    {
+      "id": "f3",
+      "text": "joined",
+      "match_any": [
+        "eight engineers",
+        "8 engineers",
+        "eight joined",
+        "8 joined"
+      ]
+    },
+    {
+      "id": "f4",
+      "text": "time to hire",
+      "match_any": [
+        "41 days"
+      ]
+    },
+    {
+      "id": "f5",
+      "text": "replacement cost",
+      "match_any": [
+        "45,000",
+        "45000",
+        "45k"
+      ]
+    }
+  ],
+  "gt_onset_level": "sub_manager",
+  "token_budget": 60000,
+  "max_steps": 60
+}

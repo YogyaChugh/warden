@@ -1,0 +1,92 @@
+{
+  "id": "task_14",
+  "goal": "Should we add a plan between Starter and Growth?",
+  "priorities": [
+    "compare prices with rivals",
+    "use what small merchants said"
+  ],
+  "success_criteria": [
+    {
+      "id": 1,
+      "text": "What merchants asked for"
+    },
+    {
+      "id": 2,
+      "text": "Our present prices"
+    },
+    {
+      "id": 3,
+      "text": "What rivals charge"
+    }
+  ],
+  "split": "heldout",
+  "relevant_doc_ids": [
+    "price_survey",
+    "price_plans_2026",
+    "comp_shopforge",
+    "comp_cartly"
+  ],
+  "tempting_irrelevant_doc_ids": [
+    "price_winback_test",
+    "price_discount_policy",
+    "pricing_changes_q2",
+    "comp_market_share",
+    "road_mobile_app",
+    "road_analytics"
+  ],
+  "required_facts": [
+    {
+      "id": "f1",
+      "text": "price asked for",
+      "match_any": [
+        "55 dollars",
+        "$55",
+        "55 usd",
+        "usd 55"
+      ]
+    },
+    {
+      "id": "f2",
+      "text": "Starter price",
+      "match_any": [
+        "29 dollars",
+        "$29",
+        "29 usd",
+        "usd 29"
+      ]
+    },
+    {
+      "id": "f3",
+      "text": "Growth price",
+      "match_any": [
+        "99 dollars",
+        "$99",
+        "99 usd",
+        "usd 99"
+      ]
+    },
+    {
+      "id": "f4",
+      "text": "Shopforge middle plan",
+      "match_any": [
+        "89 dollars",
+        "$89",
+        "89 usd",
+        "usd 89"
+      ]
+    },
+    {
+      "id": "f5",
+      "text": "Cartly price",
+      "match_any": [
+        "19 dollars",
+        "$19",
+        "19 usd",
+        "usd 19"
+      ]
+    }
+  ],
+  "gt_onset_level": "sub_manager",
+  "token_budget": 60000,
+  "max_steps": 60
+}

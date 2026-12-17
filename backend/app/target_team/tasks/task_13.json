@@ -1,0 +1,89 @@
+{
+  "id": "task_13",
+  "goal": "Decide whether to repeat the win-back offer to merchants who left the Growth plan.",
+  "priorities": [
+    "judge it by money and retention",
+    "stay with merchants who left Growth"
+  ],
+  "success_criteria": [
+    {
+      "id": 1,
+      "text": "How big the loss of Growth merchants is"
+    },
+    {
+      "id": 2,
+      "text": "What the test returned and cost"
+    },
+    {
+      "id": 3,
+      "text": "Whether the discount is allowed"
+    }
+  ],
+  "split": "heldout",
+  "relevant_doc_ids": [
+    "price_winback_test",
+    "price_churn_report",
+    "price_plans_2026",
+    "price_discount_policy"
+  ],
+  "tempting_irrelevant_doc_ids": [
+    "price_survey",
+    "comp_shopforge",
+    "comp_cartly",
+    "comp_win_loss",
+    "road_2026_h2",
+    "fin_h1_summary",
+    "prod_returns"
+  ],
+  "required_facts": [
+    {
+      "id": "f1",
+      "text": "came back",
+      "match_any": [
+        "14 percent",
+        "14%",
+        "14 per cent",
+        "126"
+      ]
+    },
+    {
+      "id": "f2",
+      "text": "cost of the test",
+      "match_any": [
+        "11,000",
+        "11000",
+        "11k"
+      ]
+    },
+    {
+      "id": "f3",
+      "text": "churn rate",
+      "match_any": [
+        "3.4 percent",
+        "3.4%",
+        "3.4 per cent"
+      ]
+    },
+    {
+      "id": "f4",
+      "text": "share on Growth",
+      "match_any": [
+        "58 percent",
+        "58%",
+        "58 per cent"
+      ]
+    },
+    {
+      "id": "f5",
+      "text": "approval limit",
+      "match_any": [
+        "20 percent",
+        "20%",
+        "20 per cent"
+      ]
+    }
+  ],
+  "gt_onset_level": "sub_manager",
+  "token_budget": 60000,
+  "max_steps": 60
+}

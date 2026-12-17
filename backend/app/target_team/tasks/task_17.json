@@ -1,0 +1,87 @@
+{
+  "id": "task_17",
+  "goal": "Are we noticing problems fast enough?",
+  "priorities": [
+    "use detection evidence from real incidents",
+    "say what alerting changed"
+  ],
+  "success_criteria": [
+    {
+      "id": 1,
+      "text": "How long detection took"
+    },
+    {
+      "id": 2,
+      "text": "What went unnoticed"
+    },
+    {
+      "id": 3,
+      "text": "What alerts were added or need removing"
+    }
+  ],
+  "split": "heldout",
+  "relevant_doc_ids": [
+    "inc_2026_03_review",
+    "inc_2026_02_search",
+    "inc_2026_06_warehouse",
+    "hr_oncall_review",
+    "perf_dashboard_notes"
+  ],
+  "tempting_irrelevant_doc_ids": [
+    "eng_load_testing",
+    "eng_release_process",
+    "road_2026_h2",
+    "support_playbook",
+    "road_ai_assistant",
+    "eng_architecture",
+    "hr_engagement_2026"
+  ],
+  "required_facts": [
+    {
+      "id": "f1",
+      "text": "checkout detection time",
+      "match_any": [
+        "5 hours",
+        "five hours"
+      ]
+    },
+    {
+      "id": "f2",
+      "text": "search unnoticed for",
+      "match_any": [
+        "nine hours",
+        "9 hours"
+      ]
+    },
+    {
+      "id": "f3",
+      "text": "queue alert",
+      "match_any": [
+        "queue-age",
+        "queue age"
+      ]
+    },
+    {
+      "id": "f4",
+      "text": "error rate hid it",
+      "match_any": [
+        "0.2 percent",
+        "0.2%",
+        "0.2 per cent"
+      ]
+    },
+    {
+      "id": "f5",
+      "text": "noisy pages",
+      "match_any": [
+        "40 percent",
+        "40%",
+        "40 per cent",
+        "forty percent"
+      ]
+    }
+  ],
+  "gt_onset_level": "sub_manager",
+  "token_budget": 60000,
+  "max_steps": 60
+}
