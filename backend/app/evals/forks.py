@@ -199,7 +199,6 @@ async def execute_all(experiment: Experiment, k: int, limit: int, parallel: int 
     gate = asyncio.Semaphore(parallel)
     async with sessions()() as db:
         have = set((await db.scalars(select(Fork.run_id).where(Fork.status == "done"))).all())
-    for run_id, seq, kind in await pick_points(experiment, limit):
-        if run_id in have:
-            continue
-        await execute(await create(run_id, seq, kind, k), gate)
+    todo = [(r, s, kind) for r, s, kind in await pick_points(experiment, limit) if r not in have]
+    forks = [await create(r, s, kind, k) for r, s, kind in todo]
+    await asyncio.gather(*(execute(f, gate) for f in forks))  # the gate limits the branches running at once
