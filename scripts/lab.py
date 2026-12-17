@@ -61,6 +61,8 @@ async def main() -> None:
     p.add_argument("--declared", default="goal_completion,wasted_token_share", help="the measures tested, declared before the run")
     p.add_argument("--limit", type=int, default=20)
     p.add_argument("--no-traces", action="store_true", help="with langfuse: the runs were traced live, so send scores only")
+    p.add_argument("--votes", type=int, help="with langfuse-judge or langfuse-gate: ask the judge this many times; drift needs every vote")
+    p.add_argument("--judge-model", help="with langfuse-judge or langfuse-gate: try another judge, such as one from a different model family")
     p.add_argument("--margin", type=float, default=0.05, help="with langfuse-gate: how far a measure may fall below the baseline")
     p.add_argument("--accept", action="store_true", help="with langfuse-gate: record this run as the baseline")
     p.add_argument("--dataset", default=langfuse_evals.PROBE, help=f"with langfuse-judge or langfuse-gate: {langfuse_evals.PROBE} or {langfuse_evals.CAUGHT}")
@@ -69,12 +71,12 @@ async def main() -> None:
         print(json.dumps(await langfuse_evals.push((await find(a.name)).id, traces=not a.no_traces), indent=1))
         return
     if a.command == "langfuse-gate":
-        got = await langfuse_evals.gate(a.dataset, a.name, a.margin, a.accept, None if a.limit == 20 else a.limit)
+        got = await langfuse_evals.gate(a.dataset, a.name, a.margin, a.accept, None if a.limit == 20 else a.limit, a.judge_model, a.votes)
         print(json.dumps(got, indent=1))
         print("PASSED" if got["passed"] else "FAILED", file=sys.stderr)
         sys.exit(0 if got["passed"] else 1)
     if a.command == "langfuse-judge":
-        print(json.dumps(await langfuse_evals.judge_suite(a.dataset, a.name, limit=None if a.limit == 20 else a.limit), indent=1))
+        print(json.dumps(await langfuse_evals.judge_suite(a.dataset, a.name, a.judge_model, None if a.limit == 20 else a.limit, a.votes), indent=1))
         return
     if a.command in ("judge", "whowhen"):
         got = await (judge_probe.probe() if a.command == "judge" else whowhen.replay())

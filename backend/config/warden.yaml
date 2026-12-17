@@ -16,6 +16,7 @@ warden:
   drift_bands: {amber: 0.35, red: 0.60}
   success_goal_completion: 0.8
   judge_model: null               # falls back to WARDEN_MODEL
+  judge_votes: 1                  # 2 or more: confirm drift only if every vote does. Not yet measured; see the judge gate
   judge_cache: true
   judge_timeout_seconds: 180
   judge_prior: 0.5                # P(drift | tier 1 alarm) until measured

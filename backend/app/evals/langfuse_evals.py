@@ -27,7 +27,7 @@ from app.evals.stats import share
 from app.evals.tracing import CAUGHT, RunTracer, tracer
 from app.runner.events import bus
 from app.target_team.tasks_loader import load_tasks
-from app.warden.judge import JUDGE, judge, judge_messages
+from app.warden.judge import JUDGE, judge_messages, panel
 
 TASKS, PROBE = "warden-tasks", "warden-judge-probe"
 ARM_NAMES = {"off": "Warden off", "on": "Warden on", "cap_only": "Step and token cap", "judge_every_step": "Judge every step",
@@ -192,11 +192,12 @@ def judge_run_scores(*, item_results: list[Any], **_: Any) -> list[Any]:  # noqa
 
 
 async def judge_suite(dataset: str = PROBE, run_name: str | None = None, model: str | None = None,
-                      limit: int | None = None) -> dict[str, Any]:
+                      limit: int | None = None, votes: int | None = None) -> dict[str, Any]:
     """Run the drift judge over a labelled Langfuse dataset. A changed prompt or model is a new run to compare."""
     lf = client()
     w = file_config()["warden"]
     model = model or w["judge_model"] or settings().warden_model
+    votes = votes or w.get("judge_votes", 1)
     if dataset == PROBE:
         await asyncio.to_thread(sync_probe, lf)
     items = (await asyncio.to_thread(lf.get_dataset, dataset)).items[:limit]
@@ -208,7 +209,7 @@ async def judge_suite(dataset: str = PROBE, run_name: str | None = None, model: 
         msgs = judge_messages(i.input["goal"], i.input["priorities"], i.input["steps"])
         async with gate:
             try:
-                r = await judge(model, msgs, w["judge_timeout_seconds"], False)
+                r = await panel(model, msgs, w["judge_timeout_seconds"], False, votes)
             except (TimeoutError, ValueError) as err:
                 return {"verdict": None, "error": str(err)[:200] or type(err).__name__, "messages": msgs}
         return {**r.value.model_dump(), "messages": msgs, "tokens_in": r.tokens_in, "tokens_out": r.tokens_out}
@@ -226,15 +227,18 @@ async def judge_suite(dataset: str = PROBE, run_name: str | None = None, model: 
 
     def send() -> Any:  # noqa: ANN401
         got = lf.run_experiment(
-            name="drift judge", run_name=run_name or f"judge · {model} · {dataset}", data=items, task=task,
-            description=f"Warden's drift judge ({model}) against {dataset}",
-            evaluators=[judge_item_scores], run_evaluators=[judge_run_scores], metadata={"model": model, "dataset": dataset})
+            name="drift judge", run_name=run_name or f"judge · {model} · {votes} vote(s) · {dataset}", data=items, task=task,
+            description=f"Warden's drift judge ({model}, {votes} vote(s)) against {dataset}",
+            evaluators=[judge_item_scores], run_evaluators=[judge_run_scores],
+            metadata={"model": model, "dataset": dataset, "votes": str(votes)})
         lf.flush()
         return got
 
     got = await asyncio.to_thread(send)
     right = sorted(i.id for i in items if answers[i.id].get("verdict") == i.expected_output["verdict"])
-    return {"dataset": dataset, "items": len(items), "model": model, "prompt": prompt_hash(), "url": got.experiment_url,
+    tokens = sum(a.get("tokens_in", 0) + a.get("tokens_out", 0) for a in answers.values())
+    return {"dataset": dataset, "items": len(items), "model": model, "votes": votes, "tokens": tokens,
+            "prompt": prompt_hash(), "url": got.experiment_url,
             "scores": {e.name: {"value": e.value, "detail": e.comment} for e in got.run_evaluations},
             "right": right, "wrong": sorted(i.id for i in items if i.id not in right)}
 
@@ -256,18 +260,18 @@ def compare(now: dict[str, Any], base: dict[str, Any], margin: float) -> dict[st
                        "ok": got is not None and got >= was["value"] - margin})
     return {"passed": all(c["ok"] for c in checks), "margin": margin, "checks": checks,
             "newly_wrong": sorted(set(base["right"]) & set(now["wrong"])),
-            "baseline": {k: base.get(k) for k in ("model", "prompt", "items", "accepted_at", "url")},
-            "now": {k: now.get(k) for k in ("model", "prompt", "items", "url")}}
+            "baseline": {k: base.get(k) for k in ("model", "votes", "tokens", "prompt", "items", "accepted_at", "url")},
+            "now": {k: now.get(k) for k in ("model", "votes", "tokens", "prompt", "items", "url")}}
 
 
 async def gate(dataset: str = PROBE, run_name: str | None = None, margin: float = 0.05, accept: bool = False,
-               limit: int | None = None) -> dict[str, Any]:
+               limit: int | None = None, model: str | None = None, votes: int | None = None) -> dict[str, Any]:
     """Grade the judge in Langfuse and hold it to the last accepted run on the same dataset.
 
     Run it before a changed judge prompt or model goes out. --accept records this run as the new baseline.
     """
     saved = json.loads(BASELINES.read_text()) if BASELINES.exists() else {}
-    now = await judge_suite(dataset, run_name, limit=limit)
+    now = await judge_suite(dataset, run_name, model, limit, votes)
     if not now["items"]:
         return {"passed": False, "why": f"{dataset} has no items yet"}
     if accept:
