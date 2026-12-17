@@ -185,7 +185,7 @@ class InterventionRow(Base):
     __table_args__ = (
         Index("ix_interventions_run_resolved", "run_id", "resolved_by"),
         one_of("type", "approve", "warn", "force_replan", "cut_budget", "rollback_retry",
-               "pause_for_human", "terminate"),
+               "pause_for_human", "terminate", "refocus"),
         one_of("resolved_by", "auto", "human"),
     )
 

@@ -266,3 +266,19 @@ async def test_saved_experiments_show_without_their_runs(client):
     forks = (await client.get(f"/api/experiments/{listed['v2']['id']}/causal")).json()
     assert {f["type"] for f in forks} == {"cut_budget", "force_replan", "rollback_retry", "warn"}
     assert (await client.post(f"/api/experiments/{listed['v4']['id']}/langfuse")).json()["error"]["code"] == "runs_not_here"
+
+
+async def test_refocus_is_the_first_step_in_when_switched_on(client):
+    """Off by default. With refocus on, the first confirmed drift re-ranks the reading list instead of climbing the ladder."""
+    from app.runner.manager import runs
+    from app.target_team.tasks_loader import load_tasks
+
+    async def kinds(warden: dict) -> list[str]:
+        rid = await runs.start(load_tasks()["task_03"], True, {"worker_model": "fake:scripted", "warden": warden},
+                               arm="judge_every_step", unattended=True)
+        await runs.wait(rid)
+        assert (await client.get(f"/api/runs/{rid}")).json()["status"] in ("done", "stopped")
+        return [i["type"] for i in (await client.get(f"/api/runs/{rid}/interventions")).json() if i["applied"]]
+
+    assert "refocus" not in await kinds({})
+    assert "refocus" in await kinds({"refocus": True})

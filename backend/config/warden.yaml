@@ -24,6 +24,9 @@ warden:
   # v4: the claim is now about tokens. The fork lab found a budget cut changes no outcome and saves about 9,900
   # tokens per moment, so a confirmed drift cuts the budget. The v3 policy (re-plan only) is in git history.
   disabled_interventions: [warn, force_replan, rollback_retry, pause_for_human, terminate]
+  # A candidate, not yet measured: on the first confirmed drift, re-rank the unread documents against the goal
+  # instead of reminding or restarting. Measure it in the fork lab (lab.py forks) before turning it on.
+  refocus: false
   governor: {start: 8, add: 1, cut: 0.5, floor: 2}
   reanchor_every: 3
   random_rate: 0.122             # random_matched arm: acts 33 times in 645 steps, as the "on" arm did

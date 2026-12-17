@@ -138,3 +138,17 @@ No result above changes; this only shows them somewhere else.
   items, so failing on any one changed answer would fail at random. A measure may fall 5 points below the
   accepted baseline; cases that flipped from right to wrong are listed for a person to read. No baseline is
   committed: the first real run with `--accept` sets it.
+
+### Four changes aimed at the result, built but not measured (17 Dec)
+All four are off by default. The v1 to v4 numbers were produced without them and still stand.
+- **Stress experiments plant the same bait in every arm.** The bait is the task's own list of tempting, useless
+  documents, so it is not chosen to suit Warden. A stress result is a claim about runs under pressure only and
+  must be reported next to the normal one, never in place of it.
+- **`refocus` re-orders, it never deletes.** The fork lab showed every existing step-in harms about as often as
+  it rescues. The cheapest thing left to try is one that cannot throw work away. It replaces only the first
+  rung of the ladder; a second confirmed drift climbs as before. Whether it helps is unknown until forks are run.
+- **Judge votes must be unanimous to confirm drift.** This trades missed drift for fewer false alarms, which is
+  the side the probe says is broken. Each vote is a full judge call, so overhead rises with the count.
+- **The drop-in only watches and stops.** Stepping in needs to know the graph's state; guessing would be worse
+  than the step-ins already shown not to help.
+- **Not run with a real model or the real embedding model here.** The tests use the simulated models.

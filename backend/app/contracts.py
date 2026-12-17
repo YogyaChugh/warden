@@ -17,7 +17,7 @@ Role = Literal["manager", "sub_manager", "worker"]
 RunState = Literal["queued", "running", "paused", "done", "failed", "stopped"]
 SubtaskStatus = Literal["open", "found", "not_found", "unverifiable", "failed"]
 InterventionType = Literal[
-    "approve", "warn", "force_replan", "cut_budget", "rollback_retry", "pause_for_human", "terminate"
+    "approve", "warn", "force_replan", "cut_budget", "rollback_retry", "pause_for_human", "terminate", "refocus"
 ]
 Arm = Literal["off", "on", "judge_every_step", "tier0_only", "cap_only", "random_matched", "reanchor"]
 
@@ -263,7 +263,7 @@ class StartExperiment(Strict):
 
 class StartFork(Strict):
     event_seq: int
-    intervention_type: Literal["warn", "force_replan", "cut_budget", "rollback_retry"]
+    intervention_type: Literal["warn", "force_replan", "cut_budget", "rollback_retry", "refocus"]
     k: int = Field(default=3, ge=1, le=5)
 
 

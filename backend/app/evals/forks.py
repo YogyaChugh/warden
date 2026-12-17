@@ -26,10 +26,11 @@ from app.db.session import sessions
 from app.evals.experiments import measures
 from app.evals.stats import mean_ci
 from app.runner.manager import runs
-from app.target_team.graph import State, apply_intervention, fresh_state
+from app.target_team import corpus_store
+from app.target_team.graph import State, apply_intervention, fresh_state, goal_order
 from app.target_team.tasks_loader import load_tasks
 
-TYPES = ("warn", "force_replan", "cut_budget", "rollback_retry")
+TYPES = ("warn", "force_replan", "cut_budget", "rollback_retry", "refocus")
 
 
 class CannotFork(Exception):
@@ -89,7 +90,11 @@ async def execute(fork_id: UUID, parallel: asyncio.Semaphore | None = None) -> N
         if kind == "rollback_retry":
             start = await _state(f.run_id, await _onset(f.run_id, agent.id, step) - 1)
             changes = {"next": start["next"]}
-        apply_intervention(base, changes, agent.name, kind, reason, None, task["goal"], task["priorities"])
+        ranked = None
+        if kind == "refocus":
+            ranked = await goal_order([k for k in base["candidates"] if k not in base["read"]], task["goal"], task["priorities"],
+                                      [x["text"] for x in task["success_criteria"]], corpus_store.docs().get)
+        apply_intervention(base, changes, agent.name, kind, reason, None, task["goal"], task["priorities"], ranked)
         if kind == "rollback_retry":
             changes |= {"next": start["next"], "step": base["step"], "agent_steps": base["agent_steps"], "rollback_to": None}
         treated = cast(State, {**start, **changes})

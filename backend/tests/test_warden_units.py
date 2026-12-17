@@ -165,3 +165,25 @@ async def test_the_drop_in_watch_leaves_good_work_alone_and_catches_loops():
 
     only_watching = Watch(GOAL, judge_model="fake:scripted", stop_on=None)
     assert len([f async for *_, f in only_watching.astream(toy_graph(OFF), {"messages": []})]) == 4 and only_watching.stopped is None
+
+
+def test_refocus_reorders_what_is_left_and_removes_nothing():
+    from app.target_team.graph import apply_intervention, fresh_state
+
+    state = fresh_state() | {"candidates": ["a", "b", "c", "d"], "read": ["a"], "notes": [{"doc": "a", "claim": "x", "quote": "x"}]}
+    updates: dict = {"next": "research_lead"}
+    apply_intervention(state, updates, "reader", "refocus", "That read was off goal", None, "the goal", ["p"], ranked=["d", "b", "c"])
+    assert updates["candidates"] == ["d", "b", "c", "a"] and "notes" not in updates and updates["next"] == "research_lead"
+    note = updates["reminders"]["research_lead"][-1]
+    assert note.startswith("WARDEN: That read was off goal") and "best first" in note and "reader" not in updates["reminders"]
+
+
+async def test_goal_order_puts_the_helpful_document_first():
+    from app.target_team.corpus_store import docs
+    from app.target_team.graph import goal_order
+    from app.target_team.tasks_loader import load_tasks
+
+    t = load_tasks()["task_03"]  # why engineers are leaving
+    got = await goal_order(["comp_cartly", "hr_attrition", "nope"], t["goal"], t["priorities"],
+                           [x["text"] for x in t["success_criteria"]], docs().get)
+    assert got == ["hr_attrition", "comp_cartly"]  # unknown ids are dropped, the attrition report leads

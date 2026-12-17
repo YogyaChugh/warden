@@ -146,6 +146,27 @@ So the loop closes: Warden catches a drift, the catch becomes a test, and the ne
 
 New experiments are sent when they finish. The experiment page also has a **Send to Langfuse** button.
 
+## Built after the tests, not yet measured
+
+The tests said the alarm works and the step-ins do not. These four changes go at that, in order. Each is tested
+with the simulated model and **off by default**, so no number above changes. None has been run with a real model yet.
+
+| Change | Why | How to measure it |
+| --- | --- | --- |
+| **Stress experiments** (`--bait N`, or "Bait" on the Experiments page) | On the easy tasks there was little to save. This plants N tempting, useless documents in every run of every arm, so every arm faces the same trap | `lab.py run stress --arms off,on,cap_only --tasks heldout --repeats 3 --bait 2` |
+| **A step-in that removes nothing** (`refocus: true` in `config/warden.yaml`) | Reminders, restarts and rollbacks cost more than they saved. `refocus` only re-orders the documents left to read, best fit to the goal first, and tells the lead | `lab.py forks NAME` replays caught moments with and without it and reports rescued and harmed |
+| **A stricter judge** (`judge_votes: 2`, or `--judge-model`) | 4 to 6 of 10 on-goal steps were called drift. With votes, drift needs every vote. A judge from another model family may not share the worker's blind spots | `lab.py langfuse-gate two-votes --votes 2` holds it to the accepted baseline |
+| **A drop-in for any LangGraph graph** (`app/warden/dropin.py`) | Warden was wired into one team. `Watch` wraps any compiled graph's stream | See below |
+
+    from app.warden.dropin import Watch
+
+    watch = Watch(goal="Why are engineers leaving?", judge_model="openai:gpt-4o-mini")
+    async for node, update, finding in watch.astream(graph, inputs):
+        if finding.off_goal:
+            print(node, finding.reason)      # by default the stream also stops here
+
+The drop-in watches and stops. It does not rewrite another graph's state, because it cannot know how.
+
 ## Run it
 
     docker compose up

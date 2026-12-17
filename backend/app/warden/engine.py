@@ -253,6 +253,8 @@ class Warden:
             kind, reason = "cut_budget", "No new verified evidence for several steps"
         elif confirmed or (alarm and not self.on):
             kind, tier = self._next_rung(a), 2 if confirmed else 1
+            if self.w.get("refocus") and a.rung == 0:
+                kind = "refocus"  # first, re-rank what is left to read; the ladder follows if that does not help
             reason = f"Check this serves the goal before you rely on it or read more like it: {result.content[:80]}"
         elif self.on and arm.random and self._rng.random() < self.w["random_rate"]:
             kind = self._rng.choice(["warn", "force_replan", "cut_budget"])

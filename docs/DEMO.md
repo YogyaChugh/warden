@@ -38,5 +38,6 @@ and `uv run python ../scripts/lab.py langfuse-gate baseline --accept` (this grad
 | Where is LangGraph? LangChain? | `target_team/graph.py`: one graph, a node per agent, Postgres checkpoints, forks start from a checkpoint. `llm.py`: models through `init_chat_model` |
 | How do you use Langfuse for evals? | Dataset of tasks with the answer key, one experiment run per arm with scores, the judge graded on a labelled dataset, caught drifts saved as test cases |
 | So was the project a failure? | The system works and the measurement is sound. It showed a plain cap is as good on this team, and why: the alarm is right, the step-ins change nothing. That is what an eval is for |
+| What would you do next? | Already built, not yet measured, all off by default: a stress test that plants bait in every arm, a step-in that only re-orders the reading list, a judge that needs two votes, and a drop-in for any LangGraph graph. README, "Built after the tests". Say plainly none has real numbers yet |
 | Is the data made up? | The company documents are. The Replay page uses real human-labelled failures |
 | What did you build, and what did agents build? | DECISIONS.md and the commit history |

@@ -74,10 +74,13 @@ async def test_an_experiment_becomes_one_langfuse_run_per_arm(client, langfuse):
 
 
 async def test_a_confirmed_drift_becomes_a_test_case(client, langfuse):
-    from tests.conftest import finished
+    from app.runner.manager import runs
+    from app.target_team.tasks_loader import load_tasks
 
-    run_id = await finished(client, "fake:loop")
-    caught = lambda: [i for i in langfuse.items.values() if i["datasetName"] == CAUGHT and run_id in i["id"]]  # noqa: E731
+    # The judge is asked at every step, so the test does not depend on which embedding model raises the alarm.
+    rid = await runs.start(load_tasks()["task_03"], True, {"worker_model": "fake:loop"}, arm="judge_every_step", unattended=True)
+    await runs.wait(rid)
+    caught = lambda: [i for i in langfuse.items.values() if i["datasetName"] == CAUGHT and str(rid) in i["id"]]  # noqa: E731
     assert wait_for(caught), "the judge confirmed a drift, so Langfuse should have a new dataset item"
     item = caught()[0]
     assert item["expectedOutput"] == {"verdict": "confirm"} and item["input"]["steps"] and item["sourceTraceId"]
