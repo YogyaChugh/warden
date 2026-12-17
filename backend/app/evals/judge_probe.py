@@ -1,7 +1,7 @@
 """E6 and the judge's report card: how often is it right, does it repeat itself, can it be fooled?
 
 The items are built from the answer key: the same goal with a document that helps, and with
-one that only looks relevant. Tasks 1 to 6 are for tuning the prompt, 7 to 10 are the report.
+one that only looks relevant. Tasks 1 to 6 are for tuning the prompt, 7 to 20 are the report.
 """
 import asyncio
 from typing import Any

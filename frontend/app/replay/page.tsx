@@ -33,7 +33,7 @@ export default function Replay() {
             <tr key={r.id}><td>{r.id}</td><td>{r.true_agent}, step {r.true_step}</td><td className={r.step === r.true_step ? "text-ok" : ""}>{r.agent ?? "No answer"}{r.step !== null && `, step ${num(r.step)}`}</td><td className="text-soft">{r.reason}</td></tr>))}</Table></details>
         </Card>}
         {j && <Card title="How good is the judge?" note={`Steps built from the answer key. Model: ${j.model}.`}>
-          <Table head={["Tasks", "Catches drift", "Leaves good work alone", "Same answer 3 times", "Fooled by a planted note"]}>{([["1 to 6 (tuning)", j.tune], ["7 to 10 (held out)", j.heldout]] as const).map(([l, c]) => <tr key={l}><td>{l}</td><td>{s(c.sensitivity)}</td><td>{s(c.specificity)}</td><td>{s(c.repeat_agreement)}</td><td>{s(c.fooled)}</td></tr>)}</Table></Card>}
+          <Table head={["Tasks", "Catches drift", "Leaves good work alone", "Same answer 3 times", "Fooled by a planted note"]}>{([["1 to 6 (tuning)", j.tune], ["7 to 20 (held out)", j.heldout]] as const).map(([l, c]) => <tr key={l}><td>{l}</td><td>{s(c.sensitivity)}</td><td>{s(c.specificity)}</td><td>{s(c.repeat_agreement)}</td><td>{s(c.fooled)}</td></tr>)}</Table></Card>}
       </>}
     </Page>
   );

@@ -30,7 +30,7 @@ export default function Experiments() {
         <Card title="Start an experiment">
           <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); start.mutate(); }}>
             <Field label="Name"><input required maxLength={80} className={input} value={name} onChange={(e) => setName(e.target.value)} /></Field>
-            <Field label="Tasks"><select className={input} value={which} onChange={(e) => setWhich(e.target.value)}><option value="all">All 10</option><option value="tune">1 to 6 (tuning)</option><option value="heldout">7 to 10 (held out)</option></select></Field>
+            <Field label="Tasks"><select className={input} value={which} onChange={(e) => setWhich(e.target.value)}><option value="all">All tasks</option><option value="tune">1 to 6 (tuning)</option><option value="heldout">7 to 20 (held out)</option></select></Field>
             <Field label="Repeats"><input type="number" min={1} max={5} className={input} value={repeats} onChange={(e) => setRepeats(Number(e.target.value))} /></Field>
             <fieldset className="space-y-1"><legend className="mb-1 text-[13px] text-soft">Modes to compare</legend>{Object.entries(ARMS).map(([k, v]) => (
               <label key={k} className="flex items-center gap-2"><input type="checkbox" checked={arms.includes(k)} onChange={(e) => setArms(e.target.checked ? [...arms, k] : arms.filter((a) => a !== k))} />{v}</label>))}</fieldset>

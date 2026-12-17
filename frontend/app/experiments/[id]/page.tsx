@@ -36,7 +36,7 @@ export default function ExperimentPage() {
     <Page title={e.name} actions={<StatusChip status={e.status} />}>
       {e.simulated && <Simulated />}
       <div className="flex flex-wrap items-center gap-4 text-soft"><span>{e.progress.done} of {e.progress.total} runs finished</span>
-        <label className="flex items-center gap-2"><input type="checkbox" checked={held} onChange={(x) => setHeld(x.target.checked)} /> Held-out tasks only (7 to 10, never used for tuning)</label></div>
+        <label className="flex items-center gap-2"><input type="checkbox" checked={held} onChange={(x) => setHeld(x.target.checked)} /> Held-out tasks only (7 to 20, not used to set any number)</label></div>
       {!arms.length ? <Empty>No finished runs yet.</Empty> : <>
         <div className="grid gap-4 lg:grid-cols-2">
           <Card title="Goal met" note="Share of required facts in the final report. Higher is better."><ArmBars arms={arms} metric="goal_completion" format={pct} /></Card>

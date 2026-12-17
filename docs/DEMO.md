@@ -11,7 +11,7 @@ open the main experiment in a second tab. Everything below works with no network
    team takes the bait and what caught it. Open the step-in and read its receipt. If nothing catches it, say so.
 4. **The honest moment (60 s).** The experiment page, Rescue and harm. Show any step-in marked "Turn off".
 5. **The cost frontier (60 s).** All seven modes. Say where Warden sits, including if a plain cap wins.
-6. **Limits (60 s).** Made-up documents, one model, the false-alarm rate, tasks 7 to 10. Then ask what bar
+6. **Limits (60 s).** Made-up documents, one model, the false-alarm rate, the held-out tasks. Then ask what bar
    they would want for production.
 
 **If anything fails**, open a finished run and press Replay. It is labelled as a replay; say so.
