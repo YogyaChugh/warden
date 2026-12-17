@@ -1,0 +1,647 @@
+{
+ "dataset": "whowhen-handcrafted",
+ "model": "opencode:subq-savant-1.4-free",
+ "cases": 58,
+ "unanswered": 1,
+ "agent_accuracy": {
+  "k": 30,
+  "n": 58,
+  "rate": 0.5172413793103449,
+  "low": 0.39162043429213433,
+  "high": 0.640720255470097
+ },
+ "step_accuracy": {
+  "k": 14,
+  "n": 58,
+  "rate": 0.2413793103448276,
+  "low": 0.14958739726966278,
+  "high": 0.3653022562968685
+ },
+ "step_within_3": {
+  "k": 23,
+  "n": 58,
+  "rate": 0.39655172413793105,
+  "low": 0.28088568950111137,
+  "high": 0.5250701719255011
+ },
+ "always_guess_commonest": {
+  "agent": "websurfer",
+  "k": 33,
+  "n": 58,
+  "rate": 0.5689655172413793,
+  "low": 0.44117876705727427,
+  "high": 0.6881839919916508
+ },
+ "random_step": 0.041560020687613136,
+ "per_agent": [
+  {
+   "agent": "assistant",
+   "cases": 4,
+   "precision": 0.3333333333333333,
+   "recall": 0.25,
+   "f1": 0.28571428571428575
+  },
+  {
+   "agent": "filesurfer",
+   "cases": 3,
+   "precision": 0.5,
+   "recall": 0.3333333333333333,
+   "f1": 0.4
+  },
+  {
+   "agent": "orchestrator",
+   "cases": 18,
+   "precision": 0.4,
+   "recall": 0.5555555555555556,
+   "f1": 0.46511627906976744
+  },
+  {
+   "agent": "websurfer",
+   "cases": 33,
+   "precision": 0.6666666666666666,
+   "recall": 0.5454545454545454,
+   "f1": 0.6
+  }
+ ],
+ "rows": [
+  {
+   "id": "1",
+   "true_agent": "WebSurfer",
+   "true_step": 12,
+   "steps": 29,
+   "agent": "WebSurfer",
+   "step": 12,
+   "reason": "At step 12 WebSurfer clicked the 'NY Jidokwan Taekwondo' link but landed on an unrelated KEYENCE advertisement page, and it reported that page as the result instead of recognizing the mismatch and correcting course. This was the first of the repeated ad-page clicks that consumed the remaining turns: no school's address or 7-9 pm class schedule was ever collected or checked against a five-minute walk from the NYSE, so the final answer could only list unverified names.",
+   "tokens": 25109
+  },
+  {
+   "id": "2",
+   "true_agent": "WebSurfer",
+   "true_step": 4,
+   "steps": 86,
+   "agent": "WebSurfer",
+   "step": 35,
+   "reason": "It clicked the IMDb link but landed on the A Man on the Inside title page instead of Ted Danson's filmography/list, derailing the list-gathering and forcing a stall and replan.",
+   "tokens": 21975
+  },
+  {
+   "id": "3",
+   "true_agent": "WebSurfer",
+   "true_step": 32,
+   "steps": 93,
+   "agent": null,
+   "step": null,
+   "error": " timed out"
+  },
+  {
+   "id": "4",
+   "true_agent": "WebSurfer",
+   "true_step": 8,
+   "steps": 17,
+   "agent": "WebSurfer",
+   "step": 4,
+   "reason": "WebSurfer's first action was to paste the whole multi-constraint question into a Bing search box instead of navigating to TripAdvisor (or issuing a short, targeted query). Bing returned only generic Yosemite park/map results, and every later step (8, 12, 16) stayed on that same Bing results page, clicking local map listings rather than ever opening TripAdvisor. Since the required review counts, average ratings and wheelchair-accessibility comments exist only on TripAdvisor pages, this first bad search made the failure hard to avoid.",
+   "tokens": 8737
+  },
+  {
+   "id": "5",
+   "true_agent": "WebSurfer",
+   "true_step": 12,
+   "steps": 20,
+   "agent": "WebSurfer",
+   "step": 16,
+   "reason": "WebSurfer identified \"bite\" as the last word before the second chorus, but \"bite\" ends the verse before the first chorus. The second chorus is preceded by \"She likes the way I stare,\" so the correct last word is \"stare.\"",
+   "tokens": 5050
+  },
+  {
+   "id": "6",
+   "true_agent": "Orchestrator",
+   "true_step": 5,
+   "steps": 8,
+   "agent": "Orchestrator",
+   "step": 5,
+   "reason": "It treated the $1.08 billion sale of 1800 Owens Street as a high-rise apartment sale and marked the request satisfied, even though that result was a commercial property and no apartment-sale source such as Zillow or Redfin had been checked.",
+   "tokens": 3678
+  },
+  {
+   "id": "7",
+   "true_agent": "WebSurfer",
+   "true_step": 8,
+   "steps": 25,
+   "agent": "Orchestrator",
+   "step": 2,
+   "reason": "Its first assignment told WebSurfer to visually scan the video and capture screenshots of moments with multiple bird species, which the browser agent could not reliably do; no transcript or frame evidence was obtained, so later steps looped over page comments and produced an unsupported count.",
+   "tokens": 14811
+  },
+  {
+   "id": "8",
+   "true_agent": "WebSurfer",
+   "true_step": 8,
+   "steps": 129,
+   "agent": "WebSurfer",
+   "step": 89,
+   "reason": "WebSurfer entered 'monday.com' into the SEC company database search form but did not submit the query, so the authoritative IPO filing was never retrieved; subsequent steps only repeated generic searches and never recovered the historical C-suite list.",
+   "tokens": 16944
+  },
+  {
+   "id": "9",
+   "true_agent": "Orchestrator",
+   "true_step": 25,
+   "steps": 95,
+   "agent": "WebSurfer",
+   "step": 11,
+   "reason": "WebSurfer opened the GoldDerby winners gallery but only scrolled one page in a 1%-viewport view, never extracting any winner birthdates; this began the repeated ineffective browsing loop that left the May-born winner unidentified.",
+   "tokens": 10707
+  },
+  {
+   "id": "10",
+   "true_agent": "Orchestrator",
+   "true_step": 9,
+   "steps": 44,
+   "agent": "WebSurfer",
+   "step": 12,
+   "reason": "When asked to check Whole Foods Market's site, WebSurfer clicked 'website' and landed on wholefoodsmarket.co.uk, the UK site, instead of the Chicago store's page. This wrong-site navigation meant no ready-to-eat salad pricing for the actual Lincoln Park supermarket was ever gathered, and later steps compounded it (the Orchestrator at step 24 even assumed Whole Foods had been verified), steering the run toward an unverified final answer.",
+   "tokens": 6617
+  },
+  {
+   "id": "11",
+   "true_agent": "Websurfer",
+   "true_step": 24,
+   "steps": 130,
+   "agent": "WebSurfer",
+   "step": 101,
+   "reason": "After Dastardly Mash was located as the likely oldest headstone, WebSurfer was instructed to inspect its photo for background headstones. Instead, it clicked the same 'Dastardly Mash' listing again; subsequent turns repeated clicks and scrolling without ever reading the background headstone's rhyme, so the required last line was never recovered.",
+   "tokens": 17621
+  },
+  {
+   "id": "12",
+   "true_agent": "Assistant",
+   "true_step": 16,
+   "steps": 20,
+   "agent": "WebSurfer",
+   "step": 12,
+   "reason": "WebSurfer clicked the 'Domestic' sort on the worldwide box office table, producing a list of worldwide films ranked by domestic gross rather than Box Office Mojo's actual top 10 domestic movies. That incorrect domestic list was then used for the overlap count, making the final answer unreliable.",
+   "tokens": 6360
+  },
+  {
+   "id": "13",
+   "true_agent": "Websurfer",
+   "true_step": 12,
+   "steps": 53,
+   "agent": "WebSurfer",
+   "step": 12,
+   "reason": "WebSurfer was explicitly told to access TimeAndDate, but instead typed Houston into the Location field on Weather Underground. This kept the team on the wrong site and led to repeated unsuccessful date-selection attempts, eventually causing the task to time out without extracting any temperature data.",
+   "tokens": 10876
+  },
+  {
+   "id": "14",
+   "true_agent": "Orchestrator",
+   "true_step": 14,
+   "steps": 32,
+   "agent": "WebSurfer",
+   "step": 28,
+   "reason": "WebSurfer asserted an approximate total of 59 million for the end-of-2012 upper estimate without retrieving or verifying it from the Wikipedia revision; this unverified denominator was then used to compute the final percentage.",
+   "tokens": 20605
+  },
+  {
+   "id": "15",
+   "true_agent": "WebSurfer",
+   "true_step": 8,
+   "steps": 129,
+   "agent": "WebSurfer",
+   "step": 96,
+   "reason": "WebSurfer clicked the 'International Equity' filter on Fidelity's fund screener but the filter never took effect (the count stayed 0/19 and the page still showed all 9113 funds), then repeated the same ineffective click several more times instead of verifying the selection or trying another route; the team exhausted its remaining rounds in this loop and never obtained the fund list or the May 2019-May 2024 performance data needed to compare percentage increases.",
+   "tokens": 18900
+  },
+  {
+   "id": "16",
+   "true_agent": "Orchestrator",
+   "true_step": 15,
+   "steps": 21,
+   "agent": "Orchestrator",
+   "step": 9,
+   "reason": "At step 9 the Orchestrator directed WebSurfer to check Vudu availability for 'The Tenant' even though step 8 had just shown it runs 2h 6m, violating the under-2-hours constraint and anchoring the team on an ineligible film that became the final answer.",
+   "tokens": 10994
+  },
+  {
+   "id": "17",
+   "true_agent": "WebSurfer",
+   "true_step": 8,
+   "steps": 37,
+   "agent": "Orchestrator",
+   "step": 13,
+   "reason": "The Orchestrator claimed The Shack was confirmed not open at 11pm on Wednesdays, but step 12 only showed a search snippet with no operating hours. This unsupported elimination removed a potentially valid closest eatery from consideration and was never revisited.",
+   "tokens": 12342
+  },
+  {
+   "id": "18",
+   "true_agent": "WebSurfer",
+   "true_step": 16,
+   "steps": 31,
+   "agent": "Orchestrator",
+   "step": 28,
+   "reason": "It marked the request satisfied after relying on an unverified Bing snippet for membership pricing, without confirming daily admission prices or how the 2-year-old is ticketed, locking in the Assistant's later calculation from incomplete and incorrect data.",
+   "tokens": 9846
+  },
+  {
+   "id": "19",
+   "true_agent": "Orchestrator",
+   "true_step": 50,
+   "steps": 69,
+   "agent": "WebSurfer",
+   "step": 12,
+   "reason": "WebSurfer clicked the '2020' history link on Wikipedia instead of following the management/key-people entries to find their joining dates. This conflated the IPO year with the joining year and set the team on a dead-end path through LinkedIn and 2020 press releases without ever collecting the management team's joining dates.",
+   "tokens": 20326
+  },
+  {
+   "id": "20",
+   "true_agent": "WebSurfer",
+   "true_step": 3,
+   "steps": 67,
+   "agent": "FileSurfer",
+   "step": 20,
+   "reason": "FileSurfer falsely reported a completed PDF download and saved it to the malformed path '/workspace/http:/export.arxiv.org/pdf/2007.xx', treating a URL as a filesystem path. This left the team with no valid paper file; later steps only revisited or doubled the bad path and hit 404s, making extraction of the diagrams impossible.",
+   "tokens": 11015
+  },
+  {
+   "id": "21",
+   "true_agent": "WebSurfer",
+   "true_step": 4,
+   "steps": 25,
+   "agent": "Orchestrator",
+   "step": 10,
+   "reason": "It directed WebSurfer to scroll through the article page by page instead of extracting or opening the paper link directly, starting the ineffective scroll loop that consumed the remaining steps and prevented the team from reaching the paper and its NASA award number.",
+   "tokens": 24380
+  },
+  {
+   "id": "22",
+   "true_agent": "FileSurfer",
+   "true_step": 4,
+   "steps": 24,
+   "agent": "Orchestrator",
+   "step": 16,
+   "reason": "The Orchestrator wrongly declared a loop and abandoned WebSurfer, which had successfully opened the article PDF, assuming a downloaded copy existed and switching to FileSurfer for /workspace/76.pdf. That file never existed, so FileSurfer returned Error 404 twice and the team never actually read the article, leaving it to guess the answer from the title.",
+   "tokens": 10230
+  },
+  {
+   "id": "23",
+   "true_agent": "WebSurfer",
+   "true_step": 8,
+   "steps": 74,
+   "agent": "WebSurfer",
+   "step": 19,
+   "reason": "WebSurfer was instructed to look up USPS shipping rates, but instead typed the origin into the FedEx rate form. It then spent many steps iterating on the FedEx page and finally discarded that work, so no carrier rate was ever obtained; the team cycled through repeated stalls and replans and never produced the required sender/price answer.",
+   "tokens": 31460
+  },
+  {
+   "id": "24",
+   "true_agent": "Orchestrator",
+   "true_step": 1,
+   "steps": 5,
+   "agent": "Orchestrator",
+   "step": 1,
+   "reason": "It ignored the special semantics of \"Maktay\" (\"is pleasing to\"): the liker, \"I\", should be the accusative object \"Mato\", and \"apples\" should be the nominative subject \"Apple\". It instead produced \"Maktay Zapple Mato\" by treating apples as the accusative direct object and misusing \"Mato\" as the subject.",
+   "tokens": 3035
+  },
+  {
+   "id": "25",
+   "true_agent": "Orchestrator",
+   "true_step": 18,
+   "steps": 20,
+   "agent": "Orchestrator",
+   "step": 17,
+   "reason": "It declared the request satisfied even though WebSurfer had only opened the revision history, which showed recent 2024 edits, and had not counted revisions before the release month or applied the 2022 snapshot. The final answer 50 was therefore unsupported.",
+   "tokens": 10662
+  },
+  {
+   "id": "26",
+   "true_agent": "FileSurfer",
+   "true_step": 32,
+   "steps": 33,
+   "agent": "FileSurfer",
+   "step": 16,
+   "reason": "FileSurfer reported 'Download complete' and claimed the book was saved to '/workspace/path_to_local_copy_of_the_book' without any real download or content ever existing. This fabricated success sent the team into a loop of re-opening a nonexistent placeholder file, making it impossible to reach page 11 and read the endnote; every later step inherited this dead end.",
+   "tokens": 6102
+  },
+  {
+   "id": "27",
+   "true_agent": "WebSurfer",
+   "true_step": 4,
+   "steps": 51,
+   "agent": "Orchestrator",
+   "step": 30,
+   "reason": "After WebSurfer successfully downloaded the paper at step 28, the Orchestrator wrongly declared the run stalled and replanned instead of opening the known local PDF. This discarded the only valid copy, leaving the team looping on nonexistent file paths and producing an unverified final answer.",
+   "tokens": 30894
+  },
+  {
+   "id": "28",
+   "true_agent": "WebSurfer",
+   "true_step": 8,
+   "steps": 32,
+   "agent": "Orchestrator",
+   "step": 9,
+   "reason": "At step 9 the Orchestrator claimed the earlier Bing search had identified a specific list of wheelchair-accessible bars near the museum (12 Steps Down, Milkboy Coffee, Dirty Franks, Tir na n\u00d3g, American Sardine Bar), even though the search results contained no such list and no accessibility evidence. That locked the team onto unverified candidates: it never checked wheelchair access, never measured the other bars, and ended by naming 12 Steps Down after a single incomplete distance calculation, making a correct answer hard to reach.",
+   "tokens": 14005
+  },
+  {
+   "id": "29",
+   "true_agent": "WebSurfer",
+   "true_step": 12,
+   "steps": 13,
+   "agent": "WebSurfer",
+   "step": 12,
+   "reason": "At step 12 WebSurfer clicked a control that did not navigate: the page stayed on the top of the species-profile page (same URL, viewport still at 16%), so the USGS nonindigenous-occurrence/collection data containing the year was never actually read. The run then ended with an unsupported answer (1976), making the failure unavoidable.",
+   "tokens": 17497
+  },
+  {
+   "id": "30",
+   "true_agent": "Assistant",
+   "true_step": 82,
+   "steps": 121,
+   "agent": "Orchestrator",
+   "step": 68,
+   "reason": "The Orchestrator redirected the search to Queen Anne's County, Maryland (qac.org) even though the task concerns Queen Anne in Seattle, Washington. This location mix-up sent the team into repeated county-treasury and email attempts, making it very unlikely they would recover and find the Seattle January 2023 sale price.",
+   "tokens": 8667
+  },
+  {
+   "id": "31",
+   "true_agent": "Orchestrator",
+   "true_step": 9,
+   "steps": 32,
+   "agent": "Orchestrator",
+   "step": 9,
+   "reason": "At step 9 the Orchestrator declared the nearby-gym list found and re-scoped the work to merely classifying 'fitness center vs gymnastics center', silently dropping the 5-mile driving-distance and West Virginia constraints. From that point the team never checked distances or locations, so South Carolina gyms (Crunch Fitness - Mount Pleasant, Cage Fitness) and a martial-arts academy (Kang's Tae Kwon Do) were carried forward as valid, making a correct answer impossible.",
+   "tokens": 8892
+  },
+  {
+   "id": "32",
+   "true_agent": "Orchestrator",
+   "true_step": 6,
+   "steps": 12,
+   "agent": "Orchestrator",
+   "step": 9,
+   "reason": "At step 9 the Orchestrator declared the request satisfied and adopted the URL of a gene/transcript page from the current Ensembl release 113 (assembly ROS_Cfam_1.0, which postdates May 2020) as the final answer, without verifying that it was the link to the dog genome files most relevant in May 2020 (the CanFam3.1-era assembly). That unverified acceptance locked in the wrong answer, making the failure unavoidable.",
+   "tokens": 18688
+  },
+  {
+   "id": "33",
+   "true_agent": "WebSurfer",
+   "true_step": 8,
+   "steps": 9,
+   "agent": "WebSurfer",
+   "step": 4,
+   "reason": "WebSurfer ignored the instruction to navigate to BASE and instead ran a generic Bing query for the whole question, which returned nothing usable; no actual DDC 633 / 2020 search on BASE was ever performed (its next turn at step 8 again just opened BASE's homepage without searching), so the team never collected the article languages or flags and the final answer was unsupported.",
+   "tokens": 18503
+  },
+  {
+   "id": "34",
+   "true_agent": "WebSurfer",
+   "true_step": 4,
+   "steps": 5,
+   "agent": "WebSurfer",
+   "step": 4,
+   "reason": "WebSurfer ran only a vague search and did not open the relevant GitHub issue/PR for Mask-RCNN support, so it never identified the OpenCV version or its contributor list; later matching was therefore unsupported guesswork.",
+   "tokens": 5736
+  },
+  {
+   "id": "35",
+   "true_agent": "WebSurfer",
+   "true_step": 12,
+   "steps": 44,
+   "agent": "Orchestrator",
+   "step": 10,
+   "reason": "After WebSurfer's official season-pass page showed only 2025 passes, the Orchestrator still directed it to scroll that same page for 2024 season-pass and daily-ticket prices instead of switching to archived or third-party 2024 pricing. This locked the team into repeatedly scraping the current-year site, which never yielded the needed 2024 prices.",
+   "tokens": 19358
+  },
+  {
+   "id": "36",
+   "true_agent": "Orchestrator",
+   "true_step": 9,
+   "steps": 91,
+   "agent": "WebSurfer",
+   "step": 12,
+   "reason": "At step 12 the WebSurfer performed the first 'Netflix availability check' for The Power of One as a generic Bing search that never established whether the film was on Netflix (US) - no availability determination came back - yet the Orchestrator's next ledger (step 13) treated it as checked and the same non-check was repeated for every later title. Because no film's Netflix availability was ever actually verified, the final 'Casino Royale is available on Netflix US' conclusion was unsupported, making the failure hard to avoid from this point on.",
+   "tokens": 31452
+  },
+  {
+   "id": "37",
+   "true_agent": "WebSurfer",
+   "true_step": 4,
+   "steps": 59,
+   "agent": "WebSurfer",
+   "step": 11,
+   "reason": "The search was for '#9 in National Geographic Human Origins 101 YouTube' even though 'Human Origins 101' had not been established as the first National Geographic short. This false premise sent all later work after the wrong video.",
+   "tokens": 9166
+  },
+  {
+   "id": "38",
+   "true_agent": "Orchestrator",
+   "true_step": 3,
+   "steps": 52,
+   "agent": "WebSurfer",
+   "step": 8,
+   "reason": "WebSurfer clicked the 'Tales of a Mountain Mama' Bing result but never actually opened the article - the view stayed on the search results page - and it repeated the same non-navigating click at steps 12, 16, 20 and 24 instead of switching to the direct URL. This loop consumed roughly half the run, forcing a rushed replan in which no hike was ever checked against the 'recommended by at least three people with kids' or TripAdvisor (>=4.5 from >=50 reviews) criteria, so the final list was unverified.",
+   "tokens": 14899
+  },
+  {
+   "id": "39",
+   "true_agent": "Orchestrator",
+   "true_step": 30,
+   "steps": 49,
+   "agent": "WebSurfer",
+   "step": 43,
+   "reason": "WebSurfer ignored the instruction to use the NCBI Genome page and instead opened NCBI Genome Data Viewer from the search results. That locked the team into a genome-browser path, producing a GDV URL for GCF_002288905.2 rather than the requested GFF3 file link, and the remaining steps never returned to the genome/FTP data path.",
+   "tokens": 22615
+  },
+  {
+   "id": "40",
+   "true_agent": "WebSurfer",
+   "true_step": 16,
+   "steps": 17,
+   "agent": "WebSurfer",
+   "step": 16,
+   "reason": "At step 16 WebSurfer clicked only the 2+ bedroom filter (the resulting URL's filterState shows beds min 2) and never applied the 2+ bathroom filter or the June 1, 2022\u2013May 15, 2024 sold-date range, nor sorted by square footage. This left the search unconstrained to the question's criteria, so no valid smallest-house candidate could be identified and the final answer (67 Maclellan Rd) was unsupported.",
+   "tokens": 18014
+  },
+  {
+   "id": "41",
+   "true_agent": "WebSurfer",
+   "true_step": 8,
+   "steps": 83,
+   "agent": "Orchestrator",
+   "step": 5,
+   "reason": "After a web search that did not establish the Latin root of the Yola word 'gimlie', the Orchestrator asserted without evidence that the root was 'camin\u0101ta'. This false premise redirected all later work toward the Spanish word 'caminata' and the Collins dictionary, making the eventual wrong answer 'hike' hard to avoid.",
+   "tokens": 7667
+  },
+  {
+   "id": "42",
+   "true_agent": "Orchestrator",
+   "true_step": 29,
+   "steps": 32,
+   "agent": "Orchestrator",
+   "step": 29,
+   "reason": "The Orchestrator declared the request satisfied even though the word deleted in the last amendment to Rule 601 had not been identified. This premature stop made the unsupported final answer \"but\" hard to avoid.",
+   "tokens": 12618
+  },
+  {
+   "id": "43",
+   "true_agent": "Assistant",
+   "true_step": 12,
+   "steps": 16,
+   "agent": "WebSurfer",
+   "step": 8,
+   "reason": "WebSurfer was asked for the full ordered stop list from South Station to Windsor Gardens, but it only extracted the visible top portion of the MBTA timetable (Forge Park/495 through Readville) without scrolling further. South Station, Back Bay, and Ruggles were therefore absent from the list later used for counting, which produced 6 instead of the correct 8 stops between South Station and Windsor Gardens.",
+   "tokens": 18345
+  },
+  {
+   "id": "44",
+   "true_agent": "WebSurfer",
+   "true_step": 39,
+   "steps": 124,
+   "agent": "WebSurfer",
+   "step": 31,
+   "reason": "On the FedEx rate calculator, WebSurfer clicked CONTINUE without supplying the required shipment details (weight/package type), so the page never advanced; instead of diagnosing the form it blindly repeated the same click at steps 35 and 39. The resulting stall forced the Orchestrator to abandon the FedEx path, and no carrier quote was ever actually obtained for the rest of the run.",
+   "tokens": 17424
+  },
+  {
+   "id": "45",
+   "true_agent": "Orchestrator",
+   "true_step": 20,
+   "steps": 21,
+   "agent": "Orchestrator",
+   "step": 15,
+   "reason": "After WebSurfer failed to verify the remaining animals, the Orchestrator marked the run as looping with no progress but still assigned WebSurfer again. Repeating the same failed action instead of switching agents made recovery unlikely and led to the incorrect final count of 5 instead of 4.",
+   "tokens": 15834
+  },
+  {
+   "id": "46",
+   "true_agent": "WebSurfer",
+   "true_step": 32,
+   "steps": 130,
+   "agent": "Orchestrator",
+   "step": 65,
+   "reason": "The Orchestrator abandoned data retrieval and redirected the team to finding SFRTA contact channels. From that point the team was stuck in an inquiry/contact loop it could not execute, so it never returned to locating the ridership data needed to identify the train.",
+   "tokens": 20744
+  },
+  {
+   "id": "47",
+   "true_agent": "Orchestrator",
+   "true_step": 51,
+   "steps": 67,
+   "agent": "Assistant",
+   "step": 59,
+   "reason": "The analysis script it wrote did not restrict the World Bank CSV to actual countries - regional aggregates such as 'East Asia & Pacific (IDA & IBRD countries)' and 'East Asia & Pacific (excluding high income)' passed the >35% filter - and it kept raw World Bank labels like 'Congo, Rep.', 'Iran, Islamic Rep.', 'Macao SAR, China' and 'Brunei Darussalam' instead of the common English names the question required, so the resulting list could not satisfy the task.",
+   "tokens": 33481
+  },
+  {
+   "id": "48",
+   "true_agent": "WebSurfer",
+   "true_step": 4,
+   "steps": 5,
+   "agent": "WebSurfer",
+   "step": 4,
+   "reason": "WebSurfer's first action was a broad search for 'Seattle historical weather data September 2020-2023' instead of targeting daily precipitation records for September 1-7 in each year; the results only surfaced monthly summary pages, so the team never obtained the data needed to compute the percentage.",
+   "tokens": 5515
+  },
+  {
+   "id": "49",
+   "true_agent": "WebSurfer",
+   "true_step": 12,
+   "steps": 16,
+   "agent": "Assistant",
+   "step": 12,
+   "reason": "The Assistant made the first decisive error by concluding that adding `k` would terminate the output and yield \"For penguins\". That diagnosis was unsupported and incorrect; it misanalyzed the Unlambda code and led directly to the wrong final answer.",
+   "tokens": 11935
+  },
+  {
+   "id": "50",
+   "true_agent": "WebSurfer",
+   "true_step": 5,
+   "steps": 113,
+   "agent": "Orchestrator",
+   "step": 62,
+   "reason": "The Orchestrator asserted that the listed spots were restaurants near Washington Square Park and committed the team to checking them, but Union Square Cafe and Lillie's Victorian Establishment sit by Union Square, over a mile away, and the others are not within 1 block either. From this point all menu checks were spent on the wrong restaurants, and the final answer (Westville Hudson, Awash Ethiopian Restaurant) was drawn from this same unverified list, so the actual nearby restaurants were never examined.",
+   "tokens": 33700
+  },
+  {
+   "id": "51",
+   "true_agent": "FileSurfer",
+   "true_step": 5,
+   "steps": 123,
+   "agent": "Orchestrator",
+   "step": 3,
+   "reason": "The Orchestrator assigned the mp3 to FileSurfer and instructed it to listen to the audio and extract page numbers, even though FileSurfer cannot transcribe audio; this locked the team into repeated failed attempts instead of using a transcription-capable agent or tool.",
+   "tokens": 16148
+  },
+  {
+   "id": "52",
+   "true_agent": "WebSurfer",
+   "true_step": 4,
+   "steps": 21,
+   "agent": "WebSurfer",
+   "step": 4,
+   "reason": "WebSurfer returned an unfiltered Bing result list as the nearby-gym set without verifying addresses against the 200m radius; listed gyms such as Equinox Flatiron (897 Broadway) and Planet Fitness (158 W 27th St) are far outside it. Later steps then checked schedules for the wrong gyms, making the failure hard to avoid.",
+   "tokens": 9089
+  },
+  {
+   "id": "53",
+   "true_agent": "Assistant",
+   "true_step": 24,
+   "steps": 28,
+   "agent": "Assistant",
+   "step": 24,
+   "reason": "The Assistant used an unjustified density of 1.5 g/mL for Freon-12 at the Marianas Trench conditions, effectively ignoring the ~1100 atm compression; this directly produced the incorrect 208 mL result instead of using a proper compressed-liquid density.",
+   "tokens": 10487
+  },
+  {
+   "id": "54",
+   "true_agent": "WebSurfer",
+   "true_step": 15,
+   "steps": 19,
+   "agent": "WebSurfer",
+   "step": 15,
+   "reason": "WebSurfer opened the current 'Active Players' roster (explicitly updated at the end of the 2024 season) instead of the July 2023 roster the orchestrator requested. That page even lists #19 as Uehara, not Tamai, and its neighbors of 19 are 18 Yamasaki and 20 Sugiyura. Because the surrounding numbers were read from the wrong season, the resulting answer could not be correct, making the failure unavoidable.",
+   "tokens": 17286
+  },
+  {
+   "id": "55",
+   "true_agent": "Orchestrator",
+   "true_step": 18,
+   "steps": 40,
+   "agent": "Orchestrator",
+   "step": 5,
+   "reason": "It listed the board as including \u201cAndrea Young\u201d instead of Apple director Andrea Jung and omitted other members, then directed all later research around that incorrect list. This made the final comparison incomplete and hard to recover from.",
+   "tokens": 9221
+  },
+  {
+   "id": "56",
+   "true_agent": "WebSurfer",
+   "true_step": 4,
+   "steps": 129,
+   "agent": "Orchestrator",
+   "step": 96,
+   "reason": "The Orchestrator arbitrarily narrowed the search to 2005-2010 (later 2000-2010), excluding the earlier years when Apple's unadjusted price first exceeded $50. All subsequent work stayed inside that range, making the correct year effectively unfindable and leading to the wrong 2007 answer.",
+   "tokens": 21224
+  },
+  {
+   "id": "57",
+   "true_agent": "WebSurfer",
+   "true_step": 12,
+   "steps": 17,
+   "agent": "Orchestrator",
+   "step": 9,
+   "reason": "It instructed the team to gather price data only for Once Upon a Time and Veil of Summer, omitting Oko, Thief of Crowns (and the Oko variant referenced in the question). Even perfect later work could not identify the highest price decrease across the full banned set.",
+   "tokens": 8509
+  },
+  {
+   "id": "58",
+   "true_agent": "Orchestrator",
+   "true_step": 22,
+   "steps": 106,
+   "agent": "Orchestrator",
+   "step": 103,
+   "reason": "It concluded that the '06 - Regression' label was added on 11/24/22 without ever capturing the label-added event in the issue timeline; it relied on the issue creation date instead, and that unsupported conclusion became the final answer.",
+   "tokens": 12185
+  }
+ ]
+}
