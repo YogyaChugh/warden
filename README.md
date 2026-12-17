@@ -18,7 +18,26 @@ step-and-token cap, random step-ins, and repeating the goal every few steps.
 ## Results
 
 <!-- results -->
-The main experiment has not finished. This section will hold its numbers, whatever they are.
+**Version 1, 60 real runs** (10 tasks, 3 repeats, Warden off and on; free model, so no money was spent).
+Full numbers: `results/main2.json`.
+
+| | Warden off | Warden on |
+| --- | --- | --- |
+| Goal met | 84% | 86% |
+| Tokens wasted off goal | 4.2% | 4.9% |
+| Tokens per run | 46,000 | 54,000 |
+
+Neither difference in goal or waste can be told apart from chance. Warden costs more tokens.
+
+- **The alarm sees drift.** With Warden off, it flagged 15 of 16 runs that wandered. It also would have
+  stepped in on 6 of 14 runs that never did.
+- **The judge lost it.** With Warden on, 10 of its 27 drift alarms were truly off goal, and the judge
+  confirmed 1 of them. It passed a small offline test before this, so the offline test was too easy.
+- **Little to save.** Only about 4% of tokens are wasted without Warden, less than Warden's own cost.
+
+An earlier run of the same experiment (`results/main_v1.json`) made the team worse, because Warden held
+agents to budgets they had guessed blind. See DECISIONS.md. The other five comparison methods were not
+finished, and the fork lab was not run.
 <!-- /results -->
 
 ## How it works
