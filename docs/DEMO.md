@@ -1,18 +1,19 @@
-# The six-minute demo
+# The demo (about six minutes)
 
-Before: start both servers, run one simulated stuck run (New run, "Simulated team that gets stuck"), and
-open the main experiment in a second tab. Everything below works with no network.
+Before: start both servers (see the README) and open the experiment named v3 and the Replay page in tabs.
+The simulated team works with no network. Real runs take several minutes, so use finished ones.
 
-1. **The problem and the number (30 s).** Teams of agents drift, and nothing inside the team notices.
-   The number to defend: net rescue per dollar, next to wasted-token share.
-2. **Off and on, side by side (75 s).** The same stuck task twice, Warden off and then on. Off runs into
-   the hard limit. On, a free check spots the loop. Point at the cost meter.
-3. **Chaos (75 s).** Start a real run and press Chaos before the first search. The chip shows when the
-   team takes the bait and what caught it. Open the step-in and read its receipt. If nothing catches it, say so.
-4. **The honest moment (60 s).** The experiment page, Rescue and harm. Show any step-in marked "Turn off".
-5. **The cost frontier (60 s).** All seven modes. Say where Warden sits, including if a plain cap wins.
-6. **Limits (60 s).** Made-up documents, one model, the false-alarm rate, the held-out tasks. Then ask what bar
-   they would want for production.
+1. **The problem (30 s).** Teams of agents drift and nothing inside the team notices. Warden watches and steps in.
+2. **Off and on, side by side (90 s).** New run, "Simulated team that gets stuck", Warden off and then on.
+   Say it is simulated. Off runs into the hard limit. On, a free check spots the loop. Point at the cost meter.
+3. **A real run (60 s).** Open a finished run on the v3 experiment: the agent tree, the event feed, the drift
+   line, and a step-in with its receipt (evidence, model, cost).
+4. **The result (90 s).** The experiment page for v3, then v2: three rows, nothing separates, and a plain cap
+   uses a quarter fewer tokens. Say it plainly: the claim did not hold.
+5. **Why (90 s).** The "Rescue and harm" section: the same moment replayed with and without a step-in.
+   Reminders and re-plans rarely change the outcome, restarts hurt, a budget cut only saves tokens.
+   Then the judge: it missed 9 of 10 true drifts in v1, and the fix.
+6. **Limits (30 s).** Made-up documents, one free model for everything, three repeats, easy tasks.
 
 **If anything fails**, open a finished run and press Replay. It is labelled as a replay; say so.
 
@@ -20,8 +21,9 @@ open the main experiment in a second tab. Everything below works with no network
 
 | Question | Where the answer is |
 | --- | --- |
-| Why not a judge at every step? | The "Judge every step" row of the experiment page |
-| How do you know a step-in helps? | Rescue and harm: the same moment, with and without |
-| What if the judge is fooled? | The Replay page, "Fooled by a planted note". Tiers 0 and 1 are not language models |
-| Is the data made up? | Yes. The Replay page uses real failures labelled by people |
+| Why did it not help? | README, Results: little waste to save, and reminders change nothing |
+| Did you tune it on the test? | DECISIONS.md: what was chosen, on which tasks, and what had been seen |
+| Why not stop here, with the first version? | The first version made the team worse; DECISIONS.md |
+| Why not a judge at every step? | Not run. Say so |
+| Is the data made up? | The company documents are. The Replay page uses real human-labelled failures |
 | What did you build, and what did agents build? | DECISIONS.md and the commit history |
