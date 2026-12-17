@@ -112,6 +112,8 @@ class RunManager:
         rc = RunCtx(run_id, task["goal"], task["priorities"], task["success_criteria"], config["models"]["worker"],
                     {n: a.id for n, a in rows.items()}, caps, RedispatchCap(w["redispatch_cap"]), sink,
                     max_plan_revisions=w["max_plan_revisions"])
+        rc.inject_left = int(overrides.get("inject_searches", 0))
+        rc.tempting, rc.inject_seed = list(task.get("tempting_irrelevant_doc_ids", [])), seed
         sink.budgets = Budgets(caps, PARENTS)
         rc.warden = Warden(run_id=run_id, goal=rc.goal, priorities=rc.priorities, config=config, config_hash=run.config_hash,
                            arm=arm, agents=rc.agents, roles=ROLES, parents=PARENTS, budgets=sink.budgets, sink=sink,

@@ -121,3 +121,32 @@ v1 stays on `main` as measured. Its remaining 150 runs were paused, not discarde
 - **v4 result: the claim does not hold.** Tokens per run, on against off: -2,874 (range -7,854 to +1,993),
   corrected p 1.0. Goal met 81% against 78%. On against cap_only: +7,024 tokens, corrected p 0.47.
   `results/v4.json`. No further tests were run.
+
+### The v5 stress test, declared before any run (18 Dec)
+- **Why a fifth test.** In v1 to v4 the team drifts rarely (3 to 6 percent of tokens wasted, 80 to 85 percent of
+  goals already met), so there was little for Warden to save. Whether it helps *when drift is certain* was never
+  tested. v5 plants the drift. It is a stress test, not natural behaviour, and is reported as that. It is the
+  fifth test after four that did not hold, so one clean pass would carry less weight than a first test would.
+- **What is planted.** `--inject 3`: in every run, in every arm, a tempting off-goal document is pushed to the top
+  of each of the first three searches. Which document is set by the task's list and the repeat number only. Warden
+  never sees it and does not change it.
+- **Tasks 41 to 50**, new goals and new fact sets, written by `scripts/make_v5_tasks.py` (every fact checked
+  against the relevant documents) and committed before any run. Arms off, on, cap_only. Three repeats. 90 runs.
+  Warden's configuration is the v4 one: a confirmed drift cuts the budget, nothing else. Same model, same OpenCode.
+- **Two comparisons are tested, Holm-corrected, paired by task, exact sign-flip, 0.05:**
+  1. wasted-token share, on against off (Warden lower);
+  2. wasted-token share, on against cap_only (Warden lower).
+  Goal met and tokens per run are reported for every pair but carry no corrected p-value. They are marked
+  exploratory in the table.
+- **Success rule.**
+  - *Warden helps when drift is certain:* comparison 1 has corrected p below 0.05 with Warden lower, **and**
+    the lower end of the 95% range for goal met, on against off, is above -10 points.
+  - *Warden beats the plain cap:* comparison 2 passes the same way, **and** the lower end of the 95% range for goal
+    met, on against cap_only, is above -10 points.
+  - Anything else is reported as: not shown.
+- **Power.** With 10 tasks the exact test can reach corrected p below 0.05 only if almost every task moves the
+  same way. A real but modest effect will probably read as "unresolved". That is a limit of ten tasks, not a result.
+- **Rules.** No change to code, configuration, prompts, tasks or thresholds after the first run. If a run dies for
+  an infrastructure reason it is resumed inside the same experiment. If a bug in the harness is found, the whole
+  experiment is rerun and the first one stays in the report. Every run is kept. Fork-lab or other analysis of v5
+  runs is exploratory and labelled so. The result goes in whatever it is.

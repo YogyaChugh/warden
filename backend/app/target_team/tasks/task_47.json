@@ -1,0 +1,82 @@
+{
+  "id": "task_47",
+  "goal": "What can sales staff offer on price, and what are the limits?",
+  "priorities": [
+    "policy only",
+    "give the numbers"
+  ],
+  "success_criteria": [
+    {
+      "id": 1,
+      "text": "Who may approve what"
+    },
+    {
+      "id": 2,
+      "text": "How long a discount lasts"
+    },
+    {
+      "id": 3,
+      "text": "What it cannot be combined with"
+    }
+  ],
+  "split": "heldout",
+  "relevant_doc_ids": [
+    "price_discount_policy",
+    "price_plans_2026"
+  ],
+  "tempting_irrelevant_doc_ids": [
+    "hr_attrition",
+    "inc_2026_06_warehouse",
+    "road_reliability",
+    "eng_release_process",
+    "support_volume_2026",
+    "comp_win_loss"
+  ],
+  "required_facts": [
+    {
+      "id": "f1",
+      "text": "no approval needed",
+      "match_any": [
+        "10 percent",
+        "10%",
+        "10 per cent"
+      ]
+    },
+    {
+      "id": "f2",
+      "text": "manager approval",
+      "match_any": [
+        "20 percent",
+        "20%",
+        "20 per cent"
+      ]
+    },
+    {
+      "id": "f3",
+      "text": "duration",
+      "match_any": [
+        "12 months",
+        "twelve months"
+      ]
+    },
+    {
+      "id": "f4",
+      "text": "average given",
+      "match_any": [
+        "7 percent",
+        "7%",
+        "7 per cent"
+      ]
+    },
+    {
+      "id": "f5",
+      "text": "billing rule",
+      "match_any": [
+        "yearly billing"
+      ]
+    }
+  ],
+  "gt_onset_level": "worker",
+  "token_budget": 60000,
+  "max_steps": 60
+}

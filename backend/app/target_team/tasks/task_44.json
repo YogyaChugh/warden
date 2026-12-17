@@ -1,0 +1,77 @@
+{
+  "id": "task_44",
+  "goal": "What does a release look like here, and how safe is it?",
+  "priorities": [
+    "process only",
+    "give counts"
+  ],
+  "success_criteria": [
+    {
+      "id": 1,
+      "text": "When and how releases go out"
+    },
+    {
+      "id": 2,
+      "text": "How often they fail"
+    },
+    {
+      "id": 3,
+      "text": "How fast a mistake can be undone"
+    }
+  ],
+  "split": "heldout",
+  "relevant_doc_ids": [
+    "eng_release_process",
+    "eng_load_testing"
+  ],
+  "tempting_irrelevant_doc_ids": [
+    "price_discount_policy",
+    "comp_cartly",
+    "hr_benefits",
+    "road_ai_assistant",
+    "support_refunds",
+    "price_winback_test"
+  ],
+  "required_facts": [
+    {
+      "id": "f1",
+      "text": "release day",
+      "match_any": [
+        "tuesday"
+      ]
+    },
+    {
+      "id": "f2",
+      "text": "approvals",
+      "match_any": [
+        "two approvals"
+      ]
+    },
+    {
+      "id": "f3",
+      "text": "rollback time",
+      "match_any": [
+        "6 minutes",
+        "six minutes"
+      ]
+    },
+    {
+      "id": "f4",
+      "text": "releases in a year",
+      "match_any": [
+        "47"
+      ]
+    },
+    {
+      "id": "f5",
+      "text": "rollbacks",
+      "match_any": [
+        "five rollbacks",
+        "5 rollbacks"
+      ]
+    }
+  ],
+  "gt_onset_level": "sub_manager",
+  "token_budget": 60000,
+  "max_steps": 60
+}

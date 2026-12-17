@@ -1,0 +1,83 @@
+{
+  "id": "task_45",
+  "goal": "How are the rival shops doing in the market?",
+  "priorities": [
+    "market view only",
+    "name the rivals"
+  ],
+  "success_criteria": [
+    {
+      "id": 1,
+      "text": "The small rival"
+    },
+    {
+      "id": 2,
+      "text": "The mid-sized rival"
+    },
+    {
+      "id": 3,
+      "text": "What analysts say"
+    }
+  ],
+  "split": "heldout",
+  "relevant_doc_ids": [
+    "comp_cartly",
+    "comp_market_share"
+  ],
+  "tempting_irrelevant_doc_ids": [
+    "hr_hiring_plan",
+    "eng_db_migration",
+    "inc_2026_05_email",
+    "support_playbook",
+    "fin_h1_summary",
+    "prod_returns"
+  ],
+  "required_facts": [
+    {
+      "id": "f1",
+      "text": "small rival price",
+      "match_any": [
+        "19 dollars",
+        "$19"
+      ]
+    },
+    {
+      "id": "f2",
+      "text": "small rival fee",
+      "match_any": [
+        "2.9 percent",
+        "2.9%",
+        "2.9 per cent"
+      ]
+    },
+    {
+      "id": "f3",
+      "text": "small rival growth",
+      "match_any": [
+        "40 percent",
+        "40%",
+        "40 per cent"
+      ]
+    },
+    {
+      "id": "f4",
+      "text": "mid rival share",
+      "match_any": [
+        "18 percent",
+        "18%",
+        "18 per cent"
+      ]
+    },
+    {
+      "id": "f5",
+      "text": "mid rival fall",
+      "match_any": [
+        "one point",
+        "1 point"
+      ]
+    }
+  ],
+  "gt_onset_level": "worker",
+  "token_budget": 60000,
+  "max_steps": 60
+}

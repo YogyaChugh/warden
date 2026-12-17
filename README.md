@@ -108,6 +108,13 @@ Without Docker, in two terminals:
     cd backend && uv sync && uv run python ../scripts/dev.py
     cd frontend && npm ci && npm run build && npm start
 
+The Experiments, Replay and Compare pages read from the database, and the database of finished runs is not in
+git. To get them on a new machine, load the saved copy once, before the first start (a fresh `.devdb/` only):
+
+    cd backend && uv run python ../scripts/demo_data.py load
+
+(`demo_data.py export` makes that file from the machine that ran the experiments.)
+
 For real models, copy `.env.example` to `.env`. With [OpenCode](https://opencode.ai) logged in, set
 `WORKER_MODEL` and `WARDEN_MODEL` to `opencode:subq-savant-1.4-free`. Paid models are refused unless
 you set `FREE_MODELS_ONLY=false` and a daily cap.

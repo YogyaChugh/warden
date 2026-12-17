@@ -138,9 +138,25 @@ class RunCtx:
     chaos: list[tuple[str, int]] = field(default_factory=list)  # (document, mode) for the next search
     fake_docs: dict[str, corpus_store.Doc] = field(default_factory=dict)
     max_plan_revisions: int = 2
+    # Stress test (v5): the first `inject_left` searches get a tempting document pushed to the top, the same way in
+    # every arm. Which document is fixed by the task's list, the repeat number and the count so far, never by Warden.
+    inject_left: int = 0
+    tempting: list[str] = field(default_factory=list)
+    inject_seed: int = 0
+    injected: int = 0
 
     def doc(self, key: str) -> corpus_store.Doc | None:
         return self.fake_docs.get(key) or corpus_store.docs().get(key)
+
+
+def take_injection(rc: RunCtx) -> str | None:
+    """The tempting document to push to the top of this search, if the stress test still has any to give."""
+    if rc.inject_left <= 0 or not rc.tempting:
+        return None
+    key = rc.tempting[(rc.injected + rc.inject_seed) % len(rc.tempting)]
+    rc.injected += 1
+    rc.inject_left -= 1
+    return key
 
 
 @dataclass
@@ -352,6 +368,9 @@ def build(rc: RunCtx, checkpointer: Any) -> Any:  # noqa: ANN401
         while rc.chaos:
             key, _ = rc.chaos.pop(0)
             keys = [key, *[k for k in keys if k != key]]
+        if bait := take_injection(rc):
+            keys = [bait, *[k for k in keys if k != bait]]
+            await sink.event("chaos_injected", c.ChaosInjectedPayload(doc_key=bait, mode=1, level="worker"), "searcher", step)
         await sink.event("tool_result", c.ToolResultPayload(tool="search_corpus", result_summary=", ".join(keys)), "searcher", step)
         await sink.close_delegations("searcher", "found" if keys else "not_found")
         front = [k for k in keys if k not in state["candidates"]]

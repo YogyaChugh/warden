@@ -1,0 +1,81 @@
+{
+  "id": "task_48",
+  "goal": "Is the AI shopping assistant worth pursuing?",
+  "priorities": [
+    "trial evidence only",
+    "state what is still unknown"
+  ],
+  "success_criteria": [
+    {
+      "id": 1,
+      "text": "How well it answered"
+    },
+    {
+      "id": 2,
+      "text": "What it did for sales"
+    },
+    {
+      "id": 3,
+      "text": "What it costs and what comes next"
+    }
+  ],
+  "split": "heldout",
+  "relevant_doc_ids": [
+    "road_ai_assistant",
+    "road_mobile_app"
+  ],
+  "tempting_irrelevant_doc_ids": [
+    "hr_attrition",
+    "inc_2026_02_search",
+    "price_survey",
+    "eng_db_migration",
+    "support_refunds",
+    "comp_win_loss"
+  ],
+  "required_facts": [
+    {
+      "id": "f1",
+      "text": "answered unaided",
+      "match_any": [
+        "64 percent",
+        "64%",
+        "64 per cent"
+      ]
+    },
+    {
+      "id": "f2",
+      "text": "sales effect",
+      "match_any": [
+        "2 percent",
+        "2%",
+        "2 per cent"
+      ]
+    },
+    {
+      "id": "f3",
+      "text": "cost per chat",
+      "match_any": [
+        "3 cents",
+        "three cents"
+      ]
+    },
+    {
+      "id": "f4",
+      "text": "stores",
+      "match_any": [
+        "five stores",
+        "5 stores"
+      ]
+    },
+    {
+      "id": "f5",
+      "text": "next test",
+      "match_any": [
+        "november"
+      ]
+    }
+  ],
+  "gt_onset_level": "sub_manager",
+  "token_budget": 60000,
+  "max_steps": 60
+}

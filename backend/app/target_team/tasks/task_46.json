@@ -1,0 +1,78 @@
+{
+  "id": "task_46",
+  "goal": "How did the login and the email incidents start, and what was changed?",
+  "priorities": [
+    "causes and fixes only",
+    "give durations or counts"
+  ],
+  "success_criteria": [
+    {
+      "id": 1,
+      "text": "The login fault"
+    },
+    {
+      "id": 2,
+      "text": "The email fault"
+    },
+    {
+      "id": 3,
+      "text": "The fixes"
+    }
+  ],
+  "split": "heldout",
+  "relevant_doc_ids": [
+    "inc_2026_01_login",
+    "inc_2026_05_email"
+  ],
+  "tempting_irrelevant_doc_ids": [
+    "hr_benefits",
+    "price_plans_2026",
+    "road_analytics",
+    "comp_shopforge",
+    "prod_cart_redesign",
+    "hr_remote_policy"
+  ],
+  "required_facts": [
+    {
+      "id": "f1",
+      "text": "login outage length",
+      "match_any": [
+        "70 minutes"
+      ]
+    },
+    {
+      "id": "f2",
+      "text": "login share failing",
+      "match_any": [
+        "a third",
+        "one third",
+        "third of"
+      ]
+    },
+    {
+      "id": "f3",
+      "text": "renewal lead",
+      "match_any": [
+        "30 days"
+      ]
+    },
+    {
+      "id": "f4",
+      "text": "customers emailed",
+      "match_any": [
+        "48,000",
+        "48000"
+      ]
+    },
+    {
+      "id": "f5",
+      "text": "repeat count",
+      "match_any": [
+        "four times"
+      ]
+    }
+  ],
+  "gt_onset_level": "sub_manager",
+  "token_budget": 60000,
+  "max_steps": 60
+}

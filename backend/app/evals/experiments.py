@@ -22,11 +22,13 @@ METRICS = ("goal_completion", "wasted_token_share", "tokens_total", "overhead_sh
 DECLARED = ("goal_completion", "wasted_token_share")
 
 
-async def create(name: str, task_ids: list[str], repeats: int, arms: list[str], declared: list[str] | None = None) -> UUID:
+async def create(name: str, task_ids: list[str], repeats: int, arms: list[str], declared: list[str] | None = None,
+                 inject_searches: int = 0) -> UUID:
     s = settings()
     e = Experiment(id=uuid4(), name=name, config={"task_ids": task_ids, "repeats": repeats, "arms": arms,
                                                   "worker_model": s.worker_model, "warden_model": s.warden_model,
-                                                  "declared": declared or list(DECLARED)})
+                                                  "declared": declared or list(DECLARED),
+                                                  "inject_searches": inject_searches})
     async with sessions()() as db:
         db.add(e)
         await db.commit()
@@ -66,7 +68,8 @@ async def execute(eid: UUID, parallel: int = 3, only: list[str] | None = None) -
         async with gate:
             for _ in range(3):
                 run_id = await runs.start(load_tasks()[task_id], arm != "off", {
-                    "worker_model": cfg["worker_model"], "warden_model": cfg["warden_model"]}, arm=arm, unattended=True, seed=i)
+                    "worker_model": cfg["worker_model"], "warden_model": cfg["warden_model"],
+                    "inject_searches": cfg.get("inject_searches", 0)}, arm=arm, unattended=True, seed=i)
                 async with sessions()() as db:
                     db.add(ExperimentRun(experiment_id=eid, run_id=run_id, task_id=task_id, repeat_idx=i, arm=arm))
                     await db.commit()
@@ -144,21 +147,35 @@ def arms_table(found: list[tuple[ExperimentRun, Run]]) -> list[dict[str, Any]]:
 
 
 def comparisons(found: list[tuple[ExperimentRun, Run]], declared: tuple[str, ...] | list[str] = DECLARED) -> list[dict[str, Any]]:
-    """Warden ('on') against every other arm, paired by task, corrected across the whole family."""
+    """Warden ('on') against every other arm, paired by task.
+
+    `declared` holds measures ("tokens_total") or arm-and-measure pairs ("cap_only:goal_completion"). Rows that were
+    declared before the run are corrected together with Holm. Anything else is still shown, marked exploratory, with no
+    corrected p-value, so it cannot be read as a finding.
+    """
+    pairs = {d for d in declared if ":" in d}
+    shown = ("goal_completion", "wasted_token_share", "tokens_total")  # always shown; only declared rows get a corrected p
+    measures_ = [*shown, *sorted(({d for d in declared if ":" not in d} | {d.split(":")[1] for d in pairs}) - set(shown))]
     tasks = by_task(found)
     out = []
     for arm in tasks:
         if arm == "on" or "on" not in tasks:
             continue
-        for k in declared:
+        for k in dict.fromkeys(measures_):
             shared = [t for t in tasks["on"] if t in tasks[arm] and k in tasks["on"][t] and k in tasks[arm][t]]
             if len(shared) < 2:
                 continue
             diffs = [tasks["on"][t][k] - tasks[arm][t][k] for t in shared]
-            out.append({"arm": arm, "metric": k, "tasks": len(shared), "difference": mean_ci(diffs), "p": paired_p(diffs)})
-    for row, p in zip(out, holm([r["p"] for r in out]), strict=True):
+            in_family = k in declared or f"{arm}:{k}" in pairs
+            out.append({"arm": arm, "metric": k, "tasks": len(shared), "difference": mean_ci(diffs), "p": paired_p(diffs),
+                        "declared": in_family})
+    family = [r for r in out if r["declared"]]
+    for row, p in zip(family, holm([r["p"] for r in family]), strict=True):
         row["p_holm"] = p
         row["verdict"] = "separates" if p < 0.05 else "unresolved"
+    for row in out:
+        if not row["declared"]:
+            row["p_holm"], row["verdict"] = None, "exploratory"
     return out
 
 

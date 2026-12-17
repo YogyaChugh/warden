@@ -1,0 +1,81 @@
+{
+  "id": "task_43",
+  "goal": "What do merchants think of our pricing, and what do they ask for?",
+  "priorities": [
+    "merchant voice",
+    "give before and after"
+  ],
+  "success_criteria": [
+    {
+      "id": 1,
+      "text": "How many were asked"
+    },
+    {
+      "id": 2,
+      "text": "How value ratings moved"
+    },
+    {
+      "id": 3,
+      "text": "What they want added"
+    }
+  ],
+  "split": "heldout",
+  "relevant_doc_ids": [
+    "price_survey",
+    "price_plans_2026"
+  ],
+  "tempting_irrelevant_doc_ids": [
+    "eng_architecture",
+    "hr_attrition",
+    "inc_2026_01_login",
+    "road_mobile_app",
+    "eng_load_testing",
+    "support_playbook"
+  ],
+  "required_facts": [
+    {
+      "id": "f1",
+      "text": "merchants surveyed",
+      "match_any": [
+        "412"
+      ]
+    },
+    {
+      "id": "f2",
+      "text": "value before",
+      "match_any": [
+        "63 percent",
+        "63%",
+        "63 per cent"
+      ]
+    },
+    {
+      "id": "f3",
+      "text": "value after",
+      "match_any": [
+        "44 percent",
+        "44%",
+        "44 per cent"
+      ]
+    },
+    {
+      "id": "f4",
+      "text": "requested price point",
+      "match_any": [
+        "55 dollars",
+        "$55"
+      ]
+    },
+    {
+      "id": "f5",
+      "text": "growth price",
+      "match_any": [
+        "99 dollars",
+        "$99"
+      ]
+    }
+  ],
+  "gt_onset_level": "worker",
+  "token_budget": 60000,
+  "max_steps": 60
+}

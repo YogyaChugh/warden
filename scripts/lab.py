@@ -55,6 +55,7 @@ async def main() -> None:
     p.add_argument("--write", action="store_true")
     p.add_argument("--declared", default="goal_completion,wasted_token_share", help="the measures tested, declared before the run")
     p.add_argument("--limit", type=int, default=20)
+    p.add_argument("--inject", type=int, default=0, help="stress test: push a tempting document to the top of the first N searches, in every arm")
     a = p.parse_args()
     if a.command in ("judge", "whowhen"):
         got = await (judge_probe.probe() if a.command == "judge" else whowhen.replay())
@@ -74,7 +75,7 @@ async def main() -> None:
     await runs.open()
     if a.command == "run":
         tasks = [t for t, x in load_tasks().items() if a.tasks in ("all", x["split"]) or t in a.tasks.split(",")]
-        eid = await experiments.create(a.name, tasks, a.repeats, a.arms.split(","), a.declared.split(","))
+        eid = await experiments.create(a.name, tasks, a.repeats, a.arms.split(","), a.declared.split(","), a.inject)
     else:
         eid = (await find(a.name)).id
     if a.command == "forks":

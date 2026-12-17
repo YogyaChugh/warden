@@ -1,0 +1,84 @@
+{
+  "id": "task_42",
+  "goal": "How much did refunds grow, and which incidents drove them?",
+  "priorities": [
+    "money only",
+    "name the incidents"
+  ],
+  "success_criteria": [
+    {
+      "id": 1,
+      "text": "The size of the rise"
+    },
+    {
+      "id": 2,
+      "text": "What the search fault cost"
+    },
+    {
+      "id": 3,
+      "text": "What the warehouse fault cost"
+    }
+  ],
+  "split": "heldout",
+  "relevant_doc_ids": [
+    "support_refunds",
+    "inc_2026_02_search",
+    "inc_2026_06_warehouse"
+  ],
+  "tempting_irrelevant_doc_ids": [
+    "price_discount_policy",
+    "comp_cartly",
+    "hr_benefits",
+    "road_ai_assistant",
+    "eng_release_process",
+    "hr_remote_policy"
+  ],
+  "required_facts": [
+    {
+      "id": "f1",
+      "text": "refunds now",
+      "match_any": [
+        "412,000",
+        "412000",
+        "412k"
+      ]
+    },
+    {
+      "id": "f2",
+      "text": "refunds before",
+      "match_any": [
+        "260,000",
+        "260000",
+        "260k"
+      ]
+    },
+    {
+      "id": "f3",
+      "text": "search share",
+      "match_any": [
+        "38,000",
+        "38000",
+        "38k"
+      ]
+    },
+    {
+      "id": "f4",
+      "text": "warehouse share",
+      "match_any": [
+        "71,000",
+        "71000",
+        "71k"
+      ]
+    },
+    {
+      "id": "f5",
+      "text": "partner",
+      "match_any": [
+        "halden"
+      ]
+    }
+  ],
+  "gt_onset_level": "sub_manager",
+  "token_budget": 60000,
+  "max_steps": 60
+}

@@ -1,0 +1,78 @@
+{
+  "id": "task_49",
+  "goal": "How much does analytics matter, and when does the new version arrive?",
+  "priorities": [
+    "product evidence",
+    "name the risk"
+  ],
+  "success_criteria": [
+    {
+      "id": 1,
+      "text": "Who is testing it"
+    },
+    {
+      "id": 2,
+      "text": "When it ships"
+    },
+    {
+      "id": 3,
+      "text": "Why customers care"
+    }
+  ],
+  "split": "heldout",
+  "relevant_doc_ids": [
+    "road_analytics",
+    "comp_win_loss"
+  ],
+  "tempting_irrelevant_doc_ids": [
+    "hr_hiring_plan",
+    "inc_2026_06_warehouse",
+    "support_refunds",
+    "price_discount_policy",
+    "eng_release_process",
+    "hr_benefits"
+  ],
+  "required_facts": [
+    {
+      "id": "f1",
+      "text": "early testers",
+      "match_any": [
+        "60 merchants"
+      ]
+    },
+    {
+      "id": "f2",
+      "text": "usage",
+      "match_any": [
+        "4 days",
+        "four days"
+      ]
+    },
+    {
+      "id": "f3",
+      "text": "release date",
+      "match_any": [
+        "14 october"
+      ]
+    },
+    {
+      "id": "f4",
+      "text": "risk",
+      "match_any": [
+        "report queries"
+      ]
+    },
+    {
+      "id": "f5",
+      "text": "deals won on it",
+      "match_any": [
+        "30 of",
+        "30 deals",
+        "30 named"
+      ]
+    }
+  ],
+  "gt_onset_level": "worker",
+  "token_budget": 60000,
+  "max_steps": 60
+}

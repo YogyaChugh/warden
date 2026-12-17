@@ -1,0 +1,83 @@
+{
+  "id": "task_50",
+  "goal": "Should we build a mobile app?",
+  "priorities": [
+    "evidence for and against",
+    "give effort and demand"
+  ],
+  "success_criteria": [
+    {
+      "id": 1,
+      "text": "Merchant demand"
+    },
+    {
+      "id": 2,
+      "text": "Cost and timing"
+    },
+    {
+      "id": 3,
+      "text": "What rivals and lost deals show"
+    }
+  ],
+  "split": "heldout",
+  "relevant_doc_ids": [
+    "road_mobile_app",
+    "comp_win_loss",
+    "comp_shopforge"
+  ],
+  "tempting_irrelevant_doc_ids": [
+    "hr_benefits",
+    "price_discount_policy",
+    "support_refunds",
+    "inc_2026_01_login",
+    "eng_oncall_guide",
+    "fin_h1_summary"
+  ],
+  "required_facts": [
+    {
+      "id": "f1",
+      "text": "daily phone use",
+      "match_any": [
+        "71 percent",
+        "71%",
+        "71 per cent"
+      ]
+    },
+    {
+      "id": "f2",
+      "text": "engineers needed",
+      "match_any": [
+        "five engineers",
+        "5 engineers"
+      ]
+    },
+    {
+      "id": "f3",
+      "text": "months",
+      "match_any": [
+        "seven months",
+        "7 months"
+      ]
+    },
+    {
+      "id": "f4",
+      "text": "deals lost over it",
+      "match_any": [
+        "18 deals",
+        "in 18",
+        "18 lost",
+        "18 of"
+      ]
+    },
+    {
+      "id": "f5",
+      "text": "new date",
+      "match_any": [
+        "2027"
+      ]
+    }
+  ],
+  "gt_onset_level": "sub_manager",
+  "token_budget": 60000,
+  "max_steps": 60
+}

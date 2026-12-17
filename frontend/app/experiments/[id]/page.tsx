@@ -7,13 +7,16 @@ import { ArmBars, Frontier, RescueHarm } from "@/components/charts";
 import { Card, Empty, Loading, Page, Problem, Simulated, Stat, StatusChip, Table } from "@/components/ui";
 import { ARMS, type ArmRow, call, type Causal, type Comparison, num, pct, type Summary, usd, words } from "@/lib/api";
 
-const signed = (n: number) => `${n > 0 ? "+" : ""}${(n * 100).toFixed(1)} pts`;
+const MEASURES: Record<string, string> = { goal_completion: "Goal met", wasted_token_share: "Wasted tokens", tokens_total: "Tokens per run" };
+const signed = (n: number, metric = "goal_completion") =>
+  metric === "tokens_total" ? `${n > 0 ? "+" : ""}${Math.round(n).toLocaleString("en-US")} tokens` : `${n > 0 ? "+" : ""}${(n * 100).toFixed(1)} pts`;
 
 function Compare({ rows }: { rows: Comparison[] }) {
   if (!rows.length) return <p className="text-soft">Needs finished runs with Warden on and at least one other mode.</p>;
   return <Table head={["Warden against", "Measure", "Difference", "95% range", "p (corrected)", "Verdict"]}>{rows.map((c) => (
-    <tr key={c.arm + c.metric}><td>{ARMS[c.arm]}</td><td>{c.metric === "goal_completion" ? "Goal met" : "Wasted tokens"}</td><td>{signed(c.difference.mean)}</td><td>{signed(c.difference.low)} to {signed(c.difference.high)}</td><td>{c.p_holm.toFixed(3)}</td>
-      <td className={c.verdict === "separates" ? "text-ok" : "text-soft"}>{c.verdict === "separates" ? "A real difference" : "Unresolved"}</td></tr>))}</Table>;
+    <tr key={c.arm + c.metric}><td>{ARMS[c.arm]}</td><td>{MEASURES[c.metric] ?? c.metric}</td><td>{signed(c.difference.mean, c.metric)}</td><td>{signed(c.difference.low, c.metric)} to {signed(c.difference.high, c.metric)}</td>
+      <td>{c.p_holm === null ? "not declared" : c.p_holm.toFixed(3)}</td>
+      <td className={c.verdict === "separates" ? "text-ok" : "text-soft"}>{c.verdict === "separates" ? "A real difference" : c.verdict === "exploratory" ? "Exploratory, not tested" : "Unresolved"}</td></tr>))}</Table>;
 }
 function Arms({ rows }: { rows: ArmRow[] }) {
   return <Table head={["Mode", "Runs", "Goal met", "Wasted", "Tokens", "Warden overhead", "List price", "Cached price", "Seconds", "Judged steps", "Cache hits", "Caught first by"]}>{rows.map((a) => (

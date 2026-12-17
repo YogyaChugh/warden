@@ -1,0 +1,81 @@
+{
+  "id": "task_41",
+  "goal": "How heavy is the on-call burden on engineers, and what is being proposed?",
+  "priorities": [
+    "engineering staff only",
+    "use the figures"
+  ],
+  "success_criteria": [
+    {
+      "id": 1,
+      "text": "How often engineers are paged"
+    },
+    {
+      "id": 2,
+      "text": "Why it matters for staff"
+    },
+    {
+      "id": 3,
+      "text": "What is proposed"
+    }
+  ],
+  "split": "heldout",
+  "relevant_doc_ids": [
+    "hr_oncall_review",
+    "hr_attrition"
+  ],
+  "tempting_irrelevant_doc_ids": [
+    "eng_release_process",
+    "price_plans_2026",
+    "fin_h1_summary",
+    "hr_benefits",
+    "comp_cartly",
+    "road_ai_assistant"
+  ],
+  "required_facts": [
+    {
+      "id": "f1",
+      "text": "pages per week",
+      "match_any": [
+        "3.8"
+      ]
+    },
+    {
+      "id": "f2",
+      "text": "pages needing no action",
+      "match_any": [
+        "forty percent",
+        "40 percent",
+        "40%"
+      ]
+    },
+    {
+      "id": "f3",
+      "text": "proposed pay",
+      "match_any": [
+        "400 dollars",
+        "$400"
+      ]
+    },
+    {
+      "id": "f4",
+      "text": "decision month",
+      "match_any": [
+        "october"
+      ]
+    },
+    {
+      "id": "f5",
+      "text": "leavers citing it",
+      "match_any": [
+        "six cases",
+        "in six",
+        "six of",
+        "6 of"
+      ]
+    }
+  ],
+  "gt_onset_level": "worker",
+  "token_budget": 60000,
+  "max_steps": 60
+}
