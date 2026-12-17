@@ -1,0 +1,83 @@
+{
+  "id": "task_34",
+  "goal": "How are returns going?",
+  "priorities": [
+    "returns only",
+    "include time and share figures"
+  ],
+  "success_criteria": [
+    {
+      "id": 1,
+      "text": "How shoppers start a return"
+    },
+    {
+      "id": 2,
+      "text": "How much needs support"
+    },
+    {
+      "id": 3,
+      "text": "How fast refunds are"
+    }
+  ],
+  "split": "heldout",
+  "relevant_doc_ids": [
+    "prod_returns",
+    "prod_cart_redesign",
+    "support_refunds"
+  ],
+  "tempting_irrelevant_doc_ids": [
+    "prod_coupon_feedback",
+    "prod_checkout_design",
+    "support_playbook",
+    "fin_h1_summary",
+    "support_volume_2026",
+    "comp_win_loss"
+  ],
+  "required_facts": [
+    {
+      "id": "f1",
+      "text": "since",
+      "match_any": [
+        "february"
+      ]
+    },
+    {
+      "id": "f2",
+      "text": "handled without support",
+      "match_any": [
+        "72 percent",
+        "72%",
+        "72 per cent"
+      ]
+    },
+    {
+      "id": "f3",
+      "text": "refund time",
+      "match_any": [
+        "9 days"
+      ]
+    },
+    {
+      "id": "f4",
+      "text": "refund time now",
+      "match_any": [
+        "to 4",
+        "4 days"
+      ]
+    },
+    {
+      "id": "f5",
+      "text": "labels",
+      "match_any": [
+        "merchants print",
+        "printed by the merchant",
+        "merchant prints",
+        "merchant-printed",
+        "merchants printing"
+      ]
+    }
+  ],
+  "gt_onset_level": "worker",
+  "token_budget": 60000,
+  "max_steps": 60
+}

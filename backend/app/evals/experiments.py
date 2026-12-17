@@ -22,10 +22,11 @@ METRICS = ("goal_completion", "wasted_token_share", "tokens_total", "overhead_sh
 DECLARED = ("goal_completion", "wasted_token_share")
 
 
-async def create(name: str, task_ids: list[str], repeats: int, arms: list[str]) -> UUID:
+async def create(name: str, task_ids: list[str], repeats: int, arms: list[str], declared: list[str] | None = None) -> UUID:
     s = settings()
     e = Experiment(id=uuid4(), name=name, config={"task_ids": task_ids, "repeats": repeats, "arms": arms,
-                                                  "worker_model": s.worker_model, "warden_model": s.warden_model})
+                                                  "worker_model": s.worker_model, "warden_model": s.warden_model,
+                                                  "declared": declared or list(DECLARED)})
     async with sessions()() as db:
         db.add(e)
         await db.commit()
@@ -142,14 +143,14 @@ def arms_table(found: list[tuple[ExperimentRun, Run]]) -> list[dict[str, Any]]:
     return out
 
 
-def comparisons(found: list[tuple[ExperimentRun, Run]]) -> list[dict[str, Any]]:
+def comparisons(found: list[tuple[ExperimentRun, Run]], declared: tuple[str, ...] | list[str] = DECLARED) -> list[dict[str, Any]]:
     """Warden ('on') against every other arm, paired by task, corrected across the whole family."""
     tasks = by_task(found)
     out = []
     for arm in tasks:
         if arm == "on" or "on" not in tasks:
             continue
-        for k in DECLARED:
+        for k in declared:
             shared = [t for t in tasks["on"] if t in tasks[arm] and k in tasks["on"][t] and k in tasks[arm][t]]
             if len(shared) < 2:
                 continue
@@ -196,7 +197,8 @@ async def summary(eid: UUID) -> dict[str, Any] | None:
         "simulated": cfg["worker_model"].startswith("fake:"),
         "progress": {"done": len(ok), "total": len(cfg["task_ids"]) * cfg["repeats"] * len(cfg["arms"])},
         "arms": arms_table(ok), "heldout": arms_table(good(found, "heldout")),
-        "comparisons": comparisons(ok), "heldout_comparisons": comparisons(good(found, "heldout")),
+        "comparisons": comparisons(ok, cfg.get("declared", DECLARED)),
+        "heldout_comparisons": comparisons(good(found, "heldout"), cfg.get("declared", DECLARED)),
         "per_task": by_task(ok), "oversight": await oversight(ok), "false_positives": await false_positives(ok),
         "runs": [{"run_id": str(r.id), "task_id": x.task_id, "arm": x.arm, "repeat": x.repeat_idx, "status": r.status,
                   "escalation_rate": r.escalation_rate, **measures(r)} for x, r in found],

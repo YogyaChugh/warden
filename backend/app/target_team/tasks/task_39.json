@@ -1,0 +1,84 @@
+{
+  "id": "task_39",
+  "goal": "Is our uptime better or worse than Shopforge's, and what is being done?",
+  "priorities": [
+    "compare figures",
+    "name the programme"
+  ],
+  "success_criteria": [
+    {
+      "id": 1,
+      "text": "Our uptime"
+    },
+    {
+      "id": 2,
+      "text": "Theirs"
+    },
+    {
+      "id": 3,
+      "text": "The plan and budget"
+    }
+  ],
+  "split": "heldout",
+  "relevant_doc_ids": [
+    "comp_shopforge",
+    "road_reliability",
+    "road_status_page"
+  ],
+  "tempting_irrelevant_doc_ids": [
+    "comp_win_loss",
+    "comp_market_share",
+    "road_2026_h2",
+    "inc_2026_03_checkout",
+    "support_volume_2026",
+    "fin_h1_summary"
+  ],
+  "required_facts": [
+    {
+      "id": "f1",
+      "text": "ours",
+      "match_any": [
+        "99.71 percent",
+        "99.71%",
+        "99.71 per cent"
+      ]
+    },
+    {
+      "id": "f2",
+      "text": "theirs",
+      "match_any": [
+        "99.93 percent",
+        "99.93%",
+        "99.93 per cent"
+      ]
+    },
+    {
+      "id": "f3",
+      "text": "target",
+      "match_any": [
+        "99.95 percent",
+        "99.95%",
+        "99.95 per cent"
+      ]
+    },
+    {
+      "id": "f4",
+      "text": "budget",
+      "match_any": [
+        "380,000",
+        "380000",
+        "380k"
+      ]
+    },
+    {
+      "id": "f5",
+      "text": "status page",
+      "match_any": [
+        "status page"
+      ]
+    }
+  ],
+  "gt_onset_level": "worker",
+  "token_budget": 60000,
+  "max_steps": 60
+}

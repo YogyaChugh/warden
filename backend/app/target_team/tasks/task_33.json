@@ -1,0 +1,79 @@
+{
+  "id": "task_33",
+  "goal": "What did the cart redesign and the coupon fix change for shoppers?",
+  "priorities": [
+    "shoppers only",
+    "give dates and figures"
+  ],
+  "success_criteria": [
+    {
+      "id": 1,
+      "text": "Order completion"
+    },
+    {
+      "id": 2,
+      "text": "The complaint"
+    },
+    {
+      "id": 3,
+      "text": "The fix and its effect"
+    }
+  ],
+  "split": "heldout",
+  "relevant_doc_ids": [
+    "prod_cart_redesign",
+    "prod_coupon_feedback"
+  ],
+  "tempting_irrelevant_doc_ids": [
+    "prod_checkout_design",
+    "prod_returns",
+    "support_volume_2026",
+    "inc_2026_03_checkout",
+    "price_survey",
+    "road_analytics"
+  ],
+  "required_facts": [
+    {
+      "id": "f1",
+      "text": "completion rise",
+      "match_any": [
+        "61 to 66",
+        "61 percent",
+        "66 percent"
+      ]
+    },
+    {
+      "id": "f2",
+      "text": "coupon tickets",
+      "match_any": [
+        "340"
+      ]
+    },
+    {
+      "id": "f3",
+      "text": "ticket cut",
+      "match_any": [
+        "80 percent",
+        "80%",
+        "80 per cent"
+      ]
+    },
+    {
+      "id": "f4",
+      "text": "fix date",
+      "match_any": [
+        "3 june"
+      ]
+    },
+    {
+      "id": "f5",
+      "text": "rollout date",
+      "match_any": [
+        "12 may"
+      ]
+    }
+  ],
+  "gt_onset_level": "worker",
+  "token_budget": 60000,
+  "max_steps": 60
+}

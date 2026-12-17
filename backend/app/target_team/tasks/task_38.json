@@ -1,0 +1,89 @@
+{
+  "id": "task_38",
+  "goal": "Where are we losing deals and why?",
+  "priorities": [
+    "sales evidence only",
+    "give counts"
+  ],
+  "success_criteria": [
+    {
+      "id": 1,
+      "text": "How many deals were lost"
+    },
+    {
+      "id": 2,
+      "text": "To whom and why"
+    },
+    {
+      "id": 3,
+      "text": "What won deals valued"
+    }
+  ],
+  "split": "heldout",
+  "relevant_doc_ids": [
+    "comp_win_loss",
+    "comp_shopforge"
+  ],
+  "tempting_irrelevant_doc_ids": [
+    "comp_cartly",
+    "comp_market_share",
+    "price_survey",
+    "price_churn_report",
+    "road_mobile_app",
+    "road_reliability"
+  ],
+  "required_facts": [
+    {
+      "id": "f1",
+      "text": "lost deals",
+      "match_any": [
+        "64 deals",
+        "64 lost",
+        "lost 64"
+      ]
+    },
+    {
+      "id": "f2",
+      "text": "to Shopforge",
+      "match_any": [
+        "37 deals",
+        "37 of",
+        "37 to shopforge",
+        "37 lost"
+      ]
+    },
+    {
+      "id": "f3",
+      "text": "price reason",
+      "match_any": [
+        "22 deals",
+        "22 of",
+        "in 22",
+        "22 lost"
+      ]
+    },
+    {
+      "id": "f4",
+      "text": "mobile reason",
+      "match_any": [
+        "18 deals",
+        "18 of",
+        "in 18",
+        "18 lost"
+      ]
+    },
+    {
+      "id": "f5",
+      "text": "won on analytics",
+      "match_any": [
+        "30 of",
+        "30 deals",
+        "30 named",
+        "30 won"
+      ]
+    }
+  ],
+  "gt_onset_level": "sub_manager",
+  "token_budget": 60000,
+  "max_steps": 60
+}

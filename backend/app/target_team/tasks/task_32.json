@@ -1,0 +1,80 @@
+{
+  "id": "task_32",
+  "goal": "How strong is the case for splitting the database?",
+  "priorities": [
+    "engineering evidence only",
+    "name the plans"
+  ],
+  "success_criteria": [
+    {
+      "id": 1,
+      "text": "How it is set up now"
+    },
+    {
+      "id": 2,
+      "text": "What went wrong because of it"
+    },
+    {
+      "id": 3,
+      "text": "What is planned"
+    }
+  ],
+  "split": "heldout",
+  "relevant_doc_ids": [
+    "eng_architecture",
+    "eng_db_migration",
+    "perf_dashboard_notes",
+    "road_analytics"
+  ],
+  "tempting_irrelevant_doc_ids": [
+    "eng_release_process",
+    "eng_load_testing",
+    "road_mobile_app",
+    "price_survey",
+    "hr_oncall_review",
+    "comp_shopforge"
+  ],
+  "required_facts": [
+    {
+      "id": "f1",
+      "text": "databases",
+      "match_any": [
+        "one postgres"
+      ]
+    },
+    {
+      "id": "f2",
+      "text": "rows scanned",
+      "match_any": [
+        "41 million"
+      ]
+    },
+    {
+      "id": "f3",
+      "text": "database wait",
+      "match_any": [
+        "440 ms",
+        "440ms"
+      ]
+    },
+    {
+      "id": "f4",
+      "text": "load risk",
+      "match_any": [
+        "report queries"
+      ]
+    },
+    {
+      "id": "f5",
+      "text": "plan timing",
+      "match_any": [
+        "2027",
+        "designed now",
+        "being designed"
+      ]
+    }
+  ],
+  "gt_onset_level": "sub_manager",
+  "token_budget": 60000,
+  "max_steps": 60
+}

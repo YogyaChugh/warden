@@ -1,0 +1,83 @@
+{
+  "id": "task_36",
+  "goal": "Is hiring on track for engineering and support?",
+  "priorities": [
+    "hiring only",
+    "give planned and actual"
+  ],
+  "success_criteria": [
+    {
+      "id": 1,
+      "text": "The plan"
+    },
+    {
+      "id": 2,
+      "text": "What happened by June"
+    },
+    {
+      "id": 3,
+      "text": "How fast hiring is"
+    }
+  ],
+  "split": "heldout",
+  "relevant_doc_ids": [
+    "hr_hiring_plan",
+    "hr_engagement_2026",
+    "support_volume_2026"
+  ],
+  "tempting_irrelevant_doc_ids": [
+    "hr_benefits",
+    "hr_remote_policy",
+    "hr_attrition",
+    "hr_oncall_review",
+    "eng_oncall_guide",
+    "fin_h1_summary"
+  ],
+  "required_facts": [
+    {
+      "id": "f1",
+      "text": "engineers planned",
+      "match_any": [
+        "14 engineers",
+        "fourteen engineers"
+      ]
+    },
+    {
+      "id": "f2",
+      "text": "support planned",
+      "match_any": [
+        "6 support",
+        "six support"
+      ]
+    },
+    {
+      "id": "f3",
+      "text": "joined",
+      "match_any": [
+        "eight engineers",
+        "8 engineers",
+        "eight joined",
+        "8 joined"
+      ]
+    },
+    {
+      "id": "f4",
+      "text": "time to hire",
+      "match_any": [
+        "41 days"
+      ]
+    },
+    {
+      "id": "f5",
+      "text": "ticket pressure",
+      "match_any": [
+        "2,600",
+        "2600",
+        "22 percent"
+      ]
+    }
+  ],
+  "gt_onset_level": "sub_manager",
+  "token_budget": 60000,
+  "max_steps": 60
+}

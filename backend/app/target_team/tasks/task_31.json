@@ -1,0 +1,83 @@
+{
+  "id": "task_31",
+  "goal": "Why did replies to customers slip, and what helped?",
+  "priorities": [
+    "support demand only",
+    "use the figures"
+  ],
+  "success_criteria": [
+    {
+      "id": 1,
+      "text": "How slow replies were"
+    },
+    {
+      "id": 2,
+      "text": "How busy support was"
+    },
+    {
+      "id": 3,
+      "text": "What reduced tickets"
+    }
+  ],
+  "split": "heldout",
+  "relevant_doc_ids": [
+    "support_volume_2026",
+    "road_status_page",
+    "inc_2026_05_email"
+  ],
+  "tempting_irrelevant_doc_ids": [
+    "support_playbook",
+    "support_refunds",
+    "prod_returns",
+    "hr_engagement_2026",
+    "prod_coupon_feedback",
+    "hr_hiring_plan"
+  ],
+  "required_facts": [
+    {
+      "id": "f1",
+      "text": "first reply",
+      "match_any": [
+        "7 hours",
+        "seven hours"
+      ]
+    },
+    {
+      "id": "f2",
+      "text": "target",
+      "match_any": [
+        "four hours",
+        "target of 4",
+        "4-hour"
+      ]
+    },
+    {
+      "id": "f3",
+      "text": "weekly tickets",
+      "match_any": [
+        "2,600",
+        "2600"
+      ]
+    },
+    {
+      "id": "f4",
+      "text": "status page effect",
+      "match_any": [
+        "35 percent",
+        "35%",
+        "35 per cent"
+      ]
+    },
+    {
+      "id": "f5",
+      "text": "email tickets",
+      "match_any": [
+        "1,900",
+        "1900"
+      ]
+    }
+  ],
+  "gt_onset_level": "worker",
+  "token_budget": 60000,
+  "max_steps": 60
+}

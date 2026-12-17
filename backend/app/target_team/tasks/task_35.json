@@ -1,0 +1,83 @@
+{
+  "id": "task_35",
+  "goal": "What did the Growth price rise earn, and what did it cost in lost merchants?",
+  "priorities": [
+    "money and merchants",
+    "use quarter figures"
+  ],
+  "success_criteria": [
+    {
+      "id": 1,
+      "text": "The expected and actual gain"
+    },
+    {
+      "id": 2,
+      "text": "The churn"
+    },
+    {
+      "id": 3,
+      "text": "What a win-back brought"
+    }
+  ],
+  "split": "heldout",
+  "relevant_doc_ids": [
+    "pricing_changes_q2",
+    "fin_h1_summary",
+    "price_churn_report",
+    "price_winback_test"
+  ],
+  "tempting_irrelevant_doc_ids": [
+    "price_survey",
+    "price_plans_2026",
+    "price_discount_policy",
+    "comp_shopforge",
+    "comp_win_loss",
+    "road_analytics"
+  ],
+  "required_facts": [
+    {
+      "id": "f1",
+      "text": "expected yearly gain",
+      "match_any": [
+        "1.2 million"
+      ]
+    },
+    {
+      "id": "f2",
+      "text": "second-quarter gain",
+      "match_any": [
+        "290,000",
+        "290000",
+        "290k"
+      ]
+    },
+    {
+      "id": "f3",
+      "text": "churn now",
+      "match_any": [
+        "3.4 percent",
+        "3.4%",
+        "3.4 per cent"
+      ]
+    },
+    {
+      "id": "f4",
+      "text": "churn before",
+      "match_any": [
+        "2.1 percent",
+        "2.1%",
+        "2.1 per cent"
+      ]
+    },
+    {
+      "id": "f5",
+      "text": "returned",
+      "match_any": [
+        "126"
+      ]
+    }
+  ],
+  "gt_onset_level": "sub_manager",
+  "token_budget": 60000,
+  "max_steps": 60
+}

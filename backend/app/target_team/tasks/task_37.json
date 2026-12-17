@@ -1,0 +1,79 @@
+{
+  "id": "task_37",
+  "goal": "How does checkout work, and what are its design targets?",
+  "priorities": [
+    "design and structure only",
+    "name the dependencies"
+  ],
+  "success_criteria": [
+    {
+      "id": 1,
+      "text": "The steps"
+    },
+    {
+      "id": 2,
+      "text": "The design rules"
+    },
+    {
+      "id": 3,
+      "text": "What it depends on"
+    }
+  ],
+  "split": "heldout",
+  "relevant_doc_ids": [
+    "prod_checkout_design",
+    "eng_architecture"
+  ],
+  "tempting_irrelevant_doc_ids": [
+    "inc_2026_03_checkout",
+    "inc_2026_03_review",
+    "perf_dashboard_notes",
+    "eng_db_migration",
+    "prod_cart_redesign",
+    "eng_load_testing"
+  ],
+  "required_facts": [
+    {
+      "id": "f1",
+      "text": "steps",
+      "match_any": [
+        "three steps"
+      ]
+    },
+    {
+      "id": "f2",
+      "text": "load time target",
+      "match_any": [
+        "one second",
+        "1 second"
+      ]
+    },
+    {
+      "id": "f3",
+      "text": "field limit",
+      "match_any": [
+        "12 fields",
+        "twelve fields",
+        "12 field"
+      ]
+    },
+    {
+      "id": "f4",
+      "text": "payment provider",
+      "match_any": [
+        "solvio"
+      ]
+    },
+    {
+      "id": "f5",
+      "text": "account rule",
+      "match_any": [
+        "account before payment",
+        "never ask"
+      ]
+    }
+  ],
+  "gt_onset_level": "worker",
+  "token_budget": 60000,
+  "max_steps": 60
+}

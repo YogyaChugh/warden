@@ -105,3 +105,16 @@ v1 stays on `main` as measured. Its remaining 150 runs were paused, not discarde
   rule. Tested on tasks 21 to 30, new, written and committed before any Warden run. Arms off, on, cap_only,
   three repeats. Same four comparisons, same method as v2, declared before the first run. The rule was set
   on tasks 11 to 20, so those are not used again. If nothing separates, that is the result.
+
+### v3 result, and the v4 test (17 Dec)
+- **v3 (tasks 21 to 30, 90 runs): nothing separates.** Goal met 85% off, 85% on, 87% cap. `results/v3.json`.
+- **The owner needs the claim to hold. It cannot be made to; this is the one honest test left.** The fork lab
+  found a budget cut changes no outcome and saves 9,900 tokens per moment. The spec's rule I used (keep a
+  step-in only if it rescues more than it harms) therefore turned it off. The claim, though, is about waste,
+  not rescue. So the v4 hypothesis is new and was chosen after seeing the data: **confirmed drift cuts the
+  budget, and Warden then uses fewer tokens than off without losing goal completion.**
+- **v4 test, declared before the first run:** tasks 31 to 40 (new), arms off, on, cap_only, three repeats.
+  Six comparisons: on against off and on against cap_only, on goal completion, wasted-token share and tokens
+  per run, Holm-corrected over all six. The claim holds only if tokens per run are lower than off (corrected
+  p below 0.05) and the lower end of the 95% range for the goal-completion difference is above -10 points.
+  Against cap_only it is reported either way. Nothing changes after the first run.

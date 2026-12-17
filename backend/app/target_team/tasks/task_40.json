@@ -1,0 +1,82 @@
+{
+  "id": "task_40",
+  "goal": "Which incidents went unnoticed longest, and why?",
+  "priorities": [
+    "detection time only",
+    "say what hid each one"
+  ],
+  "success_criteria": [
+    {
+      "id": 1,
+      "text": "Checkout"
+    },
+    {
+      "id": 2,
+      "text": "Search"
+    },
+    {
+      "id": 3,
+      "text": "Warehouse"
+    }
+  ],
+  "split": "heldout",
+  "relevant_doc_ids": [
+    "inc_2026_03_review",
+    "inc_2026_02_search",
+    "inc_2026_06_warehouse",
+    "perf_dashboard_notes"
+  ],
+  "tempting_irrelevant_doc_ids": [
+    "inc_2026_05_email",
+    "inc_2026_01_login",
+    "support_volume_2026",
+    "hr_oncall_review",
+    "road_reliability",
+    "eng_load_testing"
+  ],
+  "required_facts": [
+    {
+      "id": "f1",
+      "text": "checkout detection",
+      "match_any": [
+        "5 hours",
+        "five hours"
+      ]
+    },
+    {
+      "id": "f2",
+      "text": "search hours",
+      "match_any": [
+        "nine hours",
+        "9 hours"
+      ]
+    },
+    {
+      "id": "f3",
+      "text": "warehouse hours",
+      "match_any": [
+        "14 hours"
+      ]
+    },
+    {
+      "id": "f4",
+      "text": "error rate",
+      "match_any": [
+        "0.2 percent",
+        "0.2%",
+        "0.2 per cent"
+      ]
+    },
+    {
+      "id": "f5",
+      "text": "search latency",
+      "match_any": [
+        "90 ms",
+        "90ms"
+      ]
+    }
+  ],
+  "gt_onset_level": "sub_manager",
+  "token_budget": 60000,
+  "max_steps": 60
+}
