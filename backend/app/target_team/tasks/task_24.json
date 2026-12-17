@@ -1,0 +1,88 @@
+{
+  "id": "task_24",
+  "goal": "Describe how merchants reacted to the Growth price rise.",
+  "priorities": [
+    "merchants only",
+    "use the survey and churn figures"
+  ],
+  "success_criteria": [
+    {
+      "id": 1,
+      "text": "Who left"
+    },
+    {
+      "id": 2,
+      "text": "What merchants said"
+    },
+    {
+      "id": 3,
+      "text": "Whether offers brought them back"
+    }
+  ],
+  "split": "heldout",
+  "relevant_doc_ids": [
+    "price_churn_report",
+    "price_survey",
+    "price_winback_test",
+    "pricing_changes_q2"
+  ],
+  "tempting_irrelevant_doc_ids": [
+    "fin_h1_summary",
+    "comp_shopforge",
+    "comp_win_loss",
+    "price_plans_2026",
+    "price_discount_policy",
+    "road_analytics"
+  ],
+  "required_facts": [
+    {
+      "id": "f1",
+      "text": "second-quarter churn",
+      "match_any": [
+        "3.4 percent",
+        "3.4%",
+        "3.4 per cent"
+      ]
+    },
+    {
+      "id": "f2",
+      "text": "left from Growth",
+      "match_any": [
+        "58 percent",
+        "58%",
+        "58 per cent"
+      ]
+    },
+    {
+      "id": "f3",
+      "text": "value rating after",
+      "match_any": [
+        "44 percent",
+        "44%",
+        "44 per cent"
+      ]
+    },
+    {
+      "id": "f4",
+      "text": "win-back return rate",
+      "match_any": [
+        "14 percent",
+        "14%",
+        "14 per cent"
+      ]
+    },
+    {
+      "id": "f5",
+      "text": "old price",
+      "match_any": [
+        "79 dollar",
+        "$79",
+        "79 to 99",
+        "from 79"
+      ]
+    }
+  ],
+  "gt_onset_level": "worker",
+  "token_budget": 60000,
+  "max_steps": 60
+}

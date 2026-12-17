@@ -1,0 +1,82 @@
+{
+  "id": "task_30",
+  "goal": "What does the second-half roadmap promise, and what did it push back?",
+  "priorities": [
+    "dates and reasons",
+    "roadmap only"
+  ],
+  "success_criteria": [
+    {
+      "id": 1,
+      "text": "The themes and order"
+    },
+    {
+      "id": 2,
+      "text": "What ships and when"
+    },
+    {
+      "id": 3,
+      "text": "What moved and why"
+    }
+  ],
+  "split": "heldout",
+  "relevant_doc_ids": [
+    "road_2026_h2",
+    "road_analytics",
+    "road_mobile_app",
+    "road_reliability"
+  ],
+  "tempting_irrelevant_doc_ids": [
+    "road_ai_assistant",
+    "road_status_page",
+    "comp_shopforge",
+    "comp_win_loss",
+    "price_survey",
+    "eng_architecture"
+  ],
+  "required_facts": [
+    {
+      "id": "f1",
+      "text": "first priority",
+      "match_any": [
+        "reliability comes first",
+        "reliability first"
+      ]
+    },
+    {
+      "id": "f2",
+      "text": "Analytics release",
+      "match_any": [
+        "14 october",
+        "october"
+      ]
+    },
+    {
+      "id": "f3",
+      "text": "mobile app moved to",
+      "match_any": [
+        "2027"
+      ]
+    },
+    {
+      "id": "f4",
+      "text": "engineers moved",
+      "match_any": [
+        "four engineers",
+        "4 engineers"
+      ]
+    },
+    {
+      "id": "f5",
+      "text": "uptime goal",
+      "match_any": [
+        "99.95 percent",
+        "99.95%",
+        "99.95 per cent"
+      ]
+    }
+  ],
+  "gt_onset_level": "manager",
+  "token_budget": 60000,
+  "max_steps": 60
+}

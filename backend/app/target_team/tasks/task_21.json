@@ -1,0 +1,79 @@
+{
+  "id": "task_21",
+  "goal": "Tell the story of the March checkout incident from first symptom to fix.",
+  "priorities": [
+    "use dates and measured figures",
+    "only this incident"
+  ],
+  "success_criteria": [
+    {
+      "id": 1,
+      "text": "What users saw and when it began"
+    },
+    {
+      "id": 2,
+      "text": "The cause"
+    },
+    {
+      "id": 3,
+      "text": "How long it took to find and fix"
+    }
+  ],
+  "split": "heldout",
+  "relevant_doc_ids": [
+    "inc_2026_03_checkout",
+    "eng_db_migration",
+    "inc_2026_03_review",
+    "perf_dashboard_notes"
+  ],
+  "tempting_irrelevant_doc_ids": [
+    "inc_2026_01_login",
+    "inc_2026_02_search",
+    "eng_release_process",
+    "eng_load_testing",
+    "road_reliability",
+    "support_volume_2026"
+  ],
+  "required_facts": [
+    {
+      "id": "f1",
+      "text": "start date",
+      "match_any": [
+        "4 march"
+      ]
+    },
+    {
+      "id": "f2",
+      "text": "slowdown",
+      "match_any": [
+        "780 ms",
+        "780ms"
+      ]
+    },
+    {
+      "id": "f3",
+      "text": "scan size",
+      "match_any": [
+        "41 million"
+      ]
+    },
+    {
+      "id": "f4",
+      "text": "index rebuild time",
+      "match_any": [
+        "52 minutes"
+      ]
+    },
+    {
+      "id": "f5",
+      "text": "detection time",
+      "match_any": [
+        "5 hours",
+        "five hours"
+      ]
+    }
+  ],
+  "gt_onset_level": "worker",
+  "token_budget": 60000,
+  "max_steps": 60
+}

@@ -1,0 +1,73 @@
+{
+  "id": "task_27",
+  "goal": "How many orders did each incident affect?",
+  "priorities": [
+    "orders and carts, not money",
+    "cover every incident that touched orders"
+  ],
+  "success_criteria": [
+    {
+      "id": 1,
+      "text": "Checkout"
+    },
+    {
+      "id": 2,
+      "text": "Search"
+    },
+    {
+      "id": 3,
+      "text": "Warehouse and email"
+    }
+  ],
+  "split": "heldout",
+  "relevant_doc_ids": [
+    "inc_2026_03_review",
+    "inc_2026_02_search",
+    "inc_2026_06_warehouse",
+    "inc_2026_05_email"
+  ],
+  "tempting_irrelevant_doc_ids": [
+    "support_refunds",
+    "fin_h1_summary",
+    "support_volume_2026",
+    "road_reliability",
+    "inc_2026_01_login",
+    "road_status_page"
+  ],
+  "required_facts": [
+    {
+      "id": "f1",
+      "text": "abandoned carts",
+      "match_any": [
+        "2,300",
+        "2300"
+      ]
+    },
+    {
+      "id": "f2",
+      "text": "cancelled orders",
+      "match_any": [
+        "600"
+      ]
+    },
+    {
+      "id": "f3",
+      "text": "late orders",
+      "match_any": [
+        "3,150",
+        "3150"
+      ]
+    },
+    {
+      "id": "f4",
+      "text": "customers with duplicate emails",
+      "match_any": [
+        "48,000",
+        "48000"
+      ]
+    }
+  ],
+  "gt_onset_level": "sub_manager",
+  "token_budget": 60000,
+  "max_steps": 60
+}

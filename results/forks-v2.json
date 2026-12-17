@@ -1,0 +1,118 @@
+[
+ {
+  "type": "cut_budget",
+  "forks": 6,
+  "pairs": 18,
+  "rescue": 0,
+  "harm": 0,
+  "no_change": 18,
+  "rescue_rate": 0.0,
+  "harm_rate": 0.0,
+  "net": 0.0,
+  "net_low": 0.0,
+  "net_high": 0.0,
+  "waste_difference": {
+   "mean": -0.02641305239601124,
+   "low": -0.05852220601544462,
+   "high": 0.004515759583604066
+  },
+  "token_difference": {
+   "mean": -9912.333333333334,
+   "low": -13682.444444444445,
+   "high": -6242.777777777777
+  },
+  "goal_difference": {
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "keep": false
+ },
+ {
+  "type": "force_replan",
+  "forks": 6,
+  "pairs": 18,
+  "rescue": 3,
+  "harm": 1,
+  "no_change": 14,
+  "rescue_rate": 0.16666666666666666,
+  "harm_rate": 0.05555555555555555,
+  "net": 0.1111111111111111,
+  "net_low": 0.0,
+  "net_high": 0.2222222222222222,
+  "waste_difference": {
+   "mean": -0.03890242438735176,
+   "low": -0.08947416932155848,
+   "high": -0.001987915653277685
+  },
+  "token_difference": {
+   "mean": 2779.4444444444443,
+   "low": -1369.3333333333333,
+   "high": 6963.888888888889
+  },
+  "goal_difference": {
+   "mean": 6.1679056923619804e-18,
+   "low": -0.05555555555555555,
+   "high": 0.05555555555555558
+  },
+  "keep": true
+ },
+ {
+  "type": "rollback_retry",
+  "forks": 6,
+  "pairs": 18,
+  "rescue": 2,
+  "harm": 5,
+  "no_change": 11,
+  "rescue_rate": 0.1111111111111111,
+  "harm_rate": 0.2777777777777778,
+  "net": -0.16666666666666666,
+  "net_low": -0.5555555555555556,
+  "net_high": 0.1111111111111111,
+  "waste_difference": {
+   "mean": -0.008252246825628855,
+   "low": -0.09803892915587879,
+   "high": 0.06484154776656104
+  },
+  "token_difference": {
+   "mean": 5366.944444444444,
+   "low": 1554.0,
+   "high": 9740.111111111111
+  },
+  "goal_difference": {
+   "mean": -0.03333333333333335,
+   "low": -0.11111111111111113,
+   "high": 0.03333333333333334
+  },
+  "keep": false
+ },
+ {
+  "type": "warn",
+  "forks": 6,
+  "pairs": 18,
+  "rescue": 2,
+  "harm": 2,
+  "no_change": 14,
+  "rescue_rate": 0.1111111111111111,
+  "harm_rate": 0.1111111111111111,
+  "net": 0.0,
+  "net_low": -0.16666666666666666,
+  "net_high": 0.16666666666666666,
+  "waste_difference": {
+   "mean": -0.008841399338047468,
+   "low": -0.026280578157365037,
+   "high": 0.007856752469667893
+  },
+  "token_difference": {
+   "mean": 1464.3333333333333,
+   "low": -940.8888888888889,
+   "high": 4140.555555555556
+  },
+  "goal_difference": {
+   "mean": 0.022222222222222216,
+   "low": -0.03333333333333335,
+   "high": 0.07777777777777778
+  },
+  "keep": false
+ }
+]

@@ -1,0 +1,79 @@
+{
+  "id": "task_26",
+  "goal": "How do releases work, and what stops a bad one reaching customers?",
+  "priorities": [
+    "releases only",
+    "give the numbers"
+  ],
+  "success_criteria": [
+    {
+      "id": 1,
+      "text": "How often and who approves"
+    },
+    {
+      "id": 2,
+      "text": "What tests apply"
+    },
+    {
+      "id": 3,
+      "text": "How fast a bad one is undone"
+    }
+  ],
+  "split": "heldout",
+  "relevant_doc_ids": [
+    "eng_release_process",
+    "eng_load_testing"
+  ],
+  "tempting_irrelevant_doc_ids": [
+    "eng_architecture",
+    "eng_db_migration",
+    "eng_oncall_guide",
+    "road_reliability",
+    "inc_2026_03_checkout",
+    "hr_oncall_review"
+  ],
+  "required_facts": [
+    {
+      "id": "f1",
+      "text": "releases in a year",
+      "match_any": [
+        "47"
+      ]
+    },
+    {
+      "id": "f2",
+      "text": "rollbacks",
+      "match_any": [
+        "five rollbacks",
+        "5 rollbacks",
+        "five"
+      ]
+    },
+    {
+      "id": "f3",
+      "text": "rollback time",
+      "match_any": [
+        "6 minutes",
+        "six minutes"
+      ]
+    },
+    {
+      "id": "f4",
+      "text": "latency limit",
+      "match_any": [
+        "400 ms",
+        "400ms"
+      ]
+    },
+    {
+      "id": "f5",
+      "text": "test length",
+      "match_any": [
+        "45 minutes"
+      ]
+    }
+  ],
+  "gt_onset_level": "worker",
+  "token_budget": 60000,
+  "max_steps": 60
+}

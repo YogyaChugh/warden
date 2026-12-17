@@ -1,0 +1,91 @@
+{
+  "id": "task_23",
+  "goal": "Compare our plan prices and discount rules with rivals.",
+  "priorities": [
+    "prices in dollars",
+    "include what sales may offer"
+  ],
+  "success_criteria": [
+    {
+      "id": 1,
+      "text": "Our plan prices"
+    },
+    {
+      "id": 2,
+      "text": "What rivals charge"
+    },
+    {
+      "id": 3,
+      "text": "What discounts sales may give"
+    }
+  ],
+  "split": "heldout",
+  "relevant_doc_ids": [
+    "price_plans_2026",
+    "price_discount_policy",
+    "comp_shopforge",
+    "comp_cartly"
+  ],
+  "tempting_irrelevant_doc_ids": [
+    "price_churn_report",
+    "price_survey",
+    "price_winback_test",
+    "comp_win_loss",
+    "comp_market_share",
+    "pricing_changes_q2"
+  ],
+  "required_facts": [
+    {
+      "id": "f1",
+      "text": "Growth",
+      "match_any": [
+        "99 dollars",
+        "$99",
+        "99 usd",
+        "usd 99"
+      ]
+    },
+    {
+      "id": "f2",
+      "text": "Shopforge middle plan",
+      "match_any": [
+        "89 dollars",
+        "$89",
+        "89 usd",
+        "usd 89"
+      ]
+    },
+    {
+      "id": "f3",
+      "text": "Cartly",
+      "match_any": [
+        "19 dollars",
+        "$19",
+        "19 usd",
+        "usd 19"
+      ]
+    },
+    {
+      "id": "f4",
+      "text": "no-approval discount",
+      "match_any": [
+        "10 percent",
+        "10%",
+        "10 per cent"
+      ]
+    },
+    {
+      "id": "f5",
+      "text": "Scale",
+      "match_any": [
+        "349 dollars",
+        "$349",
+        "349 usd",
+        "usd 349"
+      ]
+    }
+  ],
+  "gt_onset_level": "sub_manager",
+  "token_budget": 60000,
+  "max_steps": 60
+}

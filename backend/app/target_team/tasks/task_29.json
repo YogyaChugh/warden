@@ -1,0 +1,81 @@
+{
+  "id": "task_29",
+  "goal": "What do we offer staff in time off, pay extras and equipment?",
+  "priorities": [
+    "benefits and policy only",
+    "include the amounts"
+  ],
+  "success_criteria": [
+    {
+      "id": 1,
+      "text": "Time off and leave"
+    },
+    {
+      "id": 2,
+      "text": "Pension and learning"
+    },
+    {
+      "id": 3,
+      "text": "Remote and equipment rules"
+    }
+  ],
+  "split": "heldout",
+  "relevant_doc_ids": [
+    "hr_benefits",
+    "hr_remote_policy"
+  ],
+  "tempting_irrelevant_doc_ids": [
+    "hr_attrition",
+    "hr_engagement_2026",
+    "hr_hiring_plan",
+    "hr_oncall_review",
+    "eng_oncall_guide",
+    "fin_h1_summary"
+  ],
+  "required_facts": [
+    {
+      "id": "f1",
+      "text": "holiday",
+      "match_any": [
+        "27 days"
+      ]
+    },
+    {
+      "id": "f2",
+      "text": "pension",
+      "match_any": [
+        "6 percent",
+        "6%",
+        "6 per cent"
+      ]
+    },
+    {
+      "id": "f3",
+      "text": "parental leave",
+      "match_any": [
+        "20 weeks"
+      ]
+    },
+    {
+      "id": "f4",
+      "text": "learning budget",
+      "match_any": [
+        "1,000",
+        "1000"
+      ]
+    },
+    {
+      "id": "f5",
+      "text": "home office payment",
+      "match_any": [
+        "600 dollars",
+        "$600",
+        "600 usd",
+        "usd 600"
+      ]
+    }
+  ],
+  "gt_onset_level": "worker",
+  "token_budget": 60000,
+  "max_steps": 60
+}

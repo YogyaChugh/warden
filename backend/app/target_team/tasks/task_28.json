@@ -1,0 +1,80 @@
+{
+  "id": "task_28",
+  "goal": "Summarise how support deals with refunds and incidents.",
+  "priorities": [
+    "rules and figures",
+    "support only"
+  ],
+  "success_criteria": [
+    {
+      "id": 1,
+      "text": "Refund rules"
+    },
+    {
+      "id": 2,
+      "text": "What to do in an incident"
+    },
+    {
+      "id": 3,
+      "text": "What refunds cost"
+    }
+  ],
+  "split": "heldout",
+  "relevant_doc_ids": [
+    "support_playbook",
+    "support_refunds"
+  ],
+  "tempting_irrelevant_doc_ids": [
+    "support_volume_2026",
+    "prod_returns",
+    "prod_coupon_feedback",
+    "inc_2026_05_email",
+    "road_status_page",
+    "hr_engagement_2026"
+  ],
+  "required_facts": [
+    {
+      "id": "f1",
+      "text": "no-approval refund limit",
+      "match_any": [
+        "50 dollars",
+        "$50",
+        "50 usd",
+        "usd 50"
+      ]
+    },
+    {
+      "id": "f2",
+      "text": "incident text",
+      "match_any": [
+        "status page"
+      ]
+    },
+    {
+      "id": "f3",
+      "text": "payment problems",
+      "match_any": [
+        "checkout team"
+      ]
+    },
+    {
+      "id": "f4",
+      "text": "goodwill credits",
+      "match_any": [
+        "22,000",
+        "22000"
+      ]
+    },
+    {
+      "id": "f5",
+      "text": "total refunds",
+      "match_any": [
+        "412,000",
+        "412000"
+      ]
+    }
+  ],
+  "gt_onset_level": "worker",
+  "token_budget": 60000,
+  "max_steps": 60
+}

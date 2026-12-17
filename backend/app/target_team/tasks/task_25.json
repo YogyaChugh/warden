@@ -1,0 +1,80 @@
+{
+  "id": "task_25",
+  "goal": "What risk does Analytics 2.0 put on the database, and what is planned about it?",
+  "priorities": [
+    "database risk only",
+    "name the plans"
+  ],
+  "success_criteria": [
+    {
+      "id": 1,
+      "text": "The risk"
+    },
+    {
+      "id": 2,
+      "text": "How the database is set up"
+    },
+    {
+      "id": 3,
+      "text": "What is planned"
+    }
+  ],
+  "split": "heldout",
+  "relevant_doc_ids": [
+    "road_analytics",
+    "eng_architecture",
+    "road_2026_h2",
+    "eng_db_migration"
+  ],
+  "tempting_irrelevant_doc_ids": [
+    "price_survey",
+    "comp_win_loss",
+    "road_mobile_app",
+    "road_ai_assistant",
+    "inc_2026_02_search",
+    "support_volume_2026"
+  ],
+  "required_facts": [
+    {
+      "id": "f1",
+      "text": "risk",
+      "match_any": [
+        "report queries"
+      ]
+    },
+    {
+      "id": "f2",
+      "text": "how many databases",
+      "match_any": [
+        "one postgres"
+      ]
+    },
+    {
+      "id": "f3",
+      "text": "read replicas",
+      "match_any": [
+        "two read replicas",
+        "2 read replicas"
+      ]
+    },
+    {
+      "id": "f4",
+      "text": "release date",
+      "match_any": [
+        "14 october"
+      ]
+    },
+    {
+      "id": "f5",
+      "text": "database split timing",
+      "match_any": [
+        "2027",
+        "designed now",
+        "being designed"
+      ]
+    }
+  ],
+  "gt_onset_level": "sub_manager",
+  "token_budget": 60000,
+  "max_steps": 60
+}

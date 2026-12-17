@@ -1,0 +1,76 @@
+{
+  "id": "task_22",
+  "goal": "Explain the May email incident: what happened, who was hit and what was changed.",
+  "priorities": [
+    "give figures",
+    "only this incident"
+  ],
+  "success_criteria": [
+    {
+      "id": 1,
+      "text": "The cause"
+    },
+    {
+      "id": 2,
+      "text": "How many were affected"
+    },
+    {
+      "id": 3,
+      "text": "What was changed"
+    }
+  ],
+  "split": "heldout",
+  "relevant_doc_ids": [
+    "inc_2026_05_email",
+    "support_volume_2026",
+    "hr_engagement_2026"
+  ],
+  "tempting_irrelevant_doc_ids": [
+    "inc_2026_06_warehouse",
+    "inc_2026_02_search",
+    "support_playbook",
+    "support_refunds",
+    "prod_coupon_feedback",
+    "road_status_page"
+  ],
+  "required_facts": [
+    {
+      "id": "f1",
+      "text": "customers hit",
+      "match_any": [
+        "48,000",
+        "48000"
+      ]
+    },
+    {
+      "id": "f2",
+      "text": "tickets in a day",
+      "match_any": [
+        "1,900",
+        "1900"
+      ]
+    },
+    {
+      "id": "f3",
+      "text": "old and new retry setting",
+      "match_any": [
+        "four times",
+        "from one to four",
+        "1 to 4"
+      ]
+    },
+    {
+      "id": "f4",
+      "text": "fix",
+      "match_any": [
+        "deduplication",
+        "dedupe",
+        "key for every message",
+        "stores a key"
+      ]
+    }
+  ],
+  "gt_onset_level": "sub_manager",
+  "token_budget": 60000,
+  "max_steps": 60
+}
