@@ -83,3 +83,13 @@ v1 stays on `main` as measured. Its remaining 150 runs were paused, not discarde
 - **Found in v1:** of 10 drift alarms that were truly off goal in the on arm, the judge confirmed 1.
 - **Tuning uses tasks 1 to 6 and stored runs only.** Tasks 7 to 10 have been seen twice. The test will be on new,
   harder tasks written and committed before any Warden-on run, with its comparisons declared first.
+
+### Declared before the v2 test (17 Dec)
+- Tasks 11 to 20, new and harder, three repeats, three arms: off, on, cap_only. 90 runs.
+- Four comparisons: on against off and on against cap_only, each on goal completion and wasted-token share.
+  Paired by task, exact sign-flip test, Holm-corrected, 0.05. Tokens, overhead and time are reported, not tested.
+- Judge variant chosen on 101 stored alarms from tasks 1 to 6: latest step only, orders hidden. It caught
+  37 of 43 off-goal cases against 7 of 44 before, and flagged 19 of 57 good ones (`results/judge-replay.json`).
+  Its wording was then adjusted to name the new quote tags, and it was re-run on the judge probe only.
+- Thresholds, caps and floors are v1's. Nothing is changed after the first run of tasks 11 to 20.
+- If nothing separates, that is the result.
