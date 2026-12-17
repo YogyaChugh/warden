@@ -1,4 +1,4 @@
-# The demo (about six minutes)
+# The demo (about seven minutes)
 
 Before: start both servers (see the README) and open the experiment named v4 and the Replay page in tabs.
 The simulated team works with no network. Real runs take several minutes, so use finished ones.
@@ -13,7 +13,13 @@ The simulated team works with no network. Real runs take several minutes, so use
 5. **Why (90 s).** The "Rescue and harm" section: the same moment replayed with and without a step-in.
    Reminders and re-plans rarely change the outcome, restarts hurt, a budget cut only saves tokens.
    Then the judge: it missed 9 of 10 true drifts in v1, and the fix.
-6. **Limits (30 s).** Made-up documents, one free model for everything, three repeats, easy tasks.
+6. **Langfuse (45 s).** The same experiment in Langfuse: the `warden-tasks` dataset, the three runs of v4 side by
+   side with their scores, one trace opened to show model calls and Warden's decisions, and the
+   `warden-caught-drift` dataset: every catch becomes a test for the next judge.
+7. **Limits (30 s).** Made-up documents, one free model for everything, three repeats, easy tasks.
+
+**The night before:** put Langfuse keys in `.env`, then `uv run python ../scripts/lab.py langfuse v4` (and v3, v2)
+and `uv run python ../scripts/lab.py langfuse-judge first`. Open the links it prints and keep the tabs.
 
 **If anything fails**, open a finished run and press Replay. It is labelled as a replay; say so.
 
@@ -25,5 +31,8 @@ The simulated team works with no network. Real runs take several minutes, so use
 | Did you tune it on the test? | DECISIONS.md: what was chosen, on which tasks, and what had been seen |
 | Why not stop here, with the first version? | The first version made the team worse; DECISIONS.md |
 | Why not a judge at every step? | Not run. Say so |
+| Where is LangGraph? LangChain? | `target_team/graph.py`: one graph, a node per agent, Postgres checkpoints, forks start from a checkpoint. `llm.py`: models through `init_chat_model` |
+| How do you use Langfuse for evals? | Dataset of tasks with the answer key, one experiment run per arm with scores, the judge graded on a labelled dataset, caught drifts saved as test cases |
+| So was the project a failure? | The system works and the measurement is sound. It showed a plain cap is as good on this team, and why: the alarm is right, the step-ins change nothing. That is what an eval is for |
 | Is the data made up? | The company documents are. The Replay page uses real human-labelled failures |
 | What did you build, and what did agents build? | DECISIONS.md and the commit history |

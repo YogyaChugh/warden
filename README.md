@@ -1,8 +1,26 @@
 # Warden
 
-A watchdog for teams of AI agents. It watches a three-level team while it works, notices when
-someone wanders off the goal, and steps in: a warning, a new plan, a smaller budget, or a person.
-Then it checks whether stepping in actually helped.
+A watchdog for teams of AI agents. Seven agents (a manager, two leads, four workers) research a question
+together. Warden watches every step, notices when someone wanders off the goal, and steps in: a warning, a
+new plan, a smaller budget, or a person. Then it measures whether stepping in helped, and reports the answer
+even when the answer is no.
+
+![The v4 experiment in the dashboard: Warden off, Warden on, and a plain cap, 30 real runs each](docs/img/experiment-v4.png)
+
+## What is in the box
+
+| Asked for | What is here | Where |
+| --- | --- | --- |
+| Agents, with LangGraph | A seven-agent team as one LangGraph graph, checkpointed in Postgres so any moment of a run can be forked and replayed | `backend/app/target_team/graph.py`, `backend/app/runner/manager.py` |
+| LangChain | Chat models are opened through LangChain's `init_chat_model`, behind one guarded entry point (free-model check, spend cap, token accounting) | `backend/app/llm.py` |
+| The watchdog | Plan gate, code-enforced budgets, free checks for loops and stalls, a drift detector per agent, an LLM judge, six kinds of step-in | `backend/app/warden/` |
+| Evals in Langfuse | Tasks as a dataset, each experiment arm as a Langfuse experiment run with scores, the drift judge graded on a labelled dataset, every caught drift saved as a new test case | `backend/app/evals/langfuse_evals.py` |
+| Back end with APIs | FastAPI, 28 endpoints, live event stream (SSE), Postgres, Alembic | `backend/app/api/routes.py` |
+| Front end | Next.js dashboard: live run page, experiments, replay of real failures | `frontend/` |
+
+Try it in two minutes, with no key and no network: start it ([Run it](#run-it)), press **New run**, pick
+"Simulated team that gets stuck", and run it once with Warden off and once with it on. The Experiments page
+already shows the real results below, read from `results/`.
 
 ## The problem
 
@@ -62,8 +80,9 @@ of the time (chance is 4%) and within three steps 40%. It named the right agent 
 always guessing "websurfer" (57%).
 
 **Not done:** the other four comparison methods (judge at every step, free checks only, random step-ins,
-repeated reminders); 150 runs were planned and paused. Docker, Langfuse and OpenTelemetry export were not
-tested or built.
+repeated reminders); 150 runs were planned and paused. Docker has not been tested. The Langfuse evals are
+tested through the real SDK against a stand-in server (`backend/tests/langfuse_stub.py`), not yet against a
+real Langfuse project.
 <!-- /results -->
 
 ## How it works
@@ -94,14 +113,34 @@ flowchart TB
 - **The fork lab** replays one moment twice, with and without a step-in, and counts rescues and harms.
 
 Why each choice was made: [DECISIONS.md](DECISIONS.md). Full spec: [docs/SPEC.pdf](docs/SPEC.pdf).
-Full report: [docs/REPORT.md](docs/REPORT.md). Six-minute demo: [docs/DEMO.md](docs/DEMO.md).
+Full report: [docs/REPORT.md](docs/REPORT.md). Seven-minute demo: [docs/DEMO.md](docs/DEMO.md).
+
+## Evals in Langfuse
+
+Postgres stays the source of truth. Langfuse gets the same numbers, in the shape its own tools expect.
+Put `LANGFUSE_PUBLIC_KEY` and `LANGFUSE_SECRET_KEY` in `.env` (a free Langfuse Cloud project is enough), then:
+
+    cd backend
+    uv run python ../scripts/lab.py langfuse v4          # a finished experiment: one Langfuse experiment run per arm
+    uv run python ../scripts/lab.py langfuse-judge v2    # grade the drift judge; the name labels this run
+
+| In Langfuse | What it holds |
+| --- | --- |
+| Dataset `warden-tasks` | The 40 tasks. The expected output is the answer key the agents never see |
+| Experiment runs, such as `v4 · Warden on` | One item per task, scored on goal met, wasted tokens, tokens and overhead. Run-level scores carry the arm means and the paired, Holm-corrected p-values, so Langfuse shows the same verdict as the dashboard |
+| Traces | One session per run: every model call (with tokens and list price), tool call and Warden decision |
+| Dataset `warden-judge-probe` | Labelled steps for the judge: a document that helps, or one that only looks relevant |
+| Dataset `warden-caught-drift` | Every drift the judge confirms in a live run becomes an item here, linked to its trace. Run `langfuse-judge NAME --dataset warden-caught-drift` to hold the next judge to them. The label is the judge's own until a person reviews it |
+
+New experiments are sent when they finish. The experiment page also has a **Send to Langfuse** button.
 
 ## Run it
 
     docker compose up
 
 Then open http://localhost:3000, press **New run**, and pick a simulated model: no key needed.
-(Docker has not been tested yet; the machine this was built on has none.)
+(Docker has not been tested yet; the machine this was built on has none. The first start downloads a small
+embedding model, so it needs the network once.)
 
 Without Docker, in two terminals:
 

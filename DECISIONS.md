@@ -121,3 +121,16 @@ v1 stays on `main` as measured. Its remaining 150 runs were paused, not discarde
 - **v4 result: the claim does not hold.** Tokens per run, on against off: -2,874 (range -7,854 to +1,993),
   corrected p 1.0. Goal met 81% against 78%. On against cap_only: +7,024 tokens, corrected p 0.47.
   `results/v4.json`. No further tests were run.
+
+### Langfuse evals, added after the tests (17 Dec)
+No result above changes; this only shows them somewhere else.
+- **Postgres stays the truth.** Langfuse is sent copies. A run never waits for it, and a failure there is logged and ignored.
+- **One Langfuse experiment run per arm**, one item per task, each item the mean of its repeats. That matches
+  the statistics, which are paired by task. The paired p-values are attached to the Warden run as run-level scores.
+- **Old runs are replayed as traces** from the stored events, so their times in Langfuse are the time of the
+  copy, not of the run. Tokens, costs and order are the real ones.
+- **A caught drift becomes a test case, labelled by the judge itself.** That makes it a check that a later judge
+  still catches what this one caught, not proof the catch was right. The item says so until a person reviews it.
+- **Tested against a stand-in server**, through the real SDK. Not yet run against a real Langfuse project.
+- **A new database shows the saved summaries in `results/`**, marked as saved, so the dashboard is not empty on
+  a fresh copy. Their individual runs cannot be opened there.
