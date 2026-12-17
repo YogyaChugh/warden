@@ -93,3 +93,15 @@ v1 stays on `main` as measured. Its remaining 150 runs were paused, not discarde
   Its wording was then adjusted to name the new quote tags, and it was re-run on the judge probe only.
 - Thresholds, caps and floors are v1's. Nothing is changed after the first run of tasks 11 to 20.
 - If nothing separates, that is the result.
+
+### v2 result, the fork lab, and the v3 test (17 Dec)
+- **v2 (tasks 11 to 20, 90 runs): nothing separates.** Goal met 79% off, 77% on, 78% with a plain cap. Warden's
+  own cost fell from 16% to 2%, and its judge now confirmed 13 of 23 alarms. `results/v2.json`.
+- **Fork lab (24 moments from Warden-off runs of tasks 11 to 20, 3 repeats each):** a reminder rescued 2 and
+  harmed 2 of 18; a re-plan rescued 3 and harmed 1; a restart rescued 2 and harmed 5; a budget cut changed
+  no outcome but used 9,900 fewer tokens. In about four of five pairs nothing changed. `results/forks-v2.json`.
+  So v2 used the one step-in that does nothing. This explains its result.
+- **v3 changes one thing:** a confirmed drift now triggers a re-plan, the only type that passed the spec's
+  rule. Tested on tasks 21 to 30, new, written and committed before any Warden run. Arms off, on, cap_only,
+  three repeats. Same four comparisons, same method as v2, declared before the first run. The rule was set
+  on tasks 11 to 20, so those are not used again. If nothing separates, that is the result.
