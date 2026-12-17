@@ -77,3 +77,9 @@ experiment is run again from the start, off arm included. After that it is not c
   The judge was asked 27 times about a drift alarm and dismissed 26. Nothing is changed because of this.
 - **random_rate is 0.122**, which after the random arm's waiting rules gives 33 step-ins over the on arm's
   645 steps.
+
+## Version 2 (from 17 Dec), developed on branch `v2`
+v1 stays on `main` as measured. Its remaining 150 runs were paused, not discarded. v2 is a new experiment.
+- **Found in v1:** of 10 drift alarms that were truly off goal in the on arm, the judge confirmed 1.
+- **Tuning uses tasks 1 to 6 and stored runs only.** Tasks 7 to 10 have been seen twice. The test will be on new,
+  harder tasks written and committed before any Warden-on run, with its comparisons declared first.
