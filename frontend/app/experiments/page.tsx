@@ -24,7 +24,7 @@ export default function Experiments() {
       <div className="grid items-start gap-5 lg:grid-cols-[1fr_22rem]">
         <Card>{list.error ? <Problem error={list.error} /> : !list.data ? <Loading what="experiments" /> : !list.data.length ? <Empty>No experiments yet. Start one with the form.</Empty> : (
           <Table head={["Name", "Status", "Size", "Started"]}>{list.data.map((e) => (
-            <tr key={e.id}><td><Link className="underline-offset-4 hover:underline" href={`/experiments/${e.id}`}>{e.name}</Link>{simulated(e.config.worker_model) && <span className="text-warn"> · simulated</span>}</td>
+            <tr key={e.id}><td><Link className="underline-offset-4 hover:underline" href={`/experiments/${e.id}`}>{e.name}</Link>{simulated(e.config.worker_model) && <span className="text-warn"> · simulated</span>}{e.saved && <span className="text-soft"> · saved results</span>}</td>
               <td><StatusChip status={e.status} /></td><td>{e.config.task_ids.length} tasks × {e.config.arms.length} modes × {e.config.repeats}</td><td className="text-soft">{new Date(e.created_at).toLocaleString()}</td></tr>
           ))}</Table>)}</Card>
         <Card title="Start an experiment">

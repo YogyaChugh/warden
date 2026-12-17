@@ -255,3 +255,14 @@ async def test_a_lead_out_of_budget_hands_back_what_it_has(client, monkeypatch):
 async def test_a_plan_gets_at_least_what_a_healthy_run_needs(client, run_id):
     run = (await client.get(f"/api/runs/{run_id}")).json()
     assert all(b["tokens_limit"] >= 10_000 for b in run["budgets"])
+
+
+async def test_saved_experiments_show_without_their_runs(client):
+    """A new database still shows the experiments kept in results/, marked as saved."""
+    listed = {e["name"]: e for e in (await client.get("/api/experiments")).json() if e.get("saved")}
+    assert {"v2", "v3", "v4"} <= set(listed) and listed["v4"]["saved"] == "results/v4.json"
+    e = (await client.get(f"/api/experiments/{listed['v4']['id']}")).json()
+    assert e["progress"] == {"done": 90, "total": 90} and {c["metric"] for c in e["comparisons"]} >= {"tokens_total"}
+    forks = (await client.get(f"/api/experiments/{listed['v2']['id']}/causal")).json()
+    assert {f["type"] for f in forks} == {"cut_budget", "force_replan", "rollback_retry", "warn"}
+    assert (await client.post(f"/api/experiments/{listed['v4']['id']}/langfuse")).json()["error"]["code"] == "runs_not_here"

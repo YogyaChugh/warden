@@ -8,11 +8,14 @@ import { Button, Card, Empty, Loading, Page, Problem, Simulated, Stat, StatusChi
 import { ARMS, type ArmRow, call, post, type Causal, type Comparison, num, pct, type Summary, usd, words } from "@/lib/api";
 
 const signed = (n: number) => `${n > 0 ? "+" : ""}${(n * 100).toFixed(1)} pts`;
+const MEASURES: Record<string, string> = { goal_completion: "Goal met", wasted_token_share: "Wasted tokens", tokens_total: "Tokens per run", overhead_share: "Warden's overhead", seconds: "Seconds per run" };
+// Shares are shown in percentage points; counts (tokens, seconds) as they are.
+const diff = (c: Comparison, n: number) => (c.metric === "tokens_total" || c.metric === "seconds" ? `${n > 0 ? "+" : ""}${num(n)}${c.metric === "tokens_total" ? " tokens" : " s"}` : signed(n));
 
 function Compare({ rows }: { rows: Comparison[] }) {
   if (!rows.length) return <p className="text-soft">Needs finished runs with Warden on and at least one other mode.</p>;
   return <Table head={["Warden against", "Measure", "Difference", "95% range", "p (corrected)", "Verdict"]}>{rows.map((c) => (
-    <tr key={c.arm + c.metric}><td>{ARMS[c.arm]}</td><td>{c.metric === "goal_completion" ? "Goal met" : "Wasted tokens"}</td><td>{signed(c.difference.mean)}</td><td>{signed(c.difference.low)} to {signed(c.difference.high)}</td><td>{c.p_holm.toFixed(3)}</td>
+    <tr key={c.arm + c.metric}><td>{ARMS[c.arm]}</td><td>{MEASURES[c.metric] ?? words(c.metric)}</td><td>{diff(c, c.difference.mean)}</td><td>{diff(c, c.difference.low)} to {diff(c, c.difference.high)}</td><td>{c.p_holm.toFixed(3)}</td>
       <td className={c.verdict === "separates" ? "text-ok" : "text-soft"}>{c.verdict === "separates" ? "A real difference" : "Unresolved"}</td></tr>))}</Table>;
 }
 function Arms({ rows }: { rows: ArmRow[] }) {
@@ -49,8 +52,9 @@ export default function ExperimentPage() {
   return (
     <Page title={e.name} actions={<StatusChip status={e.status} />}>
       {e.simulated && <Simulated />}
+      {e.saved && <p className="rounded-lg border border-line px-4 py-2 text-soft">Real runs, shown from <code>{e.saved}</code>. This database does not hold the runs themselves, so they cannot be opened here.</p>}
       <div className="flex flex-wrap items-center gap-4 text-soft"><span>{e.progress.done} of {e.progress.total} runs finished</span>
-        <label className="flex items-center gap-2"><input type="checkbox" checked={held} onChange={(x) => setHeld(x.target.checked)} /> Held-out tasks only (7 to 20, not used to set any number)</label><Langfuse id={id} /></div>
+        <label className="flex items-center gap-2"><input type="checkbox" checked={held} onChange={(x) => setHeld(x.target.checked)} /> Held-out tasks only (7 to 20, not used to set any number)</label>{!e.saved && <Langfuse id={id} />}</div>
       {!arms.length ? <Empty>No finished runs yet.</Empty> : <>
         <div className="grid gap-4 lg:grid-cols-2">
           <Card title="Goal met" note="Share of required facts in the final report. Higher is better."><ArmBars arms={arms} metric="goal_completion" format={pct} /></Card>
@@ -71,7 +75,7 @@ export default function ExperimentPage() {
         <Card title="Task by task"><Table head={["Task", ...taskArms.flatMap((a) => [`${ARMS[a]}: goal met`, "wasted"])]}>{e.config.task_ids.map((t) => (
           <tr key={t}><td>{t.replace("task_", "Task ")}</td>{taskArms.map((a) => <Fragment key={a}><td>{pct(e.per_task[a][t]?.goal_completion)}</td><td>{pct(e.per_task[a][t]?.wasted_token_share)}</td></Fragment>)}</tr>))}</Table></Card>
         <Card title="Runs"><Table head={["Run", "Mode", "Status", "Goal met", "Tokens", "Judged steps"]}>{e.runs.map((r) => (
-          <tr key={r.run_id}><td><Link className="underline-offset-4 hover:underline" href={`/runs/${r.run_id}`}>{r.task_id.replace("task_", "Task ")}, try {r.repeat + 1}</Link></td><td>{ARMS[r.arm]}</td><td><StatusChip status={r.status} /></td><td>{pct(r.goal_completion)}</td><td>{num(r.tokens_total)}</td><td>{pct(r.escalation_rate)}</td></tr>))}</Table></Card>
+          <tr key={r.run_id}><td>{e.saved ? <>{r.task_id.replace("task_", "Task ")}, try {r.repeat + 1}</> : <Link className="underline-offset-4 hover:underline" href={`/runs/${r.run_id}`}>{r.task_id.replace("task_", "Task ")}, try {r.repeat + 1}</Link>}</td><td>{ARMS[r.arm]}</td><td><StatusChip status={r.status} /></td><td>{pct(r.goal_completion)}</td><td>{num(r.tokens_total)}</td><td>{pct(r.escalation_rate)}</td></tr>))}</Table></Card>
       </>}
     </Page>
   );

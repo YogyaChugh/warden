@@ -49,7 +49,7 @@ export interface ArmRow {
   median_catch_steps: number | null; first_catch_tier: Record<string, number>;
 }
 export interface Comparison { arm: string; metric: string; tasks: number; difference: CI; p: number; p_holm: number; verdict: string }
-export interface Experiment { id: string; name: string; status: string; created_at: string; config: { task_ids: string[]; repeats: number; arms: string[]; worker_model: string } }
+export interface Experiment { id: string; name: string; status: string; created_at: string; saved?: string; config: { task_ids: string[]; repeats: number; arms: string[]; worker_model: string } }
 export interface Summary extends Experiment {
   simulated: boolean; progress: { done: number; total: number }; arms: ArmRow[]; heldout: ArmRow[];
   comparisons: Comparison[]; heldout_comparisons: Comparison[];
