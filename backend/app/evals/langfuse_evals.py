@@ -5,17 +5,21 @@ Three things:
 - every arm of an experiment is a Langfuse experiment run over that dataset, scored per task,
   with the paired statistics as run-level scores;
 - the drift judge is tested against a labelled dataset, and every drift Warden confirms in a
-  live run is saved as a new test case (see RunTracer.caught).
+  live run is saved as a new test case (see RunTracer.caught);
+- a gate holds a changed judge to the last accepted run on those datasets.
 
 Model calls and database reads happen first, in our own event loop. The functions handed to
 Langfuse only look results up, so its runner never has to share a loop or a connection with us.
 """
 import asyncio
+import hashlib
+import json
 from collections import defaultdict
+from datetime import UTC, datetime
 from typing import Any
 from uuid import UUID
 
-from app.config import file_config, settings
+from app.config import CONFIG_PATH, file_config, settings
 from app.db.models import Experiment
 from app.db.session import sessions
 from app.evals import experiments, judge_probe
@@ -28,6 +32,7 @@ from app.warden.judge import JUDGE, judge, judge_messages
 TASKS, PROBE = "warden-tasks", "warden-judge-probe"
 ARM_NAMES = {"off": "Warden off", "on": "Warden on", "cap_only": "Step and token cap", "judge_every_step": "Judge every step",
              "tier0_only": "Free checks only", "random_matched": "Random step-ins", "reanchor": "Goal reminders"}
+BASELINES = CONFIG_PATH.parents[2] / "results" / "judge-gate.json"  # the judge runs a later judge is held to
 SCORES = ("goal_completion", "wasted_token_share", "tokens_total", "overhead_share", "seconds")
 
 
@@ -228,5 +233,47 @@ async def judge_suite(dataset: str = PROBE, run_name: str | None = None, model: 
         return got
 
     got = await asyncio.to_thread(send)
-    return {"dataset": dataset, "items": len(items), "model": model, "url": got.experiment_url,
-            "scores": {e.name: {"value": e.value, "detail": e.comment} for e in got.run_evaluations}}
+    right = sorted(i.id for i in items if answers[i.id].get("verdict") == i.expected_output["verdict"])
+    return {"dataset": dataset, "items": len(items), "model": model, "prompt": prompt_hash(), "url": got.experiment_url,
+            "scores": {e.name: {"value": e.value, "detail": e.comment} for e in got.run_evaluations},
+            "right": right, "wrong": sorted(i.id for i in items if i.id not in right)}
+
+
+def prompt_hash() -> str:
+    return hashlib.sha256(JUDGE.encode()).hexdigest()[:12]
+
+
+def compare(now: dict[str, Any], base: dict[str, Any], margin: float) -> dict[str, Any]:
+    """Has the judge got worse than its accepted baseline? A measure may fall by at most `margin`.
+
+    The judge does not always repeat itself, so single items are reported, not failed on:
+    `newly_wrong` lists the cases it got right at the baseline and wrong now.
+    """
+    checks = []
+    for k, was in base["scores"].items():
+        got = now["scores"].get(k, {}).get("value")
+        checks.append({"measure": k, "baseline": was["value"], "now": got,
+                       "ok": got is not None and got >= was["value"] - margin})
+    return {"passed": all(c["ok"] for c in checks), "margin": margin, "checks": checks,
+            "newly_wrong": sorted(set(base["right"]) & set(now["wrong"])),
+            "baseline": {k: base.get(k) for k in ("model", "prompt", "items", "accepted_at", "url")},
+            "now": {k: now.get(k) for k in ("model", "prompt", "items", "url")}}
+
+
+async def gate(dataset: str = PROBE, run_name: str | None = None, margin: float = 0.05, accept: bool = False,
+               limit: int | None = None) -> dict[str, Any]:
+    """Grade the judge in Langfuse and hold it to the last accepted run on the same dataset.
+
+    Run it before a changed judge prompt or model goes out. --accept records this run as the new baseline.
+    """
+    saved = json.loads(BASELINES.read_text()) if BASELINES.exists() else {}
+    now = await judge_suite(dataset, run_name, limit=limit)
+    if not now["items"]:
+        return {"passed": False, "why": f"{dataset} has no items yet"}
+    if accept:
+        saved[dataset] = now | {"accepted_at": datetime.now(UTC).isoformat(timespec="seconds")}
+        BASELINES.write_text(json.dumps(saved, indent=1) + "\n")
+        return {"passed": True, "accepted": saved[dataset]}
+    if dataset not in saved:
+        return {"passed": False, "why": f"no baseline for {dataset}: run once with --accept", "now": now}
+    return compare(now, saved[dataset], margin)

@@ -134,3 +134,7 @@ No result above changes; this only shows them somewhere else.
 - **Tested against a stand-in server**, through the real SDK. Not yet run against a real Langfuse project.
 - **A new database shows the saved summaries in `results/`**, marked as saved, so the dashboard is not empty on
   a fresh copy. Their individual runs cannot be opened there.
+- **The judge gate fails on rates, not on single cases.** The judge agreed with itself on 48 of 55 repeated
+  items, so failing on any one changed answer would fail at random. A measure may fall 5 points below the
+  accepted baseline; cases that flipped from right to wrong are listed for a person to read. No baseline is
+  committed: the first real run with `--accept` sets it.

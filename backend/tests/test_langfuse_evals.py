@@ -91,3 +91,27 @@ async def test_the_judge_is_graded_on_a_labelled_dataset(client, langfuse):
     assert labels == {"confirm", "dismiss"}
     assert sum(s["name"] == "correct" for s in langfuse.scores) == 8
     assert sum(s["name"] == "drift judge" and s.get("langfuse.observation.type") == "generation" for s in langfuse.spans) == 8
+
+
+def test_the_gate_fails_a_judge_that_got_worse():
+    run = lambda sens, spec, wrong: {  # noqa: E731
+        "scores": {"sensitivity": {"value": sens}, "specificity": {"value": spec}}, "items": 4, "model": "m", "prompt": "p",
+        "right": [i for i in "abcd" if i not in wrong], "wrong": list(wrong)}
+    base = run(0.9, 0.8, "d")
+    assert langfuse_evals.compare(run(0.86, 0.8, "d"), base, 0.05)["passed"]  # a small fall is within the margin
+    worse = langfuse_evals.compare(run(0.7, 0.8, "ad"), base, 0.05)
+    assert not worse["passed"] and worse["newly_wrong"] == ["a"]
+    assert [c["ok"] for c in worse["checks"]] == [False, True]
+    assert not langfuse_evals.compare({**run(0.9, 0.8, "d"), "scores": {}}, base, 0.05)["passed"]  # a missing measure fails
+
+
+async def test_the_gate_needs_a_baseline_then_holds_to_it(client, langfuse, tmp_path, monkeypatch):
+    monkeypatch.setattr(langfuse_evals, "BASELINES", tmp_path / "judge-gate.json")
+    first = await langfuse_evals.gate(limit=8)
+    assert not first["passed"] and "--accept" in first["why"]
+    accepted = await langfuse_evals.gate(limit=8, accept=True)
+    assert accepted["passed"] and len(accepted["accepted"]["right"]) + len(accepted["accepted"]["wrong"]) == 8
+    again = await langfuse_evals.gate(limit=8)
+    assert again["passed"] and again["newly_wrong"] == [] and again["baseline"]["prompt"] == again["now"]["prompt"]
+    monkeypatch.setattr(langfuse_evals, "JUDGE", langfuse_evals.JUDGE + " (changed)")
+    assert (await langfuse_evals.gate(limit=8))["now"]["prompt"] != again["baseline"]["prompt"]

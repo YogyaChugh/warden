@@ -11,6 +11,8 @@
     uv run python ../scripts/lab.py whowhen whowhen           real failed runs (E2)
     uv run python ../scripts/lab.py langfuse NAME             copy a finished experiment into Langfuse (needs keys in .env)
     uv run python ../scripts/lab.py langfuse-judge NAME       test the drift judge on a Langfuse dataset; NAME is the run's name
+    uv run python ../scripts/lab.py langfuse-gate NAME        the same, and fail (exit 1) if the judge is worse than its accepted
+                                                              baseline; --accept records this run as the baseline
 """
 import argparse
 import asyncio
@@ -48,7 +50,7 @@ async def find(name: str):  # noqa: ANN201
 
 async def main() -> None:
     p = argparse.ArgumentParser()
-    p.add_argument("command", choices=["run", "resume", "show", "calibrate", "leak", "forks", "judge", "whowhen", "langfuse", "langfuse-judge"])
+    p.add_argument("command", choices=["run", "resume", "show", "calibrate", "leak", "forks", "judge", "whowhen", "langfuse", "langfuse-judge", "langfuse-gate"])
     p.add_argument("name")
     p.add_argument("--arms", default="off,on")
     p.add_argument("--tasks", default="all", help="all, tune, heldout, or a comma-separated list")
@@ -59,11 +61,18 @@ async def main() -> None:
     p.add_argument("--declared", default="goal_completion,wasted_token_share", help="the measures tested, declared before the run")
     p.add_argument("--limit", type=int, default=20)
     p.add_argument("--no-traces", action="store_true", help="with langfuse: the runs were traced live, so send scores only")
-    p.add_argument("--dataset", default=langfuse_evals.PROBE, help=f"with langfuse-judge: {langfuse_evals.PROBE} or {langfuse_evals.CAUGHT}")
+    p.add_argument("--margin", type=float, default=0.05, help="with langfuse-gate: how far a measure may fall below the baseline")
+    p.add_argument("--accept", action="store_true", help="with langfuse-gate: record this run as the baseline")
+    p.add_argument("--dataset", default=langfuse_evals.PROBE, help=f"with langfuse-judge or langfuse-gate: {langfuse_evals.PROBE} or {langfuse_evals.CAUGHT}")
     a = p.parse_args()
     if a.command == "langfuse":
         print(json.dumps(await langfuse_evals.push((await find(a.name)).id, traces=not a.no_traces), indent=1))
         return
+    if a.command == "langfuse-gate":
+        got = await langfuse_evals.gate(a.dataset, a.name, a.margin, a.accept, None if a.limit == 20 else a.limit)
+        print(json.dumps(got, indent=1))
+        print("PASSED" if got["passed"] else "FAILED", file=sys.stderr)
+        sys.exit(0 if got["passed"] else 1)
     if a.command == "langfuse-judge":
         print(json.dumps(await langfuse_evals.judge_suite(a.dataset, a.name, limit=None if a.limit == 20 else a.limit), indent=1))
         return

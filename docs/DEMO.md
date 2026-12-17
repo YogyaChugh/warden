@@ -18,11 +18,12 @@ The simulated team works with no network. Real runs take several minutes, so use
    Then the judge: it missed 9 of 10 true drifts in v1, and the fix.
 6. **Langfuse (45 s).** The same experiment in Langfuse: the `warden-tasks` dataset, the three runs of v4 side by
    side with their scores, one trace opened to show model calls and Warden's decisions, and the
-   `warden-caught-drift` dataset: every catch becomes a test for the next judge.
+   `warden-caught-drift` dataset: every catch becomes a test for the next judge. Then run
+   `lab.py langfuse-gate demo` in a terminal: it grades the judge and passes or fails against the baseline.
 7. **Limits (30 s).** Made-up documents, one free model for everything, three repeats, easy tasks.
 
 **The night before:** put Langfuse keys in `.env`, then `uv run python ../scripts/lab.py langfuse v4` (and v3, v2)
-and `uv run python ../scripts/lab.py langfuse-judge first`. Open the links it prints and keep the tabs.
+and `uv run python ../scripts/lab.py langfuse-gate baseline --accept` (this grades the judge and records the baseline). Open the links it prints and keep the tabs.
 
 **If anything fails**, open a finished run and press Replay. It is labelled as a replay; say so.
 

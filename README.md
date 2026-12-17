@@ -14,7 +14,7 @@ even when the answer is no.
 | Agents, with LangGraph | A seven-agent team as one LangGraph graph, checkpointed in Postgres so any moment of a run can be forked and replayed | `backend/app/target_team/graph.py`, `backend/app/runner/manager.py` |
 | LangChain | Chat models are opened through LangChain's `init_chat_model`, behind one guarded entry point (free-model check, spend cap, token accounting) | `backend/app/llm.py` |
 | The watchdog | Plan gate, code-enforced budgets, free checks for loops and stalls, a drift detector per agent, an LLM judge, six kinds of step-in | `backend/app/warden/` |
-| Evals in Langfuse | Tasks as a dataset, each experiment arm as a Langfuse experiment run with scores, the drift judge graded on a labelled dataset, every caught drift saved as a new test case | `backend/app/evals/langfuse_evals.py` |
+| Evals in Langfuse | Tasks as a dataset, each experiment arm as a Langfuse experiment run with scores, the drift judge graded on a labelled dataset, every caught drift saved as a new test case, and a gate that fails a judge that got worse | `backend/app/evals/langfuse_evals.py` |
 | Back end with APIs | FastAPI, 28 endpoints, live event stream (SSE), Postgres, Alembic | `backend/app/api/routes.py` |
 | Front end | Next.js dashboard: live run page, off and on side by side, experiments, replay of real failures | `frontend/` |
 
@@ -132,6 +132,17 @@ Put `LANGFUSE_PUBLIC_KEY` and `LANGFUSE_SECRET_KEY` in `.env` (a free Langfuse C
 | Traces | One session per run: every model call (with tokens and list price), tool call and Warden decision |
 | Dataset `warden-judge-probe` | Labelled steps for the judge: a document that helps, or one that only looks relevant |
 | Dataset `warden-caught-drift` | Every drift the judge confirms in a live run becomes an item here, linked to its trace. Run `langfuse-judge NAME --dataset warden-caught-drift` to hold the next judge to them. The label is the judge's own until a person reviews it |
+
+**A gate for the judge.** Before a changed judge prompt or model goes out, grade it and hold it to the last
+accepted run on the same dataset:
+
+    uv run python ../scripts/lab.py langfuse-gate baseline --accept                       # once: record the baseline
+    uv run python ../scripts/lab.py langfuse-gate new-prompt                              # exit 1 if it got worse
+    uv run python ../scripts/lab.py langfuse-gate new-prompt --dataset warden-caught-drift
+
+It fails when sensitivity or specificity falls more than 5 points below the baseline in `results/judge-gate.json`,
+and lists the cases the judge used to get right and now gets wrong. Both runs sit side by side in Langfuse.
+So the loop closes: Warden catches a drift, the catch becomes a test, and the next judge has to pass it.
 
 New experiments are sent when they finish. The experiment page also has a **Send to Langfuse** button.
 
