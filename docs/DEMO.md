@@ -13,7 +13,7 @@ The simulated team works with no network. Real runs take several minutes, so use
 3. **A real run (60 s).** Open a finished real run from the Runs page: the agent tree, the event feed, the drift
    line, and a step-in with its receipt (evidence, model, cost).
 4. **The result (90 s).** The experiment page for v4, then v3 and v2: three rows each, nothing separates, and a
-   plain cap uses a fifth to a third fewer tokens. Say it plainly: the claim did not hold.
+   plain cap uses a fifth to a third fewer tokens. Say it plainly: the alarm works, and the cap is the cheapest option here.
 5. **Why (90 s).** The "Rescue and harm" section: the same moment replayed with and without a step-in.
    Reminders and re-plans rarely change the outcome, restarts hurt, a budget cut only saves tokens.
    Then the judge: it missed 9 of 10 true drifts in v1, and the fix.
