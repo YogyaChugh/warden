@@ -45,4 +45,4 @@ sleep 3
 
 echo "3/3 Opening the tunnel. The public link is the https://....trycloudflare.com line below."
 echo
-"$tunnel" tunnel --no-autoupdate --url http://localhost:3000
+"$tunnel" tunnel --no-autoupdate --protocol http2 --url http://localhost:3000
