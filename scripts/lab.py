@@ -5,6 +5,7 @@
     uv run python ../scripts/lab.py run NAME --arms off,on,cap_only --tasks 31,...  --repeats 3 --bait 2    a stress test
     uv run python ../scripts/lab.py resume NAME
     uv run python ../scripts/lab.py show NAME
+    uv run python ../scripts/lab.py export NAME --tasks task_31    save those runs to results/runs/, to commit with the repo
     uv run python ../scripts/lab.py calibrate NAME --write    thresholds, from a pilot
     uv run python ../scripts/lab.py leak NAME                 can run shape alone predict drift?
     uv run python ../scripts/lab.py forks NAME --repeats 3    the fork lab (E4)
@@ -38,7 +39,7 @@ from sqlalchemy import select  # noqa: E402
 
 from app.db.models import Experiment  # noqa: E402
 from app.db.session import sessions  # noqa: E402
-from app.evals import calibrate, experiments, forks, judge_probe, langfuse_evals, whowhen  # noqa: E402
+from app.evals import calibrate, experiments, forks, judge_probe, langfuse_evals, saved_runs, whowhen  # noqa: E402
 from app.evals.tracing import tracer  # noqa: E402
 from app.runner.manager import runs  # noqa: E402
 from app.target_team.tasks_loader import load_tasks  # noqa: E402
@@ -51,7 +52,7 @@ async def find(name: str):  # noqa: ANN201
 
 async def main() -> None:
     p = argparse.ArgumentParser()
-    p.add_argument("command", choices=["run", "resume", "show", "calibrate", "leak", "forks", "judge", "whowhen", "langfuse", "langfuse-judge", "langfuse-gate"])
+    p.add_argument("command", choices=["run", "resume", "show", "export", "calibrate", "leak", "forks", "judge", "whowhen", "langfuse", "langfuse-judge", "langfuse-gate"])
     p.add_argument("name")
     p.add_argument("--arms", default="off,on")
     p.add_argument("--tasks", default="all", help="all, tune, heldout, or a comma-separated list")
@@ -90,6 +91,12 @@ async def main() -> None:
     if a.command in ("calibrate", "leak"):
         e = await find(a.name)
         print(json.dumps(await (calibrate.calibrate(e.id, a.write) if a.command == "calibrate" else calibrate.leak_test(e.id)), indent=1))
+        return
+    if a.command == "export":
+        e = await find(a.name)
+        for x, _ in await experiments.rows(e.id):
+            if a.tasks == "all" or x.task_id in a.tasks.split(","):
+                print(await saved_runs.export(x.run_id))
         return
     if a.command == "show":
         e = await find(a.name)

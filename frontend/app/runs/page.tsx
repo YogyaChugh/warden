@@ -59,7 +59,7 @@ export default function Runs() {
           {rows.map((r) => (
             <tr key={r.id} className="hover:bg-panel">
               <td className="max-w-[34rem]"><Link href={`/runs/${r.id}`} className="block truncate underline-offset-4 hover:underline">{r.goal}</Link></td>
-              <td className="whitespace-nowrap">{r.fork_branch ? `Fork: ${r.fork_branch}` : ARMS[r.arm] ?? r.arm}{simulated(r.worker_model) && <span className="text-warn"> · simulated</span>}</td>
+              <td className="whitespace-nowrap">{r.fork_branch ? `Fork: ${r.fork_branch}` : ARMS[r.arm] ?? r.arm}{simulated(r.worker_model) && <span className="text-warn"> · simulated</span>}{r.saved && <span className="text-accent"> · real, came with the repo</span>}</td>
               <td><StatusChip status={r.status} /></td>
               <td>{pct(r.goal_completion)}</td><td>{num(r.tokens_total || null)}</td>
               <td className={driftTone(r.drift_peak)}>{r.drift_peak?.toFixed(2) ?? "–"}</td>

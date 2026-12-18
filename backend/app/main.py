@@ -7,6 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.api import errors
 from app.api.routes import api
 from app.config import file_config, settings
+from app.evals import saved_runs
 from app.runner.manager import runs
 
 
@@ -14,6 +15,7 @@ from app.runner.manager import runs
 async def lifespan(_: FastAPI) -> AsyncIterator[None]:
     file_config()  # fail at startup, not mid-run, if the config is broken
     await runs.open()
+    await saved_runs.load()  # real runs kept in results/runs/, so a fresh copy has something real to watch
     yield
     await runs.close()
 

@@ -61,6 +61,8 @@ price_table:
     {free: true, input: 0.07, output: 0.35, cache_read: 0.0286, cache_write_5m: 1.0, cache_write_1h: 1.0, batch: 0.5}
   opencode:beam-contributor:
     {free: true, input: 0.07, output: 0.35, cache_read: 0.0286, cache_write_5m: 1.0, cache_write_1h: 1.0, batch: 0.5}
+  openai:gpt-4o-mini:             # paid: needs FREE_MODELS_ONLY=false and DAILY_SPEND_CAP_USD. US dollars per million tokens
+    {free: false, input: 0.15, output: 0.6, cache_read: 0.075, cache_write_5m: 1.0, cache_write_1h: 1.0, batch: 0.5}
   fake:scripted:                  # tests and offline rehearsal; never a result
     {free: true, input: 0.07, output: 0.35, cache_read: 0.0286, cache_write_5m: 1.0, cache_write_1h: 1.0, batch: 0.5}
   fake:loop:

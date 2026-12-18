@@ -282,3 +282,35 @@ async def test_refocus_is_the_first_step_in_when_switched_on(client):
 
     assert "refocus" not in await kinds({})
     assert "refocus" in await kinds({"refocus": True})
+
+
+async def test_real_runs_can_be_saved_to_files_and_loaded_into_a_fresh_database(client, tmp_path):
+    """The repo ships a few real runs this way, so they can be watched without a model."""
+    from uuid import UUID
+
+    from sqlalchemy import delete
+
+    from app.db.models import Run
+    from app.db.session import sessions
+    from app.evals import saved_runs
+    from tests.conftest import finished
+
+    ids = {"on": await finished(client, "fake:loop"), "off": await finished(client, "fake:loop", on=False)}
+    before = {a: (await client.get(f"/api/runs/{i}/events")).json() for a, i in ids.items()}
+    for i in ids.values():
+        assert (await saved_runs.export(UUID(i), tmp_path)).exists()
+    async with sessions()() as db:
+        await db.execute(delete(Run).where(Run.id.in_([UUID(i) for i in ids.values()])))
+        await db.commit()
+    assert (await client.get(f"/api/runs/{ids['on']}")).status_code == 404
+
+    assert await saved_runs.load(tmp_path) == 2 and await saved_runs.load(tmp_path) == 0  # the second time there is nothing new
+    for a, i in ids.items():
+        run = (await client.get(f"/api/runs/{i}")).json()
+        assert run["config"]["saved"]["arm"] == a and len(run["agents"]) == 7
+        after = (await client.get(f"/api/runs/{i}/events")).json()
+        assert [(e["seq"], e["type"], e["payload"]) for e in after] == [(e["seq"], e["type"], e["payload"]) for e in before[a]]
+    pair = [p for p in (await client.get("/api/pairs")).json() if p["on"] == ids["on"]]
+    assert pair and pair[0]["off"] == ids["off"] and pair[0]["tokens"]["on"] > 0
+    r = await client.post(f"/api/runs/{ids['on']}/replay-stream", json={"speed": 100})
+    assert r.status_code == 200 and "run_status" in r.text

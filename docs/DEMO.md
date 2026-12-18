@@ -1,15 +1,16 @@
 # The demo (about seven minutes)
 
-Before: start both servers (see the README) and open the experiment named v4 and the Replay page in tabs.
+Before: run `./start.sh` and open the experiment named v4 and the Replay page in tabs.
 The simulated team works with no network. Real runs take several minutes, so use finished ones.
 
 1. **The problem (30 s).** Teams of agents drift and nothing inside the team notices. Warden watches and steps in.
-2. **Off and on, side by side (90 s).** The **Side by side** page, "Simulated team that gets stuck", Start both.
-   Say it is simulated. The left run repeats itself until the hard limit; on the right a free check spots the
+2. **Off and on, side by side (90 s).** The **Side by side** page. First **Watch** a real pair: two real runs of
+   one task, Warden off and on, played back at 8× speed. Then, to show it live: "Simulated team that gets
+   stuck", Start both. Say it is simulated. The left run repeats itself until the hard limit; on the right a free check spots the
    loop and Warden cuts the budget. Read the line at the top out loud, both halves of it: in this simulation
    Warden saves most of the tokens and the shorter run also meets less of the goal. That trade is what the real
    experiments measure. The left column lists what Warden would have done while switched off.
-3. **A real run (60 s).** Open a finished run on the v3 experiment: the agent tree, the event feed, the drift
+3. **A real run (60 s).** Open a finished real run from the Runs page: the agent tree, the event feed, the drift
    line, and a step-in with its receipt (evidence, model, cost).
 4. **The result (90 s).** The experiment page for v4, then v3 and v2: three rows each, nothing separates, and a
    plain cap uses a fifth to a third fewer tokens. Say it plainly: the claim did not hold.
@@ -38,6 +39,6 @@ and `uv run python ../scripts/lab.py langfuse-gate baseline --accept` (this grad
 | Where is LangGraph? LangChain? | `target_team/graph.py`: one graph, a node per agent, Postgres checkpoints, forks start from a checkpoint. `llm.py`: models through `init_chat_model` |
 | How do you use Langfuse for evals? | Dataset of tasks with the answer key, one experiment run per arm with scores, the judge graded on a labelled dataset, caught drifts saved as test cases |
 | So was the project a failure? | The system works and the measurement is sound. It showed a plain cap is as good on this team, and why: the alarm is right, the step-ins change nothing. That is what an eval is for |
-| What would you do next? | Already built, not yet measured, all off by default: a stress test that plants bait in every arm, a step-in that only re-orders the reading list, a judge that needs two votes, and a drop-in for any LangGraph graph. README, "Built after the tests". The stress test has one real 30-run result: Warden wasted least (5% vs 8% and 9%) but nothing is significant. Say plainly none has real numbers yet |
+| What would you do next? | Four things are already built, all off by default: a stress test that plants bait in every arm, a step-in that only re-orders the reading list, a judge that needs two votes, and a drop-in for any LangGraph graph. README, "Built after the tests". Only the stress test has real numbers: 30 runs, Warden wasted least (5% against 8% and 9%), nothing significant. Say plainly the other three are unmeasured |
 | Is the data made up? | The company documents are. The Replay page uses real human-labelled failures |
 | What did you build, and what did agents build? | DECISIONS.md and the commit history |

@@ -26,11 +26,11 @@ export const ended = (s?: string) => s === "done" || s === "failed" || s === "st
 export interface RunRow {
   id: string; task_id: string; goal: string; status: Status; started_at: string; ended_at: string | null;
   tokens_total: number; goal_completion: number | null; cost_list_usd: number; warden_enabled: boolean;
-  arm: string; worker_model: string; drift_peak: number | null; fork_branch: string | null; split: string | null;
+  arm: string; worker_model: string; drift_peak: number | null; fork_branch: string | null; split: string | null; saved?: boolean;
 }
 export interface RunDetail extends RunRow {
   config: {
-    arm?: string; warden_enabled: boolean; models: { worker: string; warden: string };
+    arm?: string; warden_enabled: boolean; models: { worker: string; warden: string }; saved?: { file: string; experiment?: string };
     warden: { drift_bands: { amber: number; red: number } };
     metrics?: { onset_step: number | null; catch_steps: number | null };
   };

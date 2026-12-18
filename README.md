@@ -15,13 +15,87 @@ even when the answer is no.
 | LangChain | Chat models are opened through LangChain's `init_chat_model`, behind one guarded entry point (free-model check, spend cap, token accounting) | `backend/app/llm.py` |
 | The watchdog | Plan gate, code-enforced budgets, free checks for loops and stalls, a drift detector per agent, an LLM judge, six kinds of step-in | `backend/app/warden/` |
 | Evals in Langfuse | Tasks as a dataset, each experiment arm as a Langfuse experiment run with scores, the drift judge graded on a labelled dataset, every caught drift saved as a new test case, and a gate that fails a judge that got worse | `backend/app/evals/langfuse_evals.py` |
-| Back end with APIs | FastAPI, 28 endpoints, live event stream (SSE), Postgres, Alembic | `backend/app/api/routes.py` |
-| Front end | Next.js dashboard: live run page, off and on side by side, experiments, replay of real failures | `frontend/` |
+| Back end with APIs | FastAPI, 29 endpoints, live event stream (SSE), Postgres, Alembic | `backend/app/api/routes.py` |
+| Front end | Next.js dashboard: overview, live run page, off and on side by side (live, or real runs played back), experiments, replay of real failures | `frontend/` |
 
-Try it in two minutes, with no key and no network: start it ([Run it](#run-it)), open **Side by side**, and
-press **Start both**. The same task runs twice on one screen, with Warden off and with it on, on a simulated
-team that gets stuck. The Experiments page
-already shows the real results below, read from `results/`.
+## Run it
+
+You need [uv](https://docs.astral.sh/uv/getting-started/installation/) and [Node 20 or newer](https://nodejs.org).
+Nothing else: no API key, no Docker, no database to install.
+
+    git clone https://github.com/YogyaChugh/warden.git
+    cd warden
+    ./start.sh
+
+Then open http://localhost:3000. The first start takes a few minutes: it installs both halves, builds the
+dashboard, creates a private Postgres in `.devdb/` and downloads a small embedding model (130 MB).
+Ctrl+C stops everything. Tested on Linux; macOS should work the same way; on Windows use WSL.
+
+**What to look at, in this order**
+
+1. **Overview** says what Warden is and what the tests found.
+2. **Side by side → Watch real runs.** Real runs recorded with a real model, one with Warden off and one with
+   it on, played back at 8× speed on one screen. They come with the repo (`results/runs/`), so no key is needed.
+3. **Experiments** has every test: `v2` to `v4` and `stress-v1`. These are the real results, read from `results/`.
+4. **Side by side → Start both** runs a task live, twice, on a simulated team that gets stuck. Press
+   **Plant a tempting document in both** to pull the agents off the goal. Simulated runs show how Warden
+   works; their numbers are not results, and the page says so.
+5. **Runs → New run** starts a single run. Open it to see the live team, the event feed, drift per agent,
+   budgets and every step-in.
+6. **Replay** scores real human-labelled failures from the Who&When dataset (needs its files; see below).
+
+### Use a real model
+
+Edit `.env` (created on the first start) and restart.
+
+| You have | Put in `.env` |
+| --- | --- |
+| [OpenCode](https://opencode.ai), logged in (`opencode auth login`). Free; this is what every result here used | `WORKER_MODEL=opencode:subq-savant-1.4-free` and the same for `WARDEN_MODEL` |
+| An OpenAI key | `WORKER_MODEL=openai:gpt-4o-mini`, the same for `WARDEN_MODEL`, `OPENAI_BASE_URL=https://api.openai.com/v1`, `OPENAI_API_KEY=...`, `FREE_MODELS_ONLY=false`, `DAILY_SPEND_CAP_USD=1` |
+
+A paid model is refused until the last two are set, so nothing can spend money by accident. One run costs about
+one cent at gpt-4o-mini's list price. Any other model needs a line in the price table in `backend/config/warden.yaml`.
+The OpenAI path goes through the same LangChain code as the tests but has not been run with a paid key.
+
+### Other ways to start it
+
+Two terminals, which is all `start.sh` does:
+
+    cd backend && uv sync && uv run python ../scripts/dev.py
+    cd frontend && npm ci && npm run build && npm start
+
+Docker: `docker compose up`. The files are there but have not been tested, so prefer `./start.sh`.
+
+### Tests and experiments
+
+    cd backend
+    uv run pytest                                                            # 70 tests, simulated models, about a minute
+    uv run python ../scripts/lab.py run NAME --arms off,on,cap_only --tasks tune --repeats 3
+    uv run python ../scripts/lab.py run NAME --arms off,on,cap_only --tasks task_31,task_32 --bait 2   # stress test
+    uv run python ../scripts/lab.py show NAME                                # the result as JSON
+    uv run python ../scripts/lab.py forks NAME --repeats 3                   # replay caught moments with and without a step-in
+    uv run python ../scripts/lab.py export NAME --tasks task_31              # save runs to results/runs/ to ship with the repo
+
+Every command is listed at the top of `scripts/lab.py`. An experiment uses the models in `.env`, so with the
+default simulated models it runs in seconds and is marked as simulated. The Replay page and `lab.py whowhen`
+need the [Who&When](https://github.com/ag2ai/Agents_Failure_Attribution) files: point `WHOWHEN_DIR` at its
+`Hand-Crafted` folder.
+
+### Where things are
+
+| Path | What |
+| --- | --- |
+| `backend/app/target_team/` | The seven agents and their LangGraph graph, the documents and the tasks |
+| `backend/app/warden/` | The watchdog: detectors, judge, step-ins, and the drop-in for other graphs |
+| `backend/app/runner/` | Starts runs, enforces budgets, stores and streams events |
+| `backend/app/evals/` | Experiments, statistics, the fork lab, Langfuse evals, saved runs |
+| `backend/app/api/routes.py` | The API |
+| `backend/config/warden.yaml` | Every threshold and switch, with the reason next to it |
+| `backend/tests/` | The tests, including a stand-in Langfuse server |
+| `frontend/` | The dashboard |
+| `results/` | Saved results of every real experiment, and a few whole real runs in `results/runs/` |
+| `scripts/` | `dev.py` starts the API, `lab.py` runs experiments |
+| `DECISIONS.md`, `docs/` | Why each choice was made, the full report, the spec, a demo script |
 
 ## The problem
 
@@ -180,27 +254,6 @@ The cap is still the cheapest way to the same goal completion.
             print(node, finding.reason)      # by default the stream also stops here
 
 The drop-in watches and stops. It does not rewrite another graph's state, because it cannot know how.
-
-## Run it
-
-    docker compose up
-
-Then open http://localhost:3000, press **New run**, and pick a simulated model: no key needed.
-(Docker has not been tested yet; the machine this was built on has none. The first start downloads a small
-embedding model, so it needs the network once.)
-
-Without Docker, in two terminals:
-
-    cd backend && uv sync && uv run python ../scripts/dev.py
-    cd frontend && npm ci && npm run build && npm start
-
-For real models, copy `.env.example` to `.env`. With [OpenCode](https://opencode.ai) logged in, set
-`WORKER_MODEL` and `WARDEN_MODEL` to `opencode:subq-savant-1.4-free`. Paid models are refused unless
-you set `FREE_MODELS_ONLY=false` and a daily cap.
-
-Tests: `cd backend && uv run pytest`. Experiments: see the top of `scripts/lab.py`. E2 also needs the
-[Who&When](https://github.com/ag2ai/Agents_Failure_Attribution) files; point `WHOWHEN_DIR` at its
-`Hand-Crafted` folder.
 
 ## Limits
 

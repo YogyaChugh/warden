@@ -11,8 +11,8 @@ import { useEvents, useView } from "@/lib/live";
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 
 /** One run, live: everything worked out from its event stream, so both sides update on their own. */
-function useSide(id: string) {
-  const { events, link } = useEvents(id, null);
+function useSide(id: string, replay: number | null) {
+  const { events, link } = useEvents(id, replay);
   const view = useView(events);
   const run = useQuery({ queryKey: ["run", id, view.status], queryFn: () => call<RunDetail>(`/runs/${id}`), placeholderData: (x) => x });
   const tokens = view.meter.worker.tokens + view.meter.warden.tokens;
@@ -25,13 +25,13 @@ function useSide(id: string) {
 }
 type Side = ReturnType<typeof useSide>;
 
-function Column({ side, label, tone, now, shadow = false }: { side: Side; label: string; tone: string; now: number; shadow?: boolean }) {
+function Column({ side, label, tone, now, shadow = false, replay = false }: { side: Side; label: string; tone: string; now: number; shadow?: boolean; replay?: boolean }) {
   const { view, run } = side;
   if (side.error) return <Problem error={side.error} />;
   if (!run) return <Loading what="run" />;
   const limit = (run.config as unknown as { budgets?: { tokens?: number } }).budgets?.tokens ?? 0;
   const share = limit ? Math.min(1, side.tokens / limit) : 0;
-  const seconds = !side.done && view.first && now ? Math.max(0, (now - Date.parse(view.first)) / 1000) : side.seconds;
+  const seconds = !replay && !side.done && view.first && now ? Math.max(0, (now - Date.parse(view.first)) / 1000) : side.seconds;
   return (
     <section aria-label={label} className="min-w-0 space-y-4">
       <div className="flex flex-wrap items-center gap-2">
@@ -71,11 +71,11 @@ function Verdict({ off, on }: { off: Side; on: Side }) {
   return <p role="status" className="rounded-lg border border-line bg-raised px-4 py-3 text-base"><span className="font-medium">{tokens}.</span> {goal}{goal && "."} Warden stepped in {on.stepIns} {on.stepIns === 1 ? "time" : "times"}.</p>;
 }
 
-function Both({ offId, onId }: { offId: string; onId: string }) {
-  const off = useSide(offId), on = useSide(onId);
+function Both({ offId, onId, replay }: { offId: string; onId: string; replay: number | null }) {
+  const off = useSide(offId, replay), on = useSide(onId, replay);
   const [now, setNow] = useState(0);
   useEffect(() => { const t = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(t); }, []);
-  const live = [off, on].filter((s) => !s.done);
+  const live = replay ? [] : [off, on].filter((s) => !s.done);
   const act = useMutation({ mutationFn: ([path, body]: [string, unknown]) => Promise.all(live.map((s) => post(`/runs/${s.id}${path}`, body))) });
   const model = off.run?.config.models.worker;
   return (
@@ -84,15 +84,38 @@ function Both({ offId, onId }: { offId: string; onId: string }) {
         <Button disabled={act.isPending} title="Put a tempting but irrelevant document at the top of the next search, in both runs" onClick={() => act.mutate(["/chaos", { mode: 1 }])}>Plant a tempting document in both</Button>
         <Button kind="danger" disabled={act.isPending} onClick={() => act.mutate(["/stop", {}])}>Stop both</Button></>}
       <Link href="/compare" className="rounded-md border border-line px-3 py-1.5 font-medium hover:bg-raised">New comparison</Link></>}>
-      <p className="text-soft">The same task, started at the same moment. Nothing differs but Warden.</p>
+      <p className="text-soft">{replay ? <>Two {model && simulated(model) ? "" : "real "}runs of the same task, recorded earlier and played back at {replay}× speed. Nothing differs but Warden.</>
+        : "The same task, started at the same moment. Nothing differs but Warden."}{model && !simulated(model) && <> Model: <code>{model}</code>.</>}</p>
       {model && simulated(model) && <Simulated />}
       {act.error && <Problem error={act.error} />}
       <Verdict off={off} on={on} />
       <div className="grid items-start gap-6 lg:grid-cols-2">
-        <Column side={off} label="Warden off" tone="text-soft" now={now} shadow />
-        <Column side={on} label="Warden on" tone="text-accent" now={now} />
+        <Column side={off} label="Warden off" tone="text-soft" now={now} shadow replay={!!replay} />
+        <Column side={on} label="Warden on" tone="text-accent" now={now} replay={!!replay} />
       </div>
     </Page>
+  );
+}
+
+interface Pair { experiment: string; task_id: string; goal: string; off: string; on: string; model: string; tokens: { off: number; on: number }; goal_completion: { off: number | null; on: number | null } }
+
+/** Real runs that came with the repo. Nothing to set up: they are played back from the database. */
+function RealPairs() {
+  const pairs = useQuery({ queryKey: ["pairs"], queryFn: () => call<Pair[]>("/pairs") });
+  if (!pairs.data?.length) return null;
+  return (
+    <Card title="Watch real runs" note="Recorded with a real model, Warden off and on, and played back at 8× speed. No key needed.">
+      <ul className="divide-y divide-line">
+        {pairs.data.map((p) => (
+          <li key={p.off} className="flex flex-wrap items-center gap-x-6 gap-y-1 py-3">
+            <div className="min-w-0 flex-1"><p className="truncate font-medium">{p.goal}</p>
+              <p className="text-[13px] text-soft">{p.experiment} · {p.task_id.replace("task_", "task ")} · <code>{p.model}</code></p></div>
+            <p className="whitespace-nowrap text-soft">Off: {num(p.tokens.off)} tokens, {pct(p.goal_completion.off)} of goal</p>
+            <p className="whitespace-nowrap text-soft">On: {num(p.tokens.on)} tokens, {pct(p.goal_completion.on)} of goal</p>
+            <Link href={`/compare?off=${p.off}&on=${p.on}&replay=8`} className="rounded-md bg-accent px-3 py-1.5 font-medium text-black hover:brightness-110">Watch</Link>
+          </li>))}
+      </ul>
+    </Card>
   );
 }
 
@@ -111,6 +134,7 @@ function Start() {
   });
   return (
     <Page title="Side by side">
+      <RealPairs />
       <Card className="max-w-xl" title="Run one task twice, at the same time" note="Once with Warden off and once with it on, on one screen.">
         <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); start.mutate(); }}>
           {tasks.error && <Problem error={tasks.error} />}
@@ -131,7 +155,8 @@ function Start() {
 function Compare() {
   const q = useSearchParams();
   const off = q.get("off"), on = q.get("on");
-  return off && on ? <Both key={off + on} offId={off} onId={on} /> : <Start />;
+  const replay = Number(q.get("replay")) || null;
+  return off && on ? <Both key={off + on + replay} offId={off} onId={on} replay={replay} /> : <Start />;
 }
 
 export default function ComparePage() {

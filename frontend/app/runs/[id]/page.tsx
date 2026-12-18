@@ -56,6 +56,7 @@ export default function RunPage() {
       <div className="flex flex-wrap items-center gap-2">
         <StatusChip status={view.status} />
         <Chip tone={on ? "text-accent" : "text-soft"}>{view.killed ? "Warden turned off" : ARMS[r.config.arm ?? "on"]}</Chip>
+        {r.config.saved && <Chip tone="text-accent">Real run, came with the repo</Chip>}
         {replay && <Chip tone="text-warn">Replay of a stored run</Chip>}
         {link === "lost" && <Chip tone="text-bad" pulse>Connection lost; reconnecting</Chip>}
         {catchText && <Chip tone={view.caught ? "text-ok" : "text-warn"}>{catchText}</Chip>}
