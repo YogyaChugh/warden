@@ -71,6 +71,17 @@ Two terminals, which is all `start.sh` does:
 Docker: `docker compose up`, then open http://localhost:3000. Tested: the images build, the stack starts, the real runs
 play back and a simulated run finishes. OpenCode models are not available inside Docker; use a key-based model there.
 
+### Host it
+
+The `Dockerfile` at the top of the repo packs Postgres, the API and the dashboard into one container behind one
+port, for a free [Hugging Face Space](https://huggingface.co/docs/hub/spaces-sdks-docker). Create an empty Docker
+Space, then:
+
+    scripts/deploy_space.sh https://huggingface.co/spaces/YOUR_NAME/warden
+
+A hosted copy shows the real runs and results and runs the simulated team live. It has no sign-in, so do not give
+it a model key.
+
 ### Tests and experiments
 
     cd backend

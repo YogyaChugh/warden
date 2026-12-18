@@ -1,6 +1,7 @@
 import type { ResolveIntervention, StartExperiment, StartRun, TaskSummary, WardenEvent } from "./contracts";
 
-export const API = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000") + "/api";
+const base = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+export const API = (base === "same-origin" ? "" : base) + "/api";
 
 export async function call<T>(path: string, body?: unknown, method = body === undefined ? "GET" : "POST"): Promise<T> {
   let r: Response;
