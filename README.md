@@ -71,16 +71,22 @@ Two terminals, which is all `start.sh` does:
 Docker: `docker compose up`, then open http://localhost:3000. Tested: the images build, the stack starts, the real runs
 play back and a simulated run finishes. OpenCode models are not available inside Docker; use a key-based model there.
 
-### Host it
+### Share it or host it
 
-The `Dockerfile` at the top of the repo packs Postgres, the API and the dashboard into one container behind one
-port, for a free [Hugging Face Space](https://huggingface.co/docs/hub/spaces-sdks-docker). Create an empty Docker
-Space, then:
+**A public link from your own machine, free, no account:**
 
-    scripts/deploy_space.sh https://huggingface.co/spaces/YOUR_NAME/warden
+    scripts/share.sh
 
-A hosted copy shows the real runs and results and runs the simulated team live. It has no sign-in, so do not give
-it a model key.
+It starts Warden, opens a Cloudflare quick tunnel and prints an `https://....trycloudflare.com` link that works for
+as long as the command keeps running. Visitors see everything in this machine's database, including real runs, and
+can start runs on the simulated team only.
+
+**A hosted copy:** the `Dockerfile` at the top of the repo packs Postgres, the API and the dashboard into one
+container behind one port (7860), for any host that runs a container with about 1 GB of memory. For a Hugging Face
+Docker Space (a paid plan there since mid-2026): `scripts/deploy_space.sh https://huggingface.co/spaces/YOUR_NAME/warden`.
+The container was built and run locally; it has not been run on a hosting service.
+
+Neither has a sign-in, so do not give a shared or hosted copy a model key.
 
 ### Tests and experiments
 
