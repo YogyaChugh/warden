@@ -77,7 +77,12 @@ class Tracer:
             self._tried = True
             s = settings()
             if s.langfuse_public_key and s.langfuse_secret_key:
+                import os
+
                 from langfuse import Langfuse
+
+                # Copying a finished experiment creates thousands of spans at once. The default queue holds 2,048 and drops the rest.
+                os.environ.setdefault("OTEL_BSP_MAX_QUEUE_SIZE", "200000")
 
                 self._client = Langfuse(public_key=s.langfuse_public_key, secret_key=s.langfuse_secret_key, host=s.langfuse_host)
         return self._client
