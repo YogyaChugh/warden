@@ -10,7 +10,7 @@ from app.embed import cosine, embed
 from app.llm import Reply
 from app.warden.budget import Budgets
 from app.warden.checks import Governor, LoopDetector
-from app.warden.judge import judge, judge_messages, review
+from app.warden.judge import judge_messages, panel, review
 from app.warden.schemas import (
     BudgetExceeded,
     Decision,
@@ -253,6 +253,8 @@ class Warden:
             kind, reason = "cut_budget", "No new verified evidence for several steps"
         elif confirmed or (alarm and not self.on):
             kind, tier = self._next_rung(a), 2 if confirmed else 1
+            if self.w.get("refocus") and a.rung == 0:
+                kind = "refocus"  # first, re-rank what is left to read; the ladder follows if that does not help
             reason = f"Check this serves the goal before you rely on it or read more like it: {result.content[:80]}"
         elif self.on and arm.random and self._rng.random() < self.w["random_rate"]:
             kind = self._rng.choice(["warn", "force_replan", "cut_budget"])
@@ -284,11 +286,13 @@ class Warden:
     async def _judge(self, ctx: StepContext, a: AgentState):  # noqa: ANN202
         self.escalations += 1
         msgs = judge_messages(self.goal, self.priorities, a.window)
-        r = await judge(self.model, msgs, self.w["judge_timeout_seconds"], self.w["judge_cache"])
+        r = await panel(self.model, msgs, self.w["judge_timeout_seconds"], self.w["judge_cache"], self.w.get("judge_votes", 1))
         self.spent(r)
         if r.tokens_in:
             self.judge_cost = 0.7 * self.judge_cost + 0.3 * (r.tokens_in + r.tokens_out)
         await self.sink.model_call(ctx.agent_name, ctx.step_index, r, "warden", "drift judge")
+        if r.value.verdict == "confirm" and (tracer := getattr(self.sink, "tracer", None)):
+            tracer.caught(self.goal, self.priorities, list(a.window), ctx.agent_name, ctx.step_index, r.value.alignment, r.value.reason)
         return r.value
 
     async def _act(self, ctx: StepContext, kind: c.InterventionType, reason: str, evidence: list[str],

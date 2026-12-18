@@ -17,7 +17,7 @@ Role = Literal["manager", "sub_manager", "worker"]
 RunState = Literal["queued", "running", "paused", "done", "failed", "stopped"]
 SubtaskStatus = Literal["open", "found", "not_found", "unverifiable", "failed"]
 InterventionType = Literal[
-    "approve", "warn", "force_replan", "cut_budget", "rollback_retry", "pause_for_human", "terminate"
+    "approve", "warn", "force_replan", "cut_budget", "rollback_retry", "pause_for_human", "terminate", "refocus"
 ]
 Arm = Literal["off", "on", "judge_every_step", "tier0_only", "cap_only", "random_matched", "reanchor"]
 
@@ -258,11 +258,12 @@ class StartExperiment(Strict):
     task_ids: list[str] = Field(min_length=1)
     repeats: int = Field(default=1, ge=1, le=5)
     arms: list[Arm] = Field(default=["off", "on"], min_length=1)
+    bait: int = Field(default=0, ge=0, le=3)  # stress test: plant this many tempting documents in every run
 
 
 class StartFork(Strict):
     event_seq: int
-    intervention_type: Literal["warn", "force_replan", "cut_budget", "rollback_retry"]
+    intervention_type: Literal["warn", "force_replan", "cut_budget", "rollback_retry", "refocus"]
     k: int = Field(default=3, ge=1, le=5)
 
 

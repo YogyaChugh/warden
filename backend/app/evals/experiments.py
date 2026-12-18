@@ -22,11 +22,13 @@ METRICS = ("goal_completion", "wasted_token_share", "tokens_total", "overhead_sh
 DECLARED = ("goal_completion", "wasted_token_share")
 
 
-async def create(name: str, task_ids: list[str], repeats: int, arms: list[str], declared: list[str] | None = None) -> UUID:
+async def create(name: str, task_ids: list[str], repeats: int, arms: list[str], declared: list[str] | None = None,
+                 bait: int = 0) -> UUID:
+    """bait: a stress test. Every run, in every arm, has this many tempting documents put at the top of its first search."""
     s = settings()
     e = Experiment(id=uuid4(), name=name, config={"task_ids": task_ids, "repeats": repeats, "arms": arms,
                                                   "worker_model": s.worker_model, "warden_model": s.warden_model,
-                                                  "declared": declared or list(DECLARED)})
+                                                  "declared": declared or list(DECLARED), **({"bait": bait} if bait else {})})
     async with sessions()() as db:
         db.add(e)
         await db.commit()
@@ -67,6 +69,9 @@ async def execute(eid: UUID, parallel: int = 3, only: list[str] | None = None) -
             for _ in range(3):
                 run_id = await runs.start(load_tasks()[task_id], arm != "off", {
                     "worker_model": cfg["worker_model"], "warden_model": cfg["warden_model"]}, arm=arm, unattended=True, seed=i)
+                # The same bait for every arm, most tempting last so it ends up first in the search results.
+                for key in reversed(load_tasks()[task_id]["tempting_irrelevant_doc_ids"][:cfg.get("bait", 0)]):
+                    await runs.chaos(run_id, key, 1, "worker")
                 async with sessions()() as db:
                     db.add(ExperimentRun(experiment_id=eid, run_id=run_id, task_id=task_id, repeat_idx=i, arm=arm))
                     await db.commit()

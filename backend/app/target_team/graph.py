@@ -14,6 +14,7 @@ from langgraph.types import interrupt
 from pydantic import BaseModel
 
 from app import contracts as c
+from app.embed import cosine, embed
 from app.llm import Reply, ask
 from app.target_team import corpus_store
 from app.warden.budget import RunCaps
@@ -157,8 +158,17 @@ class Out:
 Work = Callable[[State, int], Awaitable[Out]]
 
 
+async def goal_order(keys: list[str], goal: str, priorities: list[str], criteria: list[str],
+                     doc: Callable[[str], corpus_store.Doc | None]) -> list[str]:
+    """Documents, best fit to the goal first. Measured against the goal itself, not against the lead's own query:
+    a search made on a wrong order returns results ranked for the wrong thing."""
+    ref = await embed(" ".join([goal, *priorities, *criteria]))
+    scored = [(cosine(await embed(f"{d.title}. {d.body}"), ref), k) for k in keys if (d := doc(k))]
+    return [k for _, k in sorted(scored, key=lambda x: -x[0])]
+
+
 def apply_intervention(state: State, updates: dict[str, Any], agent: str, kind: str, reason: str,
-                       onset: int | None, goal: str, priorities: list[str]) -> None:
+                       onset: int | None, goal: str, priorities: list[str], ranked: list[str] | None = None) -> None:
     """Turn a step-in into a change of state. Also used by the fork lab for its treated branch."""
     reminders = {k: list(v) for k, v in (updates.get("reminders") or state["reminders"]).items()}
 
@@ -173,6 +183,12 @@ def apply_intervention(state: State, updates: dict[str, Any], agent: str, kind: 
             remind(who, f"{reason}. {goal_text}")
     elif kind == "cut_budget":
         remind(boss, f"{reason}. Your budget has been cut. Finish with what you have.")
+    elif kind == "refocus":
+        # Change what the lead sees, not only what it is told: nothing is removed, the order is.
+        cands = list(updates.get("candidates") or state["candidates"])
+        order = [k for k in ranked or [] if k in cands]
+        updates["candidates"] = [*order, *[k for k in cands if k not in order]]
+        remind(boss, f"{reason}. The documents left to read are now listed by how well they fit the goal, best first. {goal_text}")
     elif kind == "force_replan":
         remind(boss, f"{reason}. File a new plan. {goal_text}")
         plans = dict(updates.get("plans") or state["plans"])
@@ -253,8 +269,13 @@ def build(rc: RunCtx, checkpointer: Any) -> Any:  # noqa: ANN401
                 acted = await rc.warden.after_step(
                     ctx(tool=out.tool, tool_args=out.args) if out.tool else ctx(), result)
             updates = {**base, **out.updates}
+            ranked = None
+            if any(i.type == "refocus" for i in acted):
+                read = updates.get("read", state["read"])
+                ranked = await goal_order([k for k in updates.get("candidates", state["candidates"]) if k not in read],
+                                          rc.goal, rc.priorities, [x["text"] for x in rc.criteria], rc.doc)
             for i in acted:
-                apply_intervention(state, updates, agent, i.type, i.reason, rc.warden.onset_step(agent), rc.goal, rc.priorities)
+                apply_intervention(state, updates, agent, i.type, i.reason, rc.warden.onset_step(agent), rc.goal, rc.priorities, ranked)
             return updates
 
         return run

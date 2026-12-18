@@ -15,7 +15,7 @@ export function Nav() {
     <header className="border-b border-line">
       <nav aria-label="Main" className="mx-auto flex h-14 max-w-[1600px] items-center gap-1 px-5">
         <Link href="/runs" className="mr-6 text-base font-semibold">Warden</Link>
-        {[["/runs", "Runs"], ["/experiments", "Experiments"], ["/replay", "Replay"]].map(([href, label]) => {
+        {[["/runs", "Runs"], ["/compare", "Side by side"], ["/experiments", "Experiments"], ["/replay", "Replay"]].map(([href, label]) => {
           const here = path.startsWith(href);
           return (
             <Link key={href} href={href} aria-current={here ? "page" : undefined}

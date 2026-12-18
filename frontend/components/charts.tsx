@@ -29,7 +29,7 @@ export function ArmBars({ arms, metric, format }: { arms: ArmRow[]; metric: "goa
 }
 
 export function Frontier({ arms, x, label, format }: { arms: ArmRow[]; x: "cost_list_usd" | "cost_cached_usd" | "seconds"; label: string; format: (n: number) => string }) {
-  const data = arms.filter((a) => a[x] && a.goal_completion).map((a) => ({ arm: a.arm, name: ARMS[a.arm], x: a[x].mean, y: a.goal_completion.mean }));
+  const data = arms.filter((a) => a[x] && a.goal_completion).map((a) => ({ arm: a.arm, name: ARMS[a.arm], x: a[x].mean, y: a.goal_completion.mean })).sort((a, b) => a.x - b.x);
   return (
     <div className="h-72">
       <ResponsiveContainer><ScatterChart margin={{ left: 0, right: 90, top: 20, bottom: 20 }}>
@@ -39,7 +39,8 @@ export function Frontier({ arms, x, label, format }: { arms: ArmRow[]; x: "cost_
         <Tooltip {...tip} formatter={(v, n) => (n === "x" ? [format(Number(v)), label] : [pct(Number(v)), "Goal met"])} labelFormatter={() => ""} />
         <Scatter data={data} isAnimationActive={false}>
           {data.map((d) => <Cell key={d.arm} fill={armColor(d.arm)} stroke="#191919" strokeWidth={2} r={7} />)}
-          <LabelList dataKey="name" position="right" fill="#efefef" fontSize={12} />
+          {/* The arms often land close together, so labels are centred on their point at alternating heights, left to right. */}
+          <LabelList dataKey="name" content={(p) => <text x={Number(p.x) + 7} y={Number(p.y) + [-10, 34, -28][(p.index ?? 0) % 3]} textAnchor="middle" fill="#efefef" fontSize={12}>{p.value}</text>} />
         </Scatter>
       </ScatterChart></ResponsiveContainer>
     </div>

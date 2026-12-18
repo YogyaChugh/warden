@@ -255,3 +255,30 @@ async def test_a_lead_out_of_budget_hands_back_what_it_has(client, monkeypatch):
 async def test_a_plan_gets_at_least_what_a_healthy_run_needs(client, run_id):
     run = (await client.get(f"/api/runs/{run_id}")).json()
     assert all(b["tokens_limit"] >= 10_000 for b in run["budgets"])
+
+
+async def test_saved_experiments_show_without_their_runs(client):
+    """A new database still shows the experiments kept in results/, marked as saved."""
+    listed = {e["name"]: e for e in (await client.get("/api/experiments")).json() if e.get("saved")}
+    assert {"v2", "v3", "v4"} <= set(listed) and listed["v4"]["saved"] == "results/v4.json"
+    e = (await client.get(f"/api/experiments/{listed['v4']['id']}")).json()
+    assert e["progress"] == {"done": 90, "total": 90} and {c["metric"] for c in e["comparisons"]} >= {"tokens_total"}
+    forks = (await client.get(f"/api/experiments/{listed['v2']['id']}/causal")).json()
+    assert {f["type"] for f in forks} == {"cut_budget", "force_replan", "rollback_retry", "warn"}
+    assert (await client.post(f"/api/experiments/{listed['v4']['id']}/langfuse")).json()["error"]["code"] == "runs_not_here"
+
+
+async def test_refocus_is_the_first_step_in_when_switched_on(client):
+    """Off by default. With refocus on, the first confirmed drift re-ranks the reading list instead of climbing the ladder."""
+    from app.runner.manager import runs
+    from app.target_team.tasks_loader import load_tasks
+
+    async def kinds(warden: dict) -> list[str]:
+        rid = await runs.start(load_tasks()["task_03"], True, {"worker_model": "fake:scripted", "warden": warden},
+                               arm="judge_every_step", unattended=True)
+        await runs.wait(rid)
+        assert (await client.get(f"/api/runs/{rid}")).json()["status"] in ("done", "stopped")
+        return [i["type"] for i in (await client.get(f"/api/runs/{rid}/interventions")).json() if i["applied"]]
+
+    assert "refocus" not in await kinds({})
+    assert "refocus" in await kinds({"refocus": True})

@@ -82,3 +82,21 @@ async def test_fork_runs_both_branches(client, looping, kind):
 async def test_a_run_level_event_cannot_be_forked(client, run_id):
     r = await client.post(f"/api/runs/{run_id}/forks", json={"event_seq": 1, "intervention_type": "warn"})
     assert r.status_code == 409
+
+
+async def test_a_stress_experiment_baits_every_run_the_same(client):
+    from app.evals import experiments
+    from app.runner.events import bus
+    from app.target_team.tasks_loader import load_tasks
+
+    eid = await experiments.create("stress", ["task_03"], 1, ["off", "on"], bait=2)
+    await experiments.execute(eid)
+    want = load_tasks()["task_03"]["tempting_irrelevant_doc_ids"][:2]
+    found = await experiments.rows(eid)
+    assert len(found) == 2
+    for _, run in found:
+        events = await bus.history(run.id)
+        assert sorted(e.payload["doc_key"] for e in events if e.type == "chaos_injected") == sorted(want)
+        first = next(e for e in events if e.type == "tool_result" and e.payload.get("tool") == "search_corpus")
+        assert first.payload["result_summary"].split(", ")[:2] == want  # the bait leads the first search
+    assert (await experiments.summary(eid))["config"]["bait"] == 2

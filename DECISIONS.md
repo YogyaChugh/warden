@@ -121,3 +121,34 @@ v1 stays on `main` as measured. Its remaining 150 runs were paused, not discarde
 - **v4 result: the claim does not hold.** Tokens per run, on against off: -2,874 (range -7,854 to +1,993),
   corrected p 1.0. Goal met 81% against 78%. On against cap_only: +7,024 tokens, corrected p 0.47.
   `results/v4.json`. No further tests were run.
+
+### Langfuse evals, added after the tests (17 Dec)
+No result above changes; this only shows them somewhere else.
+- **Postgres stays the truth.** Langfuse is sent copies. A run never waits for it, and a failure there is logged and ignored.
+- **One Langfuse experiment run per arm**, one item per task, each item the mean of its repeats. That matches
+  the statistics, which are paired by task. The paired p-values are attached to the Warden run as run-level scores.
+- **Old runs are replayed as traces** from the stored events, so their times in Langfuse are the time of the
+  copy, not of the run. Tokens, costs and order are the real ones.
+- **A caught drift becomes a test case, labelled by the judge itself.** That makes it a check that a later judge
+  still catches what this one caught, not proof the catch was right. The item says so until a person reviews it.
+- **Tested against a stand-in server**, through the real SDK. Not yet run against a real Langfuse project.
+- **A new database shows the saved summaries in `results/`**, marked as saved, so the dashboard is not empty on
+  a fresh copy. Their individual runs cannot be opened there.
+- **The judge gate fails on rates, not on single cases.** The judge agreed with itself on 48 of 55 repeated
+  items, so failing on any one changed answer would fail at random. A measure may fall 5 points below the
+  accepted baseline; cases that flipped from right to wrong are listed for a person to read. No baseline is
+  committed: the first real run with `--accept` sets it.
+
+### Four changes aimed at the result, built but not measured (17 Dec)
+All four are off by default. The v1 to v4 numbers were produced without them and still stand.
+- **Stress experiments plant the same bait in every arm.** The bait is the task's own list of tempting, useless
+  documents, so it is not chosen to suit Warden. A stress result is a claim about runs under pressure only and
+  must be reported next to the normal one, never in place of it.
+- **`refocus` re-orders, it never deletes.** The fork lab showed every existing step-in harms about as often as
+  it rescues. The cheapest thing left to try is one that cannot throw work away. It replaces only the first
+  rung of the ladder; a second confirmed drift climbs as before. Whether it helps is unknown until forks are run.
+- **Judge votes must be unanimous to confirm drift.** This trades missed drift for fewer false alarms, which is
+  the side the probe says is broken. Each vote is a full judge call, so overhead rises with the count.
+- **The drop-in only watches and stops.** Stepping in needs to know the graph's state; guessing would be worse
+  than the step-ins already shown not to help.
+- **Not run with a real model or the real embedding model here.** The tests use the simulated models.

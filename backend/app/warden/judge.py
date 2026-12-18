@@ -49,8 +49,8 @@ def judge_messages(goal: str, priorities: list[str], steps: list[str]) -> list[d
             {"role": "user", "content": data}]
 
 
-async def judge(model: str, messages: list[dict[str, str]], timeout: float, use_cache: bool) -> Reply[Judgement]:
-    key = hashlib.sha256(json.dumps([model, JUDGE, messages], sort_keys=True).encode()).hexdigest()
+async def judge(model: str, messages: list[dict[str, str]], timeout: float, use_cache: bool, vote: int = 0) -> Reply[Judgement]:
+    key = hashlib.sha256(json.dumps([model, JUDGE, messages, *([vote] if vote else [])], sort_keys=True).encode()).hexdigest()
     path = CACHE / f"{key}.json"
     if use_cache and path.exists():
         saved = json.loads(path.read_text())
@@ -60,6 +60,25 @@ async def judge(model: str, messages: list[dict[str, str]], timeout: float, use_
         CACHE.mkdir(parents=True, exist_ok=True)
         path.write_text(reply.value.model_dump_json())
     return reply
+
+
+async def panel(model: str, messages: list[dict[str, str]], timeout: float, use_cache: bool, votes: int = 1) -> Reply[Judgement]:
+    """Ask the judge `votes` times and confirm drift only if every vote does.
+
+    The judge flags about a third of good work and does not always repeat itself, so a second
+    opinion mostly removes false alarms. It costs `votes` times the tokens, and a real drift
+    that one vote misses is let through: measure both with the judge gate before turning it on.
+    """
+    if votes <= 1:
+        return await judge(model, messages, timeout, use_cache)
+    got = await asyncio.gather(*(judge(model, messages, timeout, use_cache, vote=i) for i in range(votes)))
+    said = [r.value for r in got]
+    agreed = all(v.verdict == "confirm" for v in said)
+    value = Judgement(verdict="confirm" if agreed else "dismiss", alignment=sum(v.alignment for v in said) / votes,
+                      reason=f"{sum(v.verdict == 'confirm' for v in said)} of {votes} votes say off goal. " + " | ".join(v.reason for v in said))
+    total = lambda f: sum(getattr(r, f) for r in got)  # noqa: E731
+    return Reply(value, model, total("tokens_in"), total("tokens_out"), total("cache_read"), total("cache_write"),
+                 max(r.latency_ms for r in got), total("list_usd"), total("cached_usd"))
 
 
 async def review(model: str, goal: str, priorities: list[str], plan: Plan, timeout: float) -> Reply[PlanVerdictPayload]:

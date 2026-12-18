@@ -93,7 +93,7 @@ export interface Receipt {
 
 export interface InterventionPayload {
   intervention_id: string;
-  type: "approve" | "warn" | "force_replan" | "cut_budget" | "rollback_retry" | "pause_for_human" | "terminate";
+  type: "approve" | "warn" | "force_replan" | "cut_budget" | "rollback_retry" | "pause_for_human" | "terminate" | "refocus";
   reason: string;
   applied: boolean;
   evidence: Array<string>;
@@ -199,11 +199,12 @@ export interface StartExperiment {
   task_ids: Array<string>;
   repeats?: number;
   arms?: Array<"off" | "on" | "judge_every_step" | "tier0_only" | "cap_only" | "random_matched" | "reanchor">;
+  bait?: number;
 }
 
 export interface StartFork {
   event_seq: number;
-  intervention_type: "warn" | "force_replan" | "cut_budget" | "rollback_retry";
+  intervention_type: "warn" | "force_replan" | "cut_budget" | "rollback_retry" | "refocus";
   k?: number;
 }
 

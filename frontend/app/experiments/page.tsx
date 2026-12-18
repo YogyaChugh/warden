@@ -14,9 +14,10 @@ export default function Experiments() {
   const [which, setWhich] = useState("all");
   const [repeats, setRepeats] = useState(1);
   const [arms, setArms] = useState(["off", "on"]);
+  const [bait, setBait] = useState(0);
   const ids = (tasks.data ?? []).map((t) => t.id).filter((t) => which === "all" || (which === "tune") === (Number(t.slice(5)) <= 6));
   const start = useMutation({
-    mutationFn: () => post<{ experiment_id: string }>("/experiments", { name, task_ids: ids, repeats, arms }),
+    mutationFn: () => post<{ experiment_id: string }>("/experiments", { name, task_ids: ids, repeats, arms, bait }),
     onSuccess: (r) => router.push(`/experiments/${r.experiment_id}`),
   });
   return (
@@ -24,8 +25,8 @@ export default function Experiments() {
       <div className="grid items-start gap-5 lg:grid-cols-[1fr_22rem]">
         <Card>{list.error ? <Problem error={list.error} /> : !list.data ? <Loading what="experiments" /> : !list.data.length ? <Empty>No experiments yet. Start one with the form.</Empty> : (
           <Table head={["Name", "Status", "Size", "Started"]}>{list.data.map((e) => (
-            <tr key={e.id}><td><Link className="underline-offset-4 hover:underline" href={`/experiments/${e.id}`}>{e.name}</Link>{simulated(e.config.worker_model) && <span className="text-warn"> · simulated</span>}</td>
-              <td><StatusChip status={e.status} /></td><td>{e.config.task_ids.length} tasks × {e.config.arms.length} modes × {e.config.repeats}</td><td className="text-soft">{new Date(e.created_at).toLocaleString()}</td></tr>
+            <tr key={e.id}><td><Link className="underline-offset-4 hover:underline" href={`/experiments/${e.id}`}>{e.name}</Link>{simulated(e.config.worker_model) && <span className="text-warn"> · simulated</span>}{e.saved && <span className="text-soft"> · saved results</span>}</td>
+              <td><StatusChip status={e.status} /></td><td>{e.config.task_ids.length} tasks × {e.config.arms.length} modes × {e.config.repeats}{e.config.bait ? ` · bait ${e.config.bait}` : ""}</td><td className="text-soft">{new Date(e.created_at).toLocaleString()}</td></tr>
           ))}</Table>)}</Card>
         <Card title="Start an experiment">
           <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); start.mutate(); }}>
@@ -34,6 +35,7 @@ export default function Experiments() {
             <Field label="Repeats"><input type="number" min={1} max={5} className={input} value={repeats} onChange={(e) => setRepeats(Number(e.target.value))} /></Field>
             <fieldset className="space-y-1"><legend className="mb-1 text-[13px] text-soft">Modes to compare</legend>{Object.entries(ARMS).map(([k, v]) => (
               <label key={k} className="flex items-center gap-2"><input type="checkbox" checked={arms.includes(k)} onChange={(e) => setArms(e.target.checked ? [...arms, k] : arms.filter((a) => a !== k))} />{v}</label>))}</fieldset>
+            <Field label="Stress test: tempting documents planted in every run"><input type="number" min={0} max={3} className={input} value={bait} onChange={(e) => setBait(Number(e.target.value))} /></Field>
             {start.error && <Problem error={start.error} />}
             <Button kind="primary" type="submit" disabled={start.isPending || !arms.length || !ids.length}>Start {ids.length * repeats * arms.length} runs</Button>
           </form>

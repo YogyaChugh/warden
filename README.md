@@ -1,8 +1,27 @@
 # Warden
 
-A watchdog for teams of AI agents. It watches a three-level team while it works, notices when
-someone wanders off the goal, and steps in: a warning, a new plan, a smaller budget, or a person.
-Then it checks whether stepping in actually helped.
+A watchdog for teams of AI agents. Seven agents (a manager, two leads, four workers) research a question
+together. Warden watches every step, notices when someone wanders off the goal, and steps in: a warning, a
+new plan, a smaller budget, or a person. Then it measures whether stepping in helped, and reports the answer
+even when the answer is no.
+
+![The v4 experiment in the dashboard: Warden off, Warden on, and a plain cap, 30 real runs each](docs/img/experiment-v4.png)
+
+## What is in the box
+
+| Asked for | What is here | Where |
+| --- | --- | --- |
+| Agents, with LangGraph | A seven-agent team as one LangGraph graph, checkpointed in Postgres so any moment of a run can be forked and replayed | `backend/app/target_team/graph.py`, `backend/app/runner/manager.py` |
+| LangChain | Chat models are opened through LangChain's `init_chat_model`, behind one guarded entry point (free-model check, spend cap, token accounting) | `backend/app/llm.py` |
+| The watchdog | Plan gate, code-enforced budgets, free checks for loops and stalls, a drift detector per agent, an LLM judge, six kinds of step-in | `backend/app/warden/` |
+| Evals in Langfuse | Tasks as a dataset, each experiment arm as a Langfuse experiment run with scores, the drift judge graded on a labelled dataset, every caught drift saved as a new test case, and a gate that fails a judge that got worse | `backend/app/evals/langfuse_evals.py` |
+| Back end with APIs | FastAPI, 28 endpoints, live event stream (SSE), Postgres, Alembic | `backend/app/api/routes.py` |
+| Front end | Next.js dashboard: live run page, off and on side by side, experiments, replay of real failures | `frontend/` |
+
+Try it in two minutes, with no key and no network: start it ([Run it](#run-it)), open **Side by side**, and
+press **Start both**. The same task runs twice on one screen, with Warden off and with it on, on a simulated
+team that gets stuck. The Experiments page
+already shows the real results below, read from `results/`.
 
 ## The problem
 
@@ -62,8 +81,9 @@ of the time (chance is 4%) and within three steps 40%. It named the right agent 
 always guessing "websurfer" (57%).
 
 **Not done:** the other four comparison methods (judge at every step, free checks only, random step-ins,
-repeated reminders); 150 runs were planned and paused. Docker, Langfuse and OpenTelemetry export were not
-tested or built.
+repeated reminders); 150 runs were planned and paused. Docker has not been tested. The Langfuse evals are
+tested through the real SDK against a stand-in server (`backend/tests/langfuse_stub.py`), not yet against a
+real Langfuse project.
 <!-- /results -->
 
 ## How it works
@@ -94,14 +114,80 @@ flowchart TB
 - **The fork lab** replays one moment twice, with and without a step-in, and counts rescues and harms.
 
 Why each choice was made: [DECISIONS.md](DECISIONS.md). Full spec: [docs/SPEC.pdf](docs/SPEC.pdf).
-Full report: [docs/REPORT.md](docs/REPORT.md). Six-minute demo: [docs/DEMO.md](docs/DEMO.md).
+Full report: [docs/REPORT.md](docs/REPORT.md). Seven-minute demo: [docs/DEMO.md](docs/DEMO.md).
+
+## Evals in Langfuse
+
+Postgres stays the source of truth. Langfuse gets the same numbers, in the shape its own tools expect.
+Put `LANGFUSE_PUBLIC_KEY` and `LANGFUSE_SECRET_KEY` in `.env` (a free Langfuse Cloud project is enough), then:
+
+    cd backend
+    uv run python ../scripts/lab.py langfuse v4          # a finished experiment: one Langfuse experiment run per arm
+    uv run python ../scripts/lab.py langfuse-judge v2    # grade the drift judge; the name labels this run
+
+| In Langfuse | What it holds |
+| --- | --- |
+| Dataset `warden-tasks` | The 40 tasks. The expected output is the answer key the agents never see |
+| Experiment runs, such as `v4 · Warden on` | One item per task, scored on goal met, wasted tokens, tokens and overhead. Run-level scores carry the arm means and the paired, Holm-corrected p-values, so Langfuse shows the same verdict as the dashboard |
+| Traces | One session per run: every model call (with tokens and list price), tool call and Warden decision |
+| Dataset `warden-judge-probe` | Labelled steps for the judge: a document that helps, or one that only looks relevant |
+| Dataset `warden-caught-drift` | Every drift the judge confirms in a live run becomes an item here, linked to its trace. Run `langfuse-judge NAME --dataset warden-caught-drift` to hold the next judge to them. The label is the judge's own until a person reviews it |
+
+**A gate for the judge.** Before a changed judge prompt or model goes out, grade it and hold it to the last
+accepted run on the same dataset:
+
+    uv run python ../scripts/lab.py langfuse-gate baseline --accept                       # once: record the baseline
+    uv run python ../scripts/lab.py langfuse-gate new-prompt                              # exit 1 if it got worse
+    uv run python ../scripts/lab.py langfuse-gate new-prompt --dataset warden-caught-drift
+
+It fails when sensitivity or specificity falls more than 5 points below the baseline in `results/judge-gate.json`,
+and lists the cases the judge used to get right and now gets wrong. Both runs sit side by side in Langfuse.
+So the loop closes: Warden catches a drift, the catch becomes a test, and the next judge has to pass it.
+
+New experiments are sent when they finish. The experiment page also has a **Send to Langfuse** button.
+
+## Built after the tests
+
+The tests said the alarm works and the step-ins do not. These four changes go at that, in order. Each is tested
+with the simulated model and **off by default**, so no number above changes. Only the first has been run with a
+real model so far.
+
+**First stress result (`stress-v1`, 18 Dec).** The same ten tasks as version 4, two tempting documents planted
+in every run, one run per task and arm, 30 real runs. Saved in `results/stress-v1.json`.
+
+| | Warden off | Warden on | Cap only |
+| --- | --- | --- | --- |
+| Goal met | 76% | 82% | 82% |
+| Wasted tokens | 8.1% | 5.2% | 9.4% |
+| Tokens per run | 41,455 | 34,935 | 29,513 |
+
+Under pressure Warden wasted the least, and the plain cap did not reduce waste at all. **None of the differences
+is significant** (every Holm-corrected p is 1.0), so this is a direction, not a result: it needs more repeats.
+The cap is still the cheapest way to the same goal completion.
+
+| Change | Why | How to measure it |
+| --- | --- | --- |
+| **Stress experiments** (`--bait N`, or "Bait" on the Experiments page) | On the easy tasks there was little to save. This plants N tempting, useless documents in every run of every arm, so every arm faces the same trap | `lab.py run stress --arms off,on,cap_only --tasks heldout --repeats 3 --bait 2` |
+| **A step-in that removes nothing** (`refocus: true` in `config/warden.yaml`) | Reminders, restarts and rollbacks cost more than they saved. `refocus` only re-orders the documents left to read, best fit to the goal first, and tells the lead | `lab.py forks NAME` replays caught moments with and without it and reports rescued and harmed |
+| **A stricter judge** (`judge_votes: 2`, or `--judge-model`) | 4 to 6 of 10 on-goal steps were called drift. With votes, drift needs every vote. A judge from another model family may not share the worker's blind spots | `lab.py langfuse-gate two-votes --votes 2` holds it to the accepted baseline |
+| **A drop-in for any LangGraph graph** (`app/warden/dropin.py`) | Warden was wired into one team. `Watch` wraps any compiled graph's stream | See below |
+
+    from app.warden.dropin import Watch
+
+    watch = Watch(goal="Why are engineers leaving?", judge_model="openai:gpt-4o-mini")
+    async for node, update, finding in watch.astream(graph, inputs):
+        if finding.off_goal:
+            print(node, finding.reason)      # by default the stream also stops here
+
+The drop-in watches and stops. It does not rewrite another graph's state, because it cannot know how.
 
 ## Run it
 
     docker compose up
 
 Then open http://localhost:3000, press **New run**, and pick a simulated model: no key needed.
-(Docker has not been tested yet; the machine this was built on has none.)
+(Docker has not been tested yet; the machine this was built on has none. The first start downloads a small
+embedding model, so it needs the network once.)
 
 Without Docker, in two terminals:
 

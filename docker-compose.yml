@@ -14,6 +14,7 @@ services:
       FAKE_DELAY: "0.7"
       DATABASE_URL: postgresql+psycopg://warden:warden@postgres:5432/warden
     ports: ["127.0.0.1:8000:8000"]
+    volumes: ["./results:/results:ro"]   # saved experiment results, shown when the database is new
     depends_on: {postgres: {condition: service_healthy}}
   frontend:
     build: frontend

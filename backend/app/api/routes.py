@@ -25,7 +25,8 @@ from app.db.models import (
     Run,
 )
 from app.db.session import sessions
-from app.evals import experiments, forks, whowhen
+from app.evals import experiments, forks, langfuse_evals, whowhen
+from app.evals.tracing import tracer
 from app.runner.events import bus
 from app.runner.manager import runs
 from app.target_team.corpus_store import docs
@@ -211,20 +212,60 @@ async def start_experiment(req: c.StartExperiment) -> dict[str, str]:
     for t in req.task_ids:
         if t not in load_tasks():
             raise ApiError(404, "task_not_found", f"No task {t!r}")
-    eid = await experiments.create(req.name, req.task_ids, req.repeats, list(req.arms))
-    later(experiments.execute(eid))
+    eid = await experiments.create(req.name, req.task_ids, req.repeats, list(req.arms), bait=req.bait)
+
+    async def work() -> None:
+        await experiments.execute(eid)
+        if tracer.client:  # runs were traced live; add the experiment itself
+            await langfuse_evals.push(eid, traces=False)
+    later(work())
     return {"experiment_id": str(eid)}
+
+
+@api.get("/langfuse")
+async def langfuse_status() -> dict[str, Any]:
+    return {"configured": tracer.client is not None, "host": settings().langfuse_host if tracer.client else None}
+
+
+@api.post("/experiments/{experiment_id}/langfuse")
+async def send_to_langfuse(experiment_id: UUID, traces: bool = True) -> dict[str, str]:
+    """Copy a finished experiment into Langfuse: one experiment run per arm. Returns their addresses."""
+    if (await find_summary(experiment_id)).get("saved"):
+        raise ApiError(409, "runs_not_here", "Only the summary of this experiment is here, not its runs")
+    try:
+        return await langfuse_evals.push(experiment_id, traces=traces)
+    except langfuse_evals.NotConfigured as e:
+        raise ApiError(409, "langfuse_not_configured", str(e)) from e
+
+
+RESULTS = CONFIG_PATH.parents[2] / "results"
+
+
+def saved_experiments() -> dict[str, dict[str, Any]]:
+    """Experiment summaries kept in results/, so a fresh copy of the repo can show them without their runs."""
+    out = {}
+    for f in sorted(RESULTS.glob("*.json")):
+        try:
+            d = json.loads(f.read_text() or "null")
+        except ValueError:
+            continue
+        if isinstance(d, dict) and {"id", "name", "config", "arms", "runs"} <= d.keys():
+            out[d["id"]] = d | {"saved": f"results/{f.name}"}
+    return out
 
 
 @api.get("/experiments")
 async def list_experiments() -> list[dict[str, Any]]:
     async with sessions()() as db:
-        found = (await db.scalars(select(Experiment).order_by(Experiment.created_at.desc()))).all()
-    return [columns(e) for e in found]
+        found = [columns(e) for e in (await db.scalars(select(Experiment).order_by(Experiment.created_at.desc()))).all()]
+    here = {str(e["id"]) for e in found}
+    saved = [{k: d[k] for k in ("id", "name", "status", "created_at", "config", "saved")}
+             for i, d in saved_experiments().items() if i not in here]
+    return found + sorted(saved, key=lambda d: str(d["created_at"]), reverse=True)
 
 
 async def find_summary(experiment_id: UUID) -> dict[str, Any]:
-    got = await experiments.summary(experiment_id)
+    got = await experiments.summary(experiment_id) or saved_experiments().get(str(experiment_id))
     if got is None:
         raise ApiError(404, "experiment_not_found", f"No experiment {experiment_id}")
     return got
@@ -243,7 +284,10 @@ async def get_frontier(experiment_id: UUID) -> list[dict[str, Any]]:
 
 @api.get("/experiments/{experiment_id}/causal")
 async def get_causal(experiment_id: UUID) -> list[dict[str, Any]]:
-    await find_summary(experiment_id)
+    e = await find_summary(experiment_id)
+    if e.get("saved"):
+        f = RESULTS / f"forks-{e['name']}.json"
+        return json.loads(f.read_text()) if f.exists() else []
     return await forks.causal(experiment_id)
 
 
@@ -314,5 +358,5 @@ async def get_replay(replay_id: UUID) -> dict[str, Any]:
 @api.get("/results")
 async def get_results() -> dict[str, Any]:
     """Saved results of the offline tests (judge report card, Who&When, leak test)."""
-    folder = CONFIG_PATH.parents[2] / "results"
+    folder = RESULTS
     return {p.stem: json.loads(p.read_text()) for p in sorted(folder.glob("*.json"))}
