@@ -120,6 +120,9 @@ async def push(eid: UUID, traces: bool = True) -> dict[str, str]:
             for ev in await bus.history(r.id):
                 t.event(ev)
             tracer.scores(r.id, {k: v for k, v in experiments.measures(r).items() if k in SCORES})
+            # A run is a few hundred spans and the SDK's queue holds about 2,000: send each run before the next,
+            # or a large experiment overflows it and spans are dropped.
+            await asyncio.to_thread(lf.flush)
         cells[x.arm][x.task_id].append({
             "run_id": str(r.id), "try": x.repeat_idx + 1, "status": r.status, "final_report": r.final_report,
             "trace": lf.get_trace_url(trace_id=trace_id), **experiments.measures(r)})

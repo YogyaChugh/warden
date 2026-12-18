@@ -25,7 +25,7 @@ even when the answer is no.
 ## Run it
 
 You need [uv](https://docs.astral.sh/uv/getting-started/installation/) and [Node 20 or newer](https://nodejs.org).
-Nothing else: no API key, no Docker, no database to install.
+Nothing else: no API key and no database to install. (Or use Docker; see below.)
 
     git clone https://github.com/YogyaChugh/warden.git
     cd warden
@@ -68,7 +68,8 @@ Two terminals, which is all `start.sh` does:
     cd backend && uv sync && uv run python ../scripts/dev.py
     cd frontend && npm ci && npm run build && npm start
 
-Docker: `docker compose up`. The files are there but have not been tested, so prefer `./start.sh`.
+Docker: `docker compose up`, then open http://localhost:3000. Tested: the images build, the stack starts, the real runs
+play back and a simulated run finishes. OpenCode models are not available inside Docker; use a key-based model there.
 
 ### Tests and experiments
 
@@ -159,9 +160,7 @@ of the time (chance is 4%) and within three steps 40%. It named the right agent 
 always guessing "websurfer" (57%).
 
 **Not done:** the other four comparison methods (judge at every step, free checks only, random step-ins,
-repeated reminders); 150 runs were planned and paused. Docker has not been tested. The Langfuse evals are
-tested through the real SDK against a stand-in server (`backend/tests/langfuse_stub.py`), not yet against a
-real Langfuse project.
+repeated reminders); 150 runs were planned and paused.
 <!-- /results -->
 
 ## How it works
@@ -218,9 +217,15 @@ accepted run on the same dataset:
     uv run python ../scripts/lab.py langfuse-gate new-prompt                              # exit 1 if it got worse
     uv run python ../scripts/lab.py langfuse-gate new-prompt --dataset warden-caught-drift
 
-It fails when sensitivity or specificity falls more than 5 points below the baseline in `results/judge-gate.json`,
+The accepted baseline, run on Langfuse Cloud on 18 Dec with the real judge on all 160 labelled steps: it caught 78 of 80
+off-goal steps (97.5%) and left 59 of 80 on-goal steps alone (74%).
+
+The gate fails when sensitivity or specificity falls more than 5 points below that baseline in `results/judge-gate.json`,
 and lists the cases the judge used to get right and now gets wrong. Both runs sit side by side in Langfuse.
 So the loop closes: Warden catches a drift, the catch becomes a test, and the next judge has to pass it.
+
+Run against a real Langfuse Cloud project: `stress-v1` was sent as three experiment runs with traces, and the judge
+baseline above was recorded there. The automated tests use a stand-in server (`backend/tests/langfuse_stub.py`).
 
 New experiments are sent when they finish. The experiment page also has a **Send to Langfuse** button.
 
