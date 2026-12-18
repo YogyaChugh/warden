@@ -25,7 +25,7 @@ even when the answer is no.
 ## Run it
 
 You need [uv](https://docs.astral.sh/uv/getting-started/installation/) and [Node 20 or newer](https://nodejs.org).
-Nothing else: no API key, no Docker, no database to install.
+Nothing else: no API key and no database to install. (Or use Docker; see below.)
 
     git clone https://github.com/YogyaChugh/warden.git
     cd warden
@@ -68,7 +68,8 @@ Two terminals, which is all `start.sh` does:
     cd backend && uv sync && uv run python ../scripts/dev.py
     cd frontend && npm ci && npm run build && npm start
 
-Docker: `docker compose up`. The files are there but have not been tested, so prefer `./start.sh`.
+Docker: `docker compose up`, then open http://localhost:3000. Tested: the images build, the stack starts, the real runs
+play back and a simulated run finishes. OpenCode models are not available inside Docker; use a key-based model there.
 
 ### Tests and experiments
 
@@ -159,7 +160,7 @@ of the time (chance is 4%) and within three steps 40%. It named the right agent 
 always guessing "websurfer" (57%).
 
 **Not done:** the other four comparison methods (judge at every step, free checks only, random step-ins,
-repeated reminders); 150 runs were planned and paused. Docker has not been tested. The Langfuse evals are
+repeated reminders); 150 runs were planned and paused. The Langfuse evals are
 tested through the real SDK against a stand-in server (`backend/tests/langfuse_stub.py`), not yet against a
 real Langfuse project.
 <!-- /results -->
