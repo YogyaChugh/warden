@@ -1,0 +1,11 @@
+.git
+.env
+.devdb
+.shots
+**/.venv
+**/node_modules
+**/.next
+**/__pycache__
+**/.pytest_cache
+**/.ruff_cache
+docs/demo.mp4
