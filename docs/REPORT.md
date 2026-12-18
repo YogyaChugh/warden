@@ -96,7 +96,8 @@ steps 40%. It named the right agent 52%, no better than always guessing "websurf
 - **Not done:** four of the six comparison methods in the spec (judge at every step, free checks only,
   random step-ins, repeated reminders). 150 runs were planned and paused. The Langfuse
   evals (dataset, experiment runs, judge test, caught drifts as test cases) are tested through the real SDK
-  against a stand-in server, not yet against a real Langfuse project.
+  against a stand-in server, and were run once against a real Langfuse Cloud project (the `stress-v1` experiment and
+  the judge baseline in `results/judge-gate.json`).
 - **A version pin:** OpenCode was upgraded by the machine mid-project and changes the token counts, so all
   runs use a private copy of 2.2.2.
 

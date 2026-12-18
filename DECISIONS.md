@@ -131,13 +131,15 @@ No result above changes; this only shows them somewhere else.
   copy, not of the run. Tokens, costs and order are the real ones.
 - **A caught drift becomes a test case, labelled by the judge itself.** That makes it a check that a later judge
   still catches what this one caught, not proof the catch was right. The item says so until a person reviews it.
-- **Tested against a stand-in server**, through the real SDK. Not yet run against a real Langfuse project.
+- **Tested against a stand-in server**, through the real SDK. On 18 Dec it was run against a real Langfuse Cloud
+  project. That found one fault the stand-in could not: copying 30 runs at once overflowed the SDK's span queue and
+  dropped spans. Each run is now sent before the next is replayed.
 - **A new database shows the saved summaries in `results/`**, marked as saved, so the dashboard is not empty on
   a fresh copy. Their individual runs cannot be opened there.
 - **The judge gate fails on rates, not on single cases.** The judge agreed with itself on 48 of 55 repeated
   items, so failing on any one changed answer would fail at random. A measure may fall 5 points below the
-  accepted baseline; cases that flipped from right to wrong are listed for a person to read. No baseline is
-  committed: the first real run with `--accept` sets it.
+  accepted baseline; cases that flipped from right to wrong are listed for a person to read. The baseline in `results/judge-gate.json` is the real judge on
+  18 Dec: 78 of 80 off-goal steps caught, 59 of 80 on-goal steps left alone.
 
 ### Four changes aimed at the result, built but not measured (17 Dec)
 All four are off by default. The v1 to v4 numbers were produced without them and still stand.

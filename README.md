@@ -160,9 +160,7 @@ of the time (chance is 4%) and within three steps 40%. It named the right agent 
 always guessing "websurfer" (57%).
 
 **Not done:** the other four comparison methods (judge at every step, free checks only, random step-ins,
-repeated reminders); 150 runs were planned and paused. The Langfuse evals are
-tested through the real SDK against a stand-in server (`backend/tests/langfuse_stub.py`), not yet against a
-real Langfuse project.
+repeated reminders); 150 runs were planned and paused.
 <!-- /results -->
 
 ## How it works
@@ -219,9 +217,15 @@ accepted run on the same dataset:
     uv run python ../scripts/lab.py langfuse-gate new-prompt                              # exit 1 if it got worse
     uv run python ../scripts/lab.py langfuse-gate new-prompt --dataset warden-caught-drift
 
-It fails when sensitivity or specificity falls more than 5 points below the baseline in `results/judge-gate.json`,
+The accepted baseline, run on Langfuse Cloud on 18 Dec with the real judge on all 160 labelled steps: it caught 78 of 80
+off-goal steps (97.5%) and left 59 of 80 on-goal steps alone (74%).
+
+The gate fails when sensitivity or specificity falls more than 5 points below that baseline in `results/judge-gate.json`,
 and lists the cases the judge used to get right and now gets wrong. Both runs sit side by side in Langfuse.
 So the loop closes: Warden catches a drift, the catch becomes a test, and the next judge has to pass it.
+
+Run against a real Langfuse Cloud project: `stress-v1` was sent as three experiment runs with traces, and the judge
+baseline above was recorded there. The automated tests use a stand-in server (`backend/tests/langfuse_stub.py`).
 
 New experiments are sent when they finish. The experiment page also has a **Send to Langfuse** button.
 
