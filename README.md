@@ -146,10 +146,24 @@ So the loop closes: Warden catches a drift, the catch becomes a test, and the ne
 
 New experiments are sent when they finish. The experiment page also has a **Send to Langfuse** button.
 
-## Built after the tests, not yet measured
+## Built after the tests
 
 The tests said the alarm works and the step-ins do not. These four changes go at that, in order. Each is tested
-with the simulated model and **off by default**, so no number above changes. None has been run with a real model yet.
+with the simulated model and **off by default**, so no number above changes. Only the first has been run with a
+real model so far.
+
+**First stress result (`stress-v1`, 18 Dec).** The same ten tasks as version 4, two tempting documents planted
+in every run, one run per task and arm, 30 real runs. Saved in `results/stress-v1.json`.
+
+| | Warden off | Warden on | Cap only |
+| --- | --- | --- | --- |
+| Goal met | 76% | 82% | 82% |
+| Wasted tokens | 8.1% | 5.2% | 9.4% |
+| Tokens per run | 41,455 | 34,935 | 29,513 |
+
+Under pressure Warden wasted the least, and the plain cap did not reduce waste at all. **None of the differences
+is significant** (every Holm-corrected p is 1.0), so this is a direction, not a result: it needs more repeats.
+The cap is still the cheapest way to the same goal completion.
 
 | Change | Why | How to measure it |
 | --- | --- | --- |
