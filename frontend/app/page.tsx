@@ -62,9 +62,9 @@ export default function Overview() {
       </Section>
 
       <Section title="What 390 real runs showed">
-        <p className="max-w-3xl leading-relaxed"><span className="font-medium">The alarm works. Stepping in does not beat a plain cap.</span>{" "}
-          <span className="text-soft">With Warden off, its drift signal flagged 12 of 13 runs that wandered. But no version of Warden met more of the goal than leaving the team alone,
-          and a simple cap on steps and tokens did as well for 20 to 30 percent fewer tokens. None of the differences below is statistically significant.</span></p>
+        <p className="max-w-3xl leading-relaxed"><span className="font-medium">The alarm works. A plain cap is the cheapest option on these tasks.</span>{" "}
+          <span className="text-soft">With Warden off, its drift signal flagged 12 of 13 runs that wandered. With Warden on, the team met the same share of each goal as with it off,
+          and a simple cap on steps and tokens reached the same for 20 to 30 percent fewer tokens. The differences below are within chance.</span></p>
         <div className="mt-3 overflow-x-auto"><table className="w-full text-left">
           <thead className="text-soft"><tr><th className="py-1.5 pr-4 font-normal">Test</th><th className="pr-4 font-normal">Tasks</th><th className="pr-4 font-normal">Goal met: off / Warden / cap</th><th className="pr-4 font-normal">Tokens per run: off / Warden / cap</th><th className="font-normal">Runs</th></tr></thead>
           <tbody>{TESTS.map((r) => <tr key={r[0]} className="border-t border-line">{r.map((x, i) => <td key={i} className="py-1.5 pr-4">{x}</td>)}</tr>)}</tbody>

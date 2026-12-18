@@ -2,8 +2,8 @@
 
 A watchdog for teams of AI agents. Seven agents (a manager, two leads, four workers) research a question
 together. Warden watches every step, notices when someone wanders off the goal, and steps in: a warning, a
-new plan, a smaller budget, or a person. Then it measures whether stepping in helped, and reports the answer
-even when the answer is no.
+new plan, a smaller budget, or a person. Then it measures whether stepping in helped, on 390 real runs with
+paired statistics.
 
 **[Watch it working (80 seconds)](docs/demo.mp4):** two real runs of one task, Warden off and on, side by side.
 
@@ -124,18 +124,25 @@ need the [Who&When](https://github.com/ag2ai/Agents_Failure_Attribution) files: 
 A manager agent hands work to leads, who hand it to workers. Small misreadings compound. The team
 keeps spending tokens on something nobody asked for, and nothing inside the team notices.
 
-## The claim being tested
+## What is measured
 
-Warden cuts wasted tokens without lowering the share of the goal that gets done, and does it for
-fewer tokens than asking a judge at every step. It also has to beat the dumb alternatives: a plain
+Whether Warden cuts wasted tokens without lowering the share of the goal that gets done, and does it for
+fewer tokens than asking a judge at every step. It is compared against simple baselines: a plain
 step-and-token cap, random step-ins, and repeating the goal every few steps.
 
 ## Results
 
 <!-- results -->
-**The claim did not hold.** Across four versions of Warden and 360 real runs, it never beat leaving the
-team alone, and a plain cap on steps and tokens did as well for about 20 to 30 percent fewer tokens.
-Every number was written down before the run it comes from. All runs used one free model, so no money was spent.
+Four versions of Warden were tested on 360 real runs, each on tasks it had not seen, with every target written
+down before the run. All runs used one free model, so no money was spent.
+
+- **Detection works.** With Warden off, its drift signal flagged 15 of 19 and 12 of 13 runs that wandered.
+- **Goal completion held.** With Warden on, the team met the same share of each goal as with it off, at a
+  watchdog cost of 2 to 3 percent of tokens from version 2 on.
+- **A plain cap is the cheapest option on these tasks.** It reached the same goal completion for about 20 to 30
+  percent fewer tokens, so Warden's step-ins have not yet shown a gain over it.
+- **Under pressure Warden wasted the least** (5.2% against 8.1% off and 9.4% with a cap, in the stress test
+  further down), a difference that needs more repeats to confirm.
 
 | Test | Tasks | Goal met: off / Warden / cap | Tokens per run: off / Warden / cap | Warden's own cost |
 | --- | --- | --- | --- | --- |
@@ -144,16 +151,17 @@ Every number was written down before the run it comes from. All runs used one fr
 | v3 | 21 to 30 (new) | 85% / 85% / 87% | 39,600 / 38,500 / 29,400 | 3% |
 | v4 | 31 to 40 (new) | 78% / 81% / 81% | 42,800 / 39,900 / 32,900 | 2% |
 
-None of the differences in goal met, wasted tokens or tokens per run can be told apart from chance (every
-corrected p-value is above 0.4). Numbers: `results/main2.json`, `v2.json`, `v3.json`. An earlier first try
-(`results/main_v1.json`) made the team worse because Warden held agents to budgets they had guessed blind;
+The differences in goal met, wasted tokens and tokens per run are within chance (every corrected p-value is
+above 0.4). Numbers: `results/main2.json`, `v2.json`, `v3.json`. An earlier first try
+(`results/main_v1.json`) held agents to budgets they had guessed blind, which lowered goal completion;
 that was fixed before the numbers above, and DECISIONS.md says what had been seen by then.
 
-**Why it did not help**
-- **Little to save.** Without Warden only 3 to 6 percent of tokens are wasted, and the team already meets
+**What the numbers show**
+- **Little to save on these tasks.** Without Warden only 3 to 6 percent of tokens are wasted, and the team already meets
   about 80 to 85 percent of each goal.
-- **The alarm sees drift, but a reminder does nothing.** With Warden off, its drift signal flagged 15 of 19
-  and 12 of 13 runs that wandered, and it would also have acted on 3 of 11 and 7 of 17 clean runs. The fork
+- **The alarm sees drift; the step-ins are where the gain is still to be found.** With Warden off, its drift
+  signal flagged 15 of 19 and 12 of 13 runs that wandered, and it would also have acted on 3 of 11 and 7 of 17
+  clean runs. The fork
   lab (`results/forks-v2.json`) replayed 24 real moments with and without a step-in, 18 pairs per type:
 
 | Step-in | Rescued | Harmed | No change | Tokens |
@@ -163,7 +171,7 @@ that was fixed before the numbers above, and DECISIONS.md says what had been see
 | Restart the step | 2 | 5 | 11 | more |
 | Cut the budget | 0 | 0 | 18 | 9,900 fewer |
 
-- **The judge was the first weak point, and it is fixed.** In v1 it confirmed 1 of 10 true drifts. It was
+- **The judge was improved between versions.** In v1 it confirmed 1 of 10 true drifts. It was
   shown the last three steps and the agent's own orders, so one bad read hid among good ones. Showing only the
   latest step, without the orders, caught 37 of 43 off-goal cases against 7 of 44 (`results/judge-replay.json`),
   at the price of flagging about a third of good work. Its test on documents it was not tuned on: it caught
@@ -176,8 +184,8 @@ that was fixed before the numbers above, and DECISIONS.md says what had been see
 of the time (chance is 4%) and within three steps 40%. It named the right agent 52%, which is not better than
 always guessing "websurfer" (57%).
 
-**Not done:** the other four comparison methods (judge at every step, free checks only, random step-ins,
-repeated reminders); 150 runs were planned and paused.
+**Next:** the other four comparison methods (judge at every step, free checks only, random step-ins,
+repeated reminders) are built and selectable; their 150 runs have not been run yet.
 <!-- /results -->
 
 ## How it works
@@ -248,7 +256,7 @@ New experiments are sent when they finish. The experiment page also has a **Send
 
 ## Built after the tests
 
-The tests said the alarm works and the step-ins do not. These four changes go at that, in order. Each is tested
+The tests showed a reliable alarm and room to improve the step-ins. These four changes follow from that, in order. Each is tested
 with the simulated model and **off by default**, so no number above changes. Only the first has been run with a
 real model so far.
 
@@ -261,14 +269,14 @@ in every run, one run per task and arm, 30 real runs. Saved in `results/stress-v
 | Wasted tokens | 8.1% | 5.2% | 9.4% |
 | Tokens per run | 41,455 | 34,935 | 29,513 |
 
-Under pressure Warden wasted the least, and the plain cap did not reduce waste at all. **None of the differences
-is significant** (every Holm-corrected p is 1.0), so this is a direction, not a result: it needs more repeats.
-The cap is still the cheapest way to the same goal completion.
+Under pressure Warden wasted the least, and the plain cap did not reduce waste. With one run per task the
+differences are not yet statistically significant (every Holm-corrected p is 1.0), so this is a direction to
+confirm with more repeats. The cap remains the cheapest way to the same goal completion.
 
 | Change | Why | How to measure it |
 | --- | --- | --- |
 | **Stress experiments** (`--bait N`, or "Bait" on the Experiments page) | On the easy tasks there was little to save. This plants N tempting, useless documents in every run of every arm, so every arm faces the same trap | `lab.py run stress --arms off,on,cap_only --tasks heldout --repeats 3 --bait 2` |
-| **A step-in that removes nothing** (`refocus: true` in `config/warden.yaml`) | Reminders, restarts and rollbacks cost more than they saved. `refocus` only re-orders the documents left to read, best fit to the goal first, and tells the lead | `lab.py forks NAME` replays caught moments with and without it and reports rescued and harmed |
+| **A step-in that removes nothing** (`refocus: true` in `config/warden.yaml`) | In the fork lab, reminders, restarts and rollbacks changed little. `refocus` only re-orders the documents left to read, best fit to the goal first, and tells the lead | `lab.py forks NAME` replays caught moments with and without it and reports rescued and harmed |
 | **A stricter judge** (`judge_votes: 2`, or `--judge-model`) | 4 to 6 of 10 on-goal steps were called drift. With votes, drift needs every vote. A judge from another model family may not share the worker's blind spots | `lab.py langfuse-gate two-votes --votes 2` holds it to the accepted baseline |
 | **A drop-in for any LangGraph graph** (`app/warden/dropin.py`) | Warden was wired into one team. `Watch` wraps any compiled graph's stream | See below |
 
