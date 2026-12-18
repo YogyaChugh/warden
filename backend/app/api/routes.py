@@ -25,7 +25,7 @@ from app.db.models import (
     Run,
 )
 from app.db.session import sessions
-from app.evals import experiments, forks, langfuse_evals, whowhen
+from app.evals import experiments, forks, langfuse_evals, saved_runs, whowhen
 from app.evals.tracing import tracer
 from app.runner.events import bus
 from app.runner.manager import runs
@@ -73,7 +73,15 @@ async def list_runs(limit: int = 300) -> list[dict[str, Any]]:
         found = (await db.execute(select(Run, peak).order_by(Run.started_at.desc()).limit(min(limit, 1000)))).all()
     return [columns(r, "config", "final_report") | {
         "warden_enabled": r.config["warden_enabled"], "arm": r.config.get("arm"), "worker_model": r.config["models"]["worker"],
-        "fork_branch": r.config.get("branch"), "drift_peak": drift} for r, drift in found]
+        "fork_branch": r.config.get("branch"), "drift_peak": drift, "saved": bool(r.config.get("saved"))} for r, drift in found]
+
+
+@api.get("/pairs")
+async def list_pairs() -> list[dict[str, Any]]:
+    """Real runs that came with the repo, paired by task: Warden off and Warden on."""
+    async with sessions()() as db:
+        found = (await db.scalars(select(Run).where(Run.config.has_key("saved")))).all()
+    return saved_runs.pairs(list(found))
 
 
 @api.get("/runs/{run_id}")

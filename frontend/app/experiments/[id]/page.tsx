@@ -43,6 +43,8 @@ export default function ExperimentPage() {
   const { id } = useParams<{ id: string }>();
   const [held, setHeld] = useState(false);
   const q = useQuery({ queryKey: ["experiment", id], queryFn: () => call<Summary>(`/experiments/${id}`), refetchInterval: (x) => (x.state.data?.status === "running" ? 15_000 : false) });
+  const local = useQuery({ queryKey: ["runs", "all"], queryFn: () => call<{ id: string }[]>("/runs?limit=1000") });
+  const here = new Set(local.data?.map((r) => r.id));
   const causal = useQuery({ queryKey: ["causal", id], queryFn: () => call<Causal[]>(`/experiments/${id}/causal`) });
   if (q.error) return <Page title="Experiment"><Problem error={q.error} /></Page>;
   if (!q.data) return <Loading what="experiment" />;
@@ -53,7 +55,7 @@ export default function ExperimentPage() {
     <Page title={e.name} actions={<StatusChip status={e.status} />}>
       {e.simulated && <Simulated />}
       {!!e.config.bait && <p className="rounded-lg border border-line px-4 py-2 text-soft">Stress test: {e.config.bait} tempting {e.config.bait === 1 ? "document was" : "documents were"} planted at the top of the first search in every run, in every mode.</p>}
-      {e.saved && <p className="rounded-lg border border-line px-4 py-2 text-soft">Real runs, shown from <code>{e.saved}</code>. This database does not hold the runs themselves, so they cannot be opened here.</p>}
+      {e.saved && <p className="rounded-lg border border-line px-4 py-2 text-soft">Real runs, shown from <code>{e.saved}</code>. Only the runs that came with the repo can be opened; they are the linked rows in the table below.</p>}
       <div className="flex flex-wrap items-center gap-4 text-soft"><span>{e.progress.done} of {e.progress.total} runs finished</span>
         <label className="flex items-center gap-2"><input type="checkbox" checked={held} onChange={(x) => setHeld(x.target.checked)} /> Held-out tasks only (7 to 20, not used to set any number)</label>{!e.saved && <Langfuse id={id} />}</div>
       {!arms.length ? <Empty>No finished runs yet.</Empty> : <>
@@ -76,7 +78,7 @@ export default function ExperimentPage() {
         <Card title="Task by task"><Table head={["Task", ...taskArms.flatMap((a) => [`${ARMS[a]}: goal met`, "wasted"])]}>{e.config.task_ids.map((t) => (
           <tr key={t}><td>{t.replace("task_", "Task ")}</td>{taskArms.map((a) => <Fragment key={a}><td>{pct(e.per_task[a][t]?.goal_completion)}</td><td>{pct(e.per_task[a][t]?.wasted_token_share)}</td></Fragment>)}</tr>))}</Table></Card>
         <Card title="Runs"><Table head={["Run", "Mode", "Status", "Goal met", "Tokens", "Judged steps"]}>{e.runs.map((r) => (
-          <tr key={r.run_id}><td>{e.saved ? <>{r.task_id.replace("task_", "Task ")}, try {r.repeat + 1}</> : <Link className="underline-offset-4 hover:underline" href={`/runs/${r.run_id}`}>{r.task_id.replace("task_", "Task ")}, try {r.repeat + 1}</Link>}</td><td>{ARMS[r.arm]}</td><td><StatusChip status={r.status} /></td><td>{pct(r.goal_completion)}</td><td>{num(r.tokens_total)}</td><td>{pct(r.escalation_rate)}</td></tr>))}</Table></Card>
+          <tr key={r.run_id}><td>{e.saved && !here.has(r.run_id) ? <>{r.task_id.replace("task_", "Task ")}, try {r.repeat + 1}</> : <Link className="underline-offset-4 hover:underline" href={`/runs/${r.run_id}`}>{r.task_id.replace("task_", "Task ")}, try {r.repeat + 1}</Link>}</td><td>{ARMS[r.arm]}</td><td><StatusChip status={r.status} /></td><td>{pct(r.goal_completion)}</td><td>{num(r.tokens_total)}</td><td>{pct(r.escalation_rate)}</td></tr>))}</Table></Card>
       </>}
     </Page>
   );

@@ -108,7 +108,7 @@ v1 stays on `main` as measured. Its remaining 150 runs were paused, not discarde
 
 ### v3 result, and the v4 test (17 Dec)
 - **v3 (tasks 21 to 30, 90 runs): nothing separates.** Goal met 85% off, 85% on, 87% cap. `results/v3.json`.
-- **The owner needs the claim to hold. It cannot be made to; this is the one honest test left.** The fork lab
+- **One honest test is left.** A positive result would be welcome; the numbers cannot be bent to give one. The fork lab
   found a budget cut changes no outcome and saves 9,900 tokens per moment. The spec's rule I used (keep a
   step-in only if it rescues more than it harms) therefore turned it off. The claim, though, is about waste,
   not rescue. So the v4 hypothesis is new and was chosen after seeing the data: **confirmed drift cuts the
@@ -152,3 +152,12 @@ All four are off by default. The v1 to v4 numbers were produced without them and
 - **The drop-in only watches and stops.** Stepping in needs to know the graph's state; guessing would be worse
   than the step-ins already shown not to help.
 - **Not run with a real model or the real embedding model here.** The tests use the simulated models.
+
+### Real runs shipped with the repo (18 Dec)
+- **A few real runs are saved whole in `results/runs/` and loaded into a new database at start.** A reader
+  without a model login would otherwise only see simulated runs. They are marked as saved, can be opened and
+  played back, and cannot be forked, because LangGraph checkpoints are not saved with them.
+- **The answer-key labels on events are left out of the files.** Nothing shown needs them, and they stay out
+  of anything Warden could read.
+- **Which runs:** tasks 31, 32 and 36 of `stress-v1`, every arm. Task 31 is the pair where Warden helped most.
+  Task 32 is one where it did worse than leaving the team alone. Showing only the first would mislead.
