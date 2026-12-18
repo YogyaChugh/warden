@@ -5,7 +5,7 @@ together. Warden watches every step, notices when someone wanders off the goal, 
 new plan, a smaller budget, or a person. Then it measures whether stepping in helped, and reports the answer
 even when the answer is no.
 
-**[Watch the three-minute demo](docs/demo.mp4)** (real runs, no setup).
+**[Watch it working (80 seconds)](docs/demo.mp4):** two real runs of one task, Warden off and on, side by side.
 
 [![Two real runs of one task side by side: Warden off used 60,384 tokens and met 20% of the goal, Warden on used 40,291 and met 60%](docs/img/side-by-side-real.png)](docs/demo.mp4)
 
