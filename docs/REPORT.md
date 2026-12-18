@@ -44,7 +44,7 @@ Thirty runs per cell, three repeats of ten tasks. No difference in goal met, was
 can be told apart from chance (smallest corrected p-value 0.47, smallest uncorrected 0.08). Data:
 `results/main2.json`, `v2.json`, `v3.json`, `v4.json`.
 
-### 3.1 Why it did not help
+### 3.1 What the numbers show
 
 1. **There was little to save.** Without Warden, 3 to 6 percent of tokens are wasted, and the team already
    meets 80 to 85 percent of each goal.
@@ -110,7 +110,7 @@ committed before the first run: corrected p below 0.05 on tokens per run against
 the 95% range for the goal-met difference above -10 points. Against the plain cap, the result is reported
 either way. See the end of `DECISIONS.md`.
 
-**Result: the claim did not hold.** Warden used 2,900 fewer tokens per run than off (95% range -7,900 to
+**Result: the pre-set rule was not met.** Warden used 2,900 fewer tokens per run than off (95% range -7,900 to
 +2,000; corrected p = 1.0), which is not distinguishable from zero, so the rule failed on its first condition.
 Goal met was 81% against 78% (range -5 to +14 points). Against the plain cap, Warden used 7,000 *more*
 tokens (corrected p = 0.47). Warden cut a budget 10 times in 30 runs and gave 19 budget warnings. Data:
